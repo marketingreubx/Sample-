@@ -24,7 +24,7 @@ function irv_hero( $img, $pill, $h1, $sub, $b1, $b2 = null, $float = null, $pos 
 		ir_c( [ 'dir' => 'row', 'gap' => 10, 'cls' => 'irv-hero-btns' ], [ ir_btn( $b1[0], $b1[1], 'primary' ), $b2 ? ir_btn( $b2[0], $b2[1], 'white' ) : null ] ),
 	] );
 	$right = $float ? ir_c( [ 'w' => 34, 'align' => 'flex-end', 'cls' => 'irv-hero-side', 'hide_m' => 1 ], [ $float ] ) : null;
-	return ir_section( [ 'title' => 'Hero', 'cls' => 'irv-hero', 'dir' => 'row', 'dir_t' => 'row', 'dir_m' => 'column', 'justify' => 'space-between', 'align' => 'flex-end', 'gap' => 32, 'gap_m' => 28, 'pad' => [ 150, 24, 88, 24 ], 'pad_m' => [ 64, 20, 56, 20 ], 'minh' => 700, 'set' => irv_bgimg( $img, $pos ) ], [ $left, $right ] );
+	return ir_section( [ 'title' => 'Hero', 'cls' => 'irv-hero', 'dir' => 'row', 'dir_t' => 'row', 'dir_m' => 'column', 'justify' => 'space-between', 'align' => 'flex-end', 'gap' => 32, 'gap_m' => 28, 'pad' => [ 150, 24, 88, 24 ], 'pad_m' => [ 96, 20, 56, 20 ], 'minh' => 700, 'set' => irv_bgimg( $img, $pos ) ], [ $left, $right ] );
 }
 function irv_stats( $items ) {
 	$cells = [];
@@ -81,6 +81,7 @@ function irv_clean( $els ) {
 		if ( $w === 'heading' && ( $st['__globals__']['typography_typography'] ?? '' ) === 'globals/typography?id=accent' ) { continue; }
 		if ( $w === 'text-editor' && strpos( wp_strip_all_tags( (string) ( $st['editor'] ?? '' ) ), "\u{2713}" ) === 0 ) { continue; }
 		if ( $w === 'html' && preg_match( '/RISK|ir-badge|irb-seal|seal/i', (string) ( $st['html'] ?? '' ) ) && strlen( wp_strip_all_tags( (string) $st['html'] ) ) < 80 ) { continue; }
+		if ( $w === 'heading' && isset( $e['settings']['title'] ) ) { $e['settings']['title'] = preg_replace( '#<span class="ir-accent">(.*?)</span>#s', '$1', $e['settings']['title'] ); }
 		if ( ! empty( $e['elements'] ) ) { $e['elements'] = irv_clean( $e['elements'] ); }
 		$out[] = $e;
 	}
@@ -140,7 +141,7 @@ function irv_css_layer() {
 .irv-band-img img{border-radius:24px;width:100%;height:100%;min-height:340px;object-fit:cover;margin:-32px 0 -32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .irv-kept .ir-card,.irv-kept .ir-tier{border-radius:24px}
 @media(max-width:1024px){.irv-float{right:16px;bottom:-22px}.irv-band-img img{margin:0;min-height:260px}.irv-band-media{padding:0 24px 24px}}
-@media(max-width:767px){.irv-hero{min-height:0!important}.irv-hero-btns{flex-wrap:nowrap!important}.irv-hero-btns .elementor-button{padding:13px 18px!important;font-size:14px!important;white-space:nowrap}.irv-row-img{width:84px!important}.irv-row-img img{width:84px;height:84px}.irv-row:after{width:32px;height:32px;font-size:14px}.irv-hero:before{background:linear-gradient(90deg,rgba(7,18,51,.94) 0%,rgba(7,18,51,.86) 60%,rgba(7,18,51,.6) 100%)}.irv-hero h1 .elementor-heading-title,.irv-hero h1.elementor-heading-title{font-size:36px!important}.irv-hero .elementor-widget-text-editor p{font-size:16.5px;line-height:1.55}.irv-hero-side{align-items:flex-start!important}.irv-proof{max-width:170px!important;width:170px!important}.irv-proof p{text-align:left}.irv-stat .elementor-heading-title{font-size:34px!important}.irv-stats .irv-stat+.irv-stat{border-left:0}.irv-stats .irv-stat:nth-child(even){border-left:1px solid var(--e-global-color-irborder)}.irv-checks .elementor-icon-list-items{grid-template-columns:1fr}.irv-float{position:relative!important;right:auto;bottom:auto;margin:-36px 16px 0}.irv-cardrow{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:8px;margin-right:-20px}.irv-cardrow>.irv-card{flex:0 0 78%;scroll-snap-align:start}}
+@media(max-width:767px){.irv-hero{min-height:620px!important}.irv-hero>.e-con-inner{justify-content:flex-end}.irv-kept{padding-top:56px!important;padding-bottom:56px!important}.irv-hero-btns{flex-wrap:nowrap!important}.irv-hero-btns .elementor-button{padding:13px 18px!important;font-size:14px!important;white-space:nowrap}.irv-row-img{width:84px!important}.irv-row-img img{width:84px;height:84px}.irv-row:after{width:32px;height:32px;font-size:14px}.irv-hero:before{background:linear-gradient(90deg,rgba(7,18,51,.94) 0%,rgba(7,18,51,.86) 60%,rgba(7,18,51,.6) 100%)}.irv-hero h1 .elementor-heading-title,.irv-hero h1.elementor-heading-title{font-size:42px!important}.irv-hero .elementor-widget-text-editor p{font-size:16.5px;line-height:1.55}.irv-hero-side{align-items:flex-start!important}.irv-proof{max-width:170px!important;width:170px!important}.irv-proof p{text-align:left}.irv-stat .elementor-heading-title{font-size:34px!important}.irv-stats .irv-stat+.irv-stat{border-left:0}.irv-stats .irv-stat:nth-child(even){border-left:1px solid var(--e-global-color-irborder)}.irv-checks .elementor-icon-list-items{grid-template-columns:1fr}.irv-float{position:relative!important;right:auto;bottom:auto;margin:-36px 16px 0}.irv-cardrow{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:8px;margin-right:-20px}.irv-cardrow>.irv-card{flex:0 0 78%;scroll-snap-align:start}}
 CSS;
 	$kit = (int) get_option( 'elementor_active_kit' );
 	$st  = get_post_meta( $kit, '_elementor_page_settings', true );
