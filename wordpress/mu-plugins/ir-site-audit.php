@@ -99,6 +99,13 @@ function ir_sa_multi( $urls, $get = false ) {
 	}
 	return $out;
 }
+/** One careful re-check, so a busy server is not reported as broken. -2 = the site does not exist. */
+function ir_sa_confirm( $u ) {
+	usleep( 250000 );
+	$r = wp_safe_remote_get( $u, [ 'timeout' => 12, 'redirection' => 5, 'user-agent' => ir_sa_ua(), 'limit_response_size' => 8192 ] );
+	if ( is_wp_error( $r ) ) { return preg_match( '/resolve|could not resolve host/i', $r->get_error_message() ) ? -2 : 0; }
+	return (int) wp_remote_retrieve_response_code( $r );
+}
 function ir_sa_kb( $b ) { return $b >= 1048576 ? round( $b / 1048576, 1 ) . ' MB' : max( 1, round( $b / 1024 ) ) . ' KB'; }
 function ir_sa_short( $u ) { $u = preg_replace( '#^https?://(www\.)?#', '', (string) $u ); return mb_strlen( $u ) > 70 ? mb_substr( $u, 0, 67 ) . '...' : $u; }
 
@@ -237,7 +244,7 @@ function ir_sa_scan( $url ) {
 	}
 	foreach ( array_slice( $imgs, 0, 25 ) as $u ) {
 		$h = $asset_heads[ $u ] ?? null; if ( ! $h ) { continue; }
-		if ( $h['code'] === 404 || $h['code'] === 410 || $h['code'] >= 500 ) { $broken_img[] = ir_sa_short( $u ); continue; }
+		if ( $h['code'] === 404 || $h['code'] === 410 || $h['code'] >= 500 ) { $broken_img[] = $u; continue; }
 		$w_img += $h['len'];
 		$isnew = preg_match( '/webp|avif/', $h['type'] . ' ' . $u );
 		if ( $isnew ) { $modern++; } elseif ( $h['len'] > 150000 ) { $old_fmt++; }
@@ -325,8 +332,10 @@ function ir_sa_scan( $url ) {
 
 	/* ---------------- Broken parts ---------------- */
 	$b_int = []; $b_ext = [];
-	foreach ( $int as $l ) { $c = $asset_heads[ $l ]['code'] ?? -1; if ( $c === 404 || $c === 410 || $c >= 500 || ( $c === 0 && ! empty( $asset_heads[ $l ]['err'] ) && ! preg_match( '/timed? ?out/i', $asset_heads[ $l ]['err'] ) ) ) { $b_int[] = ( $c ?: 'no response' ) . ' · ' . ir_sa_short( $l ); } }
-	foreach ( $ext as $l ) { $c = $asset_heads[ $l ]['code'] ?? -1; if ( $c === 404 || $c === 410 || ( $c === 0 && ! empty( $asset_heads[ $l ]['err'] ) && preg_match( '/resolve|host/i', $asset_heads[ $l ]['err'] ) ) ) { $b_ext[] = ( $c ?: 'dead site' ) . ' · ' . ir_sa_short( $l ); } }
+	$checks = 0;
+	foreach ( $int as $l ) { $c = $asset_heads[ $l ]['code'] ?? -1; if ( $c === 404 || $c === 410 || $c >= 500 || ( $c === 0 && ! empty( $asset_heads[ $l ]['err'] ) && ! preg_match( '/timed? ?out/i', $asset_heads[ $l ]['err'] ) ) ) { if ( $checks++ < 12 ) { $c = ir_sa_confirm( $l ); } if ( $c === 404 || $c === 410 || $c >= 500 ) { $b_int[] = $c . ' · ' . ir_sa_short( $l ); } } }
+	foreach ( $ext as $l ) { $c = $asset_heads[ $l ]['code'] ?? -1; if ( $c === 404 || $c === 410 || ( $c === 0 && ! empty( $asset_heads[ $l ]['err'] ) && preg_match( '/resolve|host/i', $asset_heads[ $l ]['err'] ) ) ) { if ( $checks++ < 16 ) { $c = ir_sa_confirm( $l ); } if ( $c === 404 || $c === 410 || $c === -2 ) { $b_ext[] = ( $c === -2 ? 'dead site' : $c ) . ' · ' . ir_sa_short( $l ); } } }
+	$bi = []; foreach ( $broken_img as $u ) { if ( $checks++ < 22 ) { $c = ir_sa_confirm( $u ); if ( $c === 404 || $c === 410 || $c >= 500 ) { $bi[] = ir_sa_short( $u ); } } } $broken_img = $bi;
 	if ( $b_int ) { $add( 'health', count( $b_int ) >= 5 ? 'critical' : 'high', count( $b_int ) . ' broken link' . ( count( $b_int ) > 1 ? 's' : '' ) . ' on your site', 'Visitors who click these hit an error page. It looks unprofessional and Google lowers your ranking for it.', 'Fix or remove each broken link.', 'broken', $b_int ); }
 	if ( $b_ext ) { $add( 'health', 'medium', count( $b_ext ) . ' link' . ( count( $b_ext ) > 1 ? 's' : '' ) . ' to other sites are dead', 'Links to pages that no longer exist make your site look neglected.', 'Update or remove these links.', 'broken', $b_ext ); }
 	if ( $broken_img ) { $add( 'health', 'high', count( $broken_img ) . ' broken image' . ( count( $broken_img ) > 1 ? 's' : '' ), 'Visitors see empty boxes or broken picture icons where your images should be.', 'Re-upload or replace the missing images.', 'broken', $broken_img ); }
