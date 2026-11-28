@@ -118,7 +118,7 @@ function irv_css_layer() {
 .irv-row{position:relative;text-decoration:none;transition:border-color .2s,box-shadow .2s}.irv-row:hover{border-color:var(--e-global-color-iraccent)!important;box-shadow:0 18px 36px -26px rgba(10,22,51,.4)}
 .irv-row:after{content:"↗";flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:1px solid var(--e-global-color-irborder);color:var(--e-global-color-irtext);margin-left:auto}
 .irv-row-img{width:112px!important;flex:none}.irv-row-img img{width:112px;height:112px;border-radius:14px;object-fit:cover}
-.irv-count .elementor-counter-number-wrapper{justify-content:flex-start;line-height:1!important}.irv-count .elementor-counter-title{display:none}
+.irv-count .elementor-counter-number-wrapper{justify-content:flex-start;line-height:1!important}.irv-count .elementor-counter{align-items:flex-start!important;text-align:left}.irv-row{flex-wrap:nowrap!important;flex-direction:row!important}.irv-row-txt{min-width:0;flex:1 1 auto!important;width:auto!important}.irv-count .elementor-counter-title{display:none}
 .irv-band{overflow:visible}
 .irv-band-media{align-self:stretch}
 .irv-band-img img{border-radius:24px;width:100%;height:100%;min-height:340px;object-fit:cover;margin:-32px 0 -32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
