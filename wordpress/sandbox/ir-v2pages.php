@@ -13,22 +13,18 @@ function irv_att( $id ) {
 function irv_bgimg( $id, $pos = 'center center' ) {
 	return [ 'background_background' => 'classic', 'background_image' => [ 'id' => (int) $id, 'url' => (string) wp_get_attachment_image_url( (int) $id, 'full' ) ], 'background_position' => $pos, 'background_size' => 'cover', 'background_repeat' => 'no-repeat' ];
 }
-function irv_glass( $img, $t, $s ) {
-	return ir_c( [ 'dir' => 'row', 'gap' => 14, 'align' => 'center', 'pad' => 14, 'cls' => 'irv-glass', 'title' => 'Proof card' ], [
-		$img ? ir_img( irv_att( $img ), '11', [ 'cls' => 'irv-glass-img' ] ) : null,
-		ir_c( [ 'gap' => 2 ], [ ir_h( $t, 'div', 'irh4', 'irwhite' ), ir_text( '<p>' . $s . '</p>', '#C9D3EA', 'irsmall' ) ] ),
-	] );
+function irv_glass( $img, $t = '', $s = '' ) {
+	if ( ! $img ) { return null; }
+	return ir_c( [ 'gap' => 10, 'cls' => 'irv-proof', 'title' => 'Real proof' ], [ ir_img( irv_att( $img ), '45', [ 'cls' => 'irv-proof-img' ] ), $t ? ir_text( '<p><strong>' . $t . '</strong> ' . $s . '</p>', '#D3DCEF', 'irsmall' ) : null ] );
 }
 function irv_hero( $img, $pill, $h1, $sub, $b1, $b2 = null, $float = null, $pos = 'center center' ) {
-	$left = ir_c( [ 'w' => 60, 'w_t' => 100, 'gap' => 22, 'cls' => 'irv-hero-copy' ], [
-		ir_h( $pill, 'div', 'irsmallb', '#FFC59B', [ 'cls' => 'irv-pill' ] ),
+	$left = ir_c( [ 'w' => 58, 'w_m' => 100, 'gap' => 22, 'cls' => 'irv-hero-copy' ], [
 		ir_h( $h1, 'h1', 'irh1', 'irwhite' ),
-		ir_text( '<p>' . $sub . '</p>', '#D3DCEF', 'irlead', [ 'maxw' => 580 ] ),
+		ir_text( '<p>' . $sub . '</p>', '#D3DCEF', 'irlead', [ 'maxw' => 560 ] ),
 		ir_c( [ 'dir' => 'row', 'gap' => 12, 'wrap' => 1 ], [ ir_btn( $b1[0], $b1[1], 'primary' ), $b2 ? ir_btn( $b2[0], $b2[1], 'white' ) : null ] ),
 	] );
-	$right = $float ? ir_c( [ 'w' => 34, 'w_t' => 100, 'align' => 'flex-end', 'align_m' => 'flex-start', 'cls' => 'irv-hero-side' ], [ $float ] ) : null;
-	$box = ir_c( [ 'dir' => 'row', 'dir_t' => 'column', 'justify' => 'space-between', 'align' => 'flex-end', 'align_m' => 'flex-start', 'gap' => 32, 'pad' => [ 72, 64 ], 'pad_t' => [ 56, 40 ], 'pad_m' => [ 120, 22, 32, 22 ], 'minh' => 620, 'radius' => 32, 'cls' => 'irv-hero', 'set' => irv_bgimg( $img, $pos ) ], [ $left, $right ] );
-	return ir_section( [ 'bg' => 'irbg', 'pad' => [ 16, 16, 0, 16 ], 'pad_m' => [ 8, 8, 0, 8 ], 'boxed' => 1440, 'gap' => 0, 'title' => 'Hero' ], [ $box ] );
+	$right = $float ? ir_c( [ 'w' => 34, 'w_m' => 100, 'align' => 'flex-end', 'cls' => 'irv-hero-side' ], [ $float ] ) : null;
+	return ir_section( [ 'title' => 'Hero', 'cls' => 'irv-hero', 'dir' => 'row', 'dir_t' => 'row', 'dir_m' => 'column', 'justify' => 'space-between', 'align' => 'flex-end', 'gap' => 32, 'gap_m' => 28, 'pad' => [ 150, 24, 88, 24 ], 'pad_m' => [ 120, 20, 48, 20 ], 'minh' => 700, 'set' => irv_bgimg( $img, $pos ) ], [ $left, $right ] );
 }
 function irv_stats( $items ) {
 	$cells = [];
@@ -61,7 +57,7 @@ function irv_cards( $h2, $sub, $cards, $hl = 0, $bg = 'irbg', $id = '' ) {
 	$o = [ 'bg' => $bg, 'title' => 'Cards' ]; if ( $id ) { $o['id'] = $id; }
 	return ir_section( $o, [
 		ir_c( [ 'gap' => 14, 'w' => 66, 'w_t' => 100 ], [ ir_h( $h2, 'h2', 'irh2', 'irtext' ), $sub ? ir_text( '<p>' . $sub . '</p>', 'irmuted', 'irlead', [ 'maxw' => 620 ] ) : null ] ),
-		ir_c( [ 'grid' => [ min( 4, count( $cards ) ), 2, 1 ], 'gap' => 18 ], $cs ),
+		ir_c( [ 'grid' => [ min( 4, count( $cards ) ), 2, 1 ], 'gap' => 18, 'cls' => 'irv-cardrow' ], $cs ),
 	] );
 }
 function irv_band( $h2, $p, $b1, $b2, $img ) {
@@ -96,12 +92,13 @@ function irv_rebuild( $pid, $top, $keep, $bottom = [], $ids = [] ) {
 function irv_css_layer() {
 	$css = <<<'CSS'
 .irv-hero{position:relative;overflow:hidden;isolation:isolate}
-.irv-hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(7,18,51,.94) 0%,rgba(7,18,51,.82) 42%,rgba(7,18,51,.28) 100%)}
-.irv-hero>.e-con-inner>*,.irv-hero>*{position:relative;z-index:1}
-.irv-hero h1{letter-spacing:-.02em;line-height:1.06!important;max-width:720px}
-.irv-pill .elementor-heading-title{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,154,82,.4);background:rgba(255,122,26,.12);letter-spacing:.06em;text-transform:uppercase;font-size:12.5px!important}
-.irv-glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);max-width:340px}
-.irv-glass-img{width:68px!important;flex:none}.irv-glass-img img{border-radius:14px;aspect-ratio:1;object-fit:cover;object-position:top}
+.irv-hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(7,18,51,.95) 0%,rgba(7,18,51,.84) 45%,rgba(7,18,51,.35) 100%)}
+.irv-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:0;background:linear-gradient(0deg,rgba(7,18,51,.55),transparent)}
+.irv-hero>.e-con-inner{position:relative;z-index:1}
+.irv-hero h1 .elementor-heading-title,.irv-hero h1.elementor-heading-title{letter-spacing:-.025em;line-height:1.04!important;max-width:700px}
+.irv-proof{max-width:300px}
+.irv-proof-img img{border-radius:16px;border:6px solid #fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transform:rotate(-3deg);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.irv-proof p{margin:6px 0 0;text-align:right}.irv-proof strong{color:#fff}
 .irv-stats .irv-stat+.irv-stat{border-left:1px solid var(--e-global-color-irborder)}
 .irv-stat .elementor-heading-title{letter-spacing:-.03em;line-height:1!important}
 .irv-media{position:relative}
@@ -121,7 +118,7 @@ function irv_css_layer() {
 .irv-band-img img{border-radius:24px;width:100%;height:100%;min-height:340px;object-fit:cover;margin:-32px 0 -32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .irv-kept .ir-card,.irv-kept .ir-tier{border-radius:24px}
 @media(max-width:1024px){.irv-float{right:16px;bottom:-22px}.irv-band-img img{margin:0;min-height:260px}.irv-band-media{padding:0 24px 24px}}
-@media(max-width:767px){.irv-hero{min-height:0!important}.irv-hero:before{background:linear-gradient(180deg,rgba(7,18,51,.55) 0%,rgba(7,18,51,.92) 55%,rgba(7,18,51,.96) 100%)}.irv-glass{max-width:100%}.irv-stats .irv-stat+.irv-stat{border-left:0}.irv-stats .irv-stat:nth-child(even){border-left:1px solid var(--e-global-color-irborder)}.irv-checks .elementor-icon-list-items{grid-template-columns:1fr}.irv-float{position:relative!important;right:auto;bottom:auto;margin:-36px 16px 0}.irv-hero h1 .elementor-heading-title,.irv-hero h1.elementor-heading-title{font-size:36px!important;line-height:1.08!important}.irv-hero .elementor-widget-text-editor p{font-size:16.5px;line-height:1.55}.irv-pill .elementor-heading-title{font-size:11px!important;padding:6px 11px}.irv-stat .elementor-heading-title{font-size:34px!important}}
+@media(max-width:767px){.irv-hero{min-height:640px!important}.irv-hero:before{background:linear-gradient(90deg,rgba(7,18,51,.94) 0%,rgba(7,18,51,.86) 60%,rgba(7,18,51,.6) 100%)}.irv-hero h1 .elementor-heading-title,.irv-hero h1.elementor-heading-title{font-size:38px!important}.irv-hero .elementor-widget-text-editor p{font-size:16.5px;line-height:1.55}.irv-hero-side{align-items:flex-start!important}.irv-proof{max-width:190px}.irv-proof p{text-align:left}.irv-stat .elementor-heading-title{font-size:34px!important}.irv-stats .irv-stat+.irv-stat{border-left:0}.irv-stats .irv-stat:nth-child(even){border-left:1px solid var(--e-global-color-irborder)}.irv-checks .elementor-icon-list-items{grid-template-columns:1fr}.irv-float{position:relative!important;right:auto;bottom:auto;margin:-36px 16px 0}.irv-cardrow{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:8px;margin-right:-20px}.irv-cardrow>.irv-card{flex:0 0 78%;scroll-snap-align:start}}
 CSS;
 	$kit = (int) get_option( 'elementor_active_kit' );
 	$st  = get_post_meta( $kit, '_elementor_page_settings', true );
@@ -138,7 +135,7 @@ function irv_build_all() {
 
 	/* Social Media Management */
 	$out[] = irv_rebuild( 2561, [
-		irv_hero( 2714, 'Social media management for estheticians', 'Get 20+ new bookings a month from Instagram.', 'You film for 20 minutes. I plan, script, edit, post and answer your DMs, so your page books clients while you work.', [ 'See packages', '#pricing' ], [ 'Apply for a spot', '#apply' ], irv_glass( 2638, '2.6M views', 'on one Reel I edited and posted' ) ),
+		irv_hero( 2588, 'Social media management for estheticians', 'Get 20+ new bookings a month from Instagram.', 'You film for 20 minutes. I plan, script, edit, post and answer your DMs, so your page books clients while you work.', [ 'See packages', '#pricing' ], [ 'Apply for a spot', '#apply' ], irv_glass( 2638, '2.6M views', 'on one Reel I edited and posted' ) ),
 		irv_stats( [ [ '2.6M', 'Views on one Reel' ], [ '852K', 'Views in 30 days, all from non-followers' ], [ '62K', 'Shares on one Reel' ], [ '4', 'New clinics I take each quarter' ] ] ),
 		irv_split( 2592, '20 min', 'of filming a month from you', 'You film. I do everything else.', 'Every month you get a plan, scripts and edited Reels that show off your results, plus Stories and DM replies that turn viewers into bookings.', [ 'Content strategy and calendar', 'Content research and scripts', 'Reels edited for you', 'Stories built to sell', 'ManyChat comment-to-DM', 'Booking funnel and WhatsApp flow' ], [ 'Apply for a spot', '#apply' ] ),
 		irv_cards( 'What changes when we work together', 'Content is only half of it. The other half is turning views into booked appointments.', [
@@ -155,7 +152,7 @@ function irv_build_all() {
 	$out[] = irv_rebuild( 2573, [
 		irv_hero( 2677, 'Web design for service brands and online stores', 'Hire a web designer who builds sites that book and sell.', 'Fast, mobile-first WordPress sites and WooCommerce stores. Domain, hosting, SEO and free maintenance included. Live in 3 days.', [ 'See pricing', '#pricing' ], [ 'Free website audit', home_url( '/website-audit/' ) ], irv_glass( 3014, 'EssenceCare', 'Online store, live and taking payments' ) ),
 		irv_stats( [ [ '3 days', 'From content form to live site' ], [ '8', 'Websites live for real brands' ], [ '1 to 3 yrs', 'Domain and hosting included' ], [ '$500', 'Starting price, one-time' ] ] ),
-		irv_split( 2591, 'Free', 'maintenance on every plan', 'Built to turn visitors into paying clients.', 'Most sites are digital brochures. Yours will load fast, show up on Google and let people book, pay or message you in one tap.', [ 'Custom mobile-first design', 'Booking and WhatsApp built in', 'Paystack and WooCommerce', 'SEO and Google Search Console', 'Domain, hosting and SSL', 'Free maintenance' ], [ 'Claim a build slot', '#apply' ] ),
+		irv_split( 2593, 'Free', 'maintenance on every plan', 'Built to turn visitors into paying clients.', 'Most sites are digital brochures. Yours will load fast, show up on Google and let people book, pay or message you in one tap.', [ 'Custom mobile-first design', 'Booking and WhatsApp built in', 'Paystack and WooCommerce', 'SEO and Google Search Console', 'Domain, hosting and SSL', 'Free maintenance' ], [ 'Claim a build slot', '#apply' ] ),
 		irv_cards( 'What I build', 'Pick the site your business needs. Every build includes hosting, SEO and maintenance.', [
 			[ 'Business websites', 'Up to 20 pages for clinics, service brands and companies.', 2698, '#pricing' ],
 			[ 'WooCommerce stores', 'Full online stores with Paystack checkout and delivery.', 3014, '#pricing' ],
@@ -182,13 +179,13 @@ function irv_build_all() {
 
 	/* Services */
 	$out[] = irv_rebuild( 2551, [
-		irv_hero( 2679, 'Social media, websites and funnels', 'Pick the problem. I\'ll fix it.', 'Done-for-you social media, websites and sales funnels for service brands, so more people find you, trust you and pay you.', [ 'Book a free call', home_url( '/contact/#book' ) ], [ 'Free website audit', home_url( '/website-audit/' ) ], irv_glass( 2638, '2.6M views', 'on one client Reel' ) ),
+		irv_hero( 2679, 'Social media, websites and funnels', 'Pick the problem. I\'ll fix it.', 'Done-for-you social media, websites and sales funnels for service brands, so more people find you, trust you and pay you.', [ 'Book a free call', home_url( '/contact/#book' ) ], [ 'Free website audit', home_url( '/website-audit/' ) ], irv_glass( 2699, 'Zags Beauty', 'store, live and selling' ) ),
 		irv_stats( [ [ '2.6M', 'Views on one client Reel' ], [ '8', 'Websites live' ], [ '3 days', 'Website launch time' ], [ '3', 'Sales funnels selling now' ] ] ),
 		irv_cards( 'Services', 'Start with one, or combine them into one system that brings clients in every month.', [
 			[ 'Social media management', 'Content, Reels, DMs and bookings. From $500/mo.', 2588, home_url( '/social-media-management/' ) ],
 			[ 'Web design', 'Websites and WooCommerce stores. From $500, live in 3 days.', 2677, home_url( '/web-design/' ) ],
 			[ 'Funnel design', 'Landing pages and funnels that sell on autopilot.', 2678, home_url( '/funnel-design/' ) ],
-			[ 'Academy', 'Courses and AI tools to learn it yourself.', 2637, home_url( '/academy/' ) ],
+			[ 'Academy', 'Courses and AI tools to learn it yourself.', 2593, home_url( '/academy/' ) ],
 		], 0, 'irsurface' ),
 	], [ 'How it works', 'Compare', 'Live work: all', 'Flyer designs', 'Results wall', 'FAQ' ], [
 		irv_band( 'Not sure where to start?', 'Book a free 30-minute call. I will look at your page and site and tell you what will bring clients fastest.', [ 'Book a free call', home_url( '/contact/#book' ) ], [ 'Chat on WhatsApp', $wa ], 2595 ),
@@ -196,14 +193,14 @@ function irv_build_all() {
 
 	/* About */
 	$out[] = irv_rebuild( 2548, [
-		irv_hero( 2636, 'About Igho Reuben', 'I build the systems that get service brands paid.', 'Social media manager, web designer and founder of Esthetics Biz Genius and Social Reubx. I turn attention into paying clients.', [ 'Work with me', home_url( '/services/' ) ], [ 'Learn with me', home_url( '/academy/' ) ], irv_glass( 2638, '2.6M views', 'on one Reel I made' ), 'center 20%' ),
+		irv_hero( 2661, 'About Igho Reuben', 'I build the systems that get service brands paid.', 'Social media manager, web designer and founder of Esthetics Biz Genius and Social Reubx. I turn attention into paying clients.', [ 'Work with me', home_url( '/services/' ) ], [ 'Learn with me', home_url( '/academy/' ) ], irv_glass( 2640, '852K views', 'in 30 days on a client page' ) ),
 	], [ 'My story', 'What I believe', 'Brands I run', 'Stats + testimonial', 'Results wall' ], [
-		irv_band( 'Let\'s build your system.', 'Social media, a website that books, or a funnel that sells. Tell me where you are and I will tell you the fastest way forward.', [ 'See services', home_url( '/services/' ) ], [ 'Chat on WhatsApp', $wa ], 2635 ),
+		irv_band( 'Let\'s build your system.', 'Social media, a website that books, or a funnel that sells. Tell me where you are and I will tell you the fastest way forward.', [ 'See services', home_url( '/services/' ) ], [ 'Chat on WhatsApp', $wa ], 2589 ),
 	] );
 
 	/* Academy */
 	$out[] = irv_rebuild( 2618, [
-		irv_hero( 2680, 'Igho Reuben Academy', 'Learn the exact systems I use to land and keep clients.', 'Courses, AI tools and templates for social media managers and freelancers, with instant access in your dashboard.', [ 'See courses', '#courses' ], [ 'Student login', home_url( '/members/' ) ], irv_glass( 2932, 'AI Profit System', '3,000+ prompts and AI tools' ), 'center 30%' ),
+		irv_hero( 2591, 'Igho Reuben Academy', 'Learn the exact systems I use to land and keep clients.', 'Courses, AI tools and templates for social media managers and freelancers, with instant access in your dashboard.', [ 'See courses', '#courses' ], [ 'Student login', home_url( '/members/' ) ], irv_glass( 2942, 'AI Profit System', '3,000+ prompts and AI tools' ) ),
 		irv_stats( [ [ '5', 'Courses and toolkits' ], [ '3,000+', 'Ready-to-use AI prompts' ], [ '8 weeks', 'SMM Workshop programme' ], [ '13', 'Student reviews on this page' ] ] ),
 	], [ 'Courses (Tutor LMS)', 'Digital products', 'Featured course', 'Student results', 'FAQ', 'Login strip' ], [], [ 'Courses (Tutor LMS)' => 'courses' ] );
 
