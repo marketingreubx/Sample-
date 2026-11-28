@@ -490,6 +490,7 @@ foreach ( [ 'wp_ajax_ir_sa_lead', 'wp_ajax_nopriv_ir_sa_lead' ] as $h ) {
 /* ------------------------------------------------------------------ */
 function ir_sa_css() {
 	return <<<'CSS'
+.ast-container:has(.irsa),.site-content .ast-container:has(.irsa){max-width:none!important;padding-left:0!important;padding-right:0!important}.entry-content:has(.irsa),.ast-article-single:has(.irsa){margin:0!important;padding:0!important}
 .irsa{--n:#0B1530;--b:#1660E8;--o:#FF7A1A;--g:#12B76A;--t:#0B1530;--m:#55627D;--line:#E4E9F2;--soft:#F4F7FC;font-family:'Host Grotesk',-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--t);background:#fff;-webkit-font-smoothing:antialiased}
 .irsa *{box-sizing:border-box}.irsa a{text-decoration:none}
 .irsa-wrap{max-width:1080px;margin:0 auto;padding:0 20px}
