@@ -152,7 +152,7 @@ function ir_sa_scan( $url ) {
 
 	/* Platform and shop */
 	foreach ( [ 'WordPress' => '/wp-content|wp-includes/', 'Shopify' => '/cdn\.shopify|shopify\.com/', 'Wix' => '/wixstatic|wix\.com|_wix/', 'Squarespace' => '/squarespace/', 'Webflow' => '/webflow/', 'GoDaddy Builder' => '/img1\.wsimg\.com/', 'Framer' => '/framer(usercontent)?\.com/', 'Blogger' => '/blogger\.com|blogspot/' ] as $pl => $re ) { if ( preg_match( $re, $low ) ) { $rep['platform'] = $pl; break; } }
-	$rep['ecom'] = (bool) preg_match( '/woocommerce|cdn\.shopify|add[-_]to[-_]cart|wc-ajax|product_cat|data-product_id|\/cart\/?["\']/', $low );
+	$rep['ecom'] = (bool) preg_match( '/cdn\.shopify|add[-_]to[-_]cart|data-product_id|woocommerce-loop-product|wc-block-grid__product|class="[^"]*\bproducts\b[^"]*columns|"@type"\s*:\s*"product"/', $low );
 
 	/* DOM */
 	libxml_use_internal_errors( true );
