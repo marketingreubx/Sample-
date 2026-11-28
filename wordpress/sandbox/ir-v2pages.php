@@ -63,6 +63,7 @@ function irv_cards( $h2, $sub, $cards, $hl = 0, $bg = 'irbg', $id = '' ) {
 	] );
 }
 function irv_band( $h2, $p, $b1, $b2, $img ) {
+	return null;
 	$copy = ir_c( [ 'w' => 56, 'w_t' => 100, 'gap' => 20, 'pad' => [ 64, 56 ], 'pad_m' => [ 40, 24 ] ], [
 		ir_h( $h2, 'h2', 'irh2', 'irwhite' ),
 		ir_text( '<p>' . $p . '</p>', 'irbandmuted', 'irlead', [ 'maxw' => 520 ] ),
@@ -70,6 +71,20 @@ function irv_band( $h2, $p, $b1, $b2, $img ) {
 	] );
 	$media = ir_c( [ 'w' => 40, 'w_t' => 100, 'cls' => 'irv-band-media' ], [ ir_img( irv_att( $img ), '45', [ 'cls' => 'irv-band-img' ] ) ] );
 	return ir_section( [ 'bg' => 'irbg', 'pad' => [ 40, 24, 96, 24 ], 'pad_m' => [ 24, 14, 64, 14 ], 'title' => 'Final CTA' ], [ ir_c( [ 'dir' => 'row', 'dir_t' => 'column', 'bg' => 'irband', 'radius' => 32, 'cls' => 'irv-band ir-on-band', 'align' => 'center', 'justify' => 'space-between' ], [ $copy, $media ] ) ] );
+}
+
+/** Remove section eyebrow labels, check-mark trust lines and decorative badge art from kept sections. */
+function irv_clean( $els ) {
+	$out = [];
+	foreach ( (array) $els as $e ) {
+		$w = $e['widgetType'] ?? ''; $st = $e['settings'] ?? [];
+		if ( $w === 'heading' && ( $st['__globals__']['typography_typography'] ?? '' ) === 'globals/typography?id=accent' ) { continue; }
+		if ( $w === 'text-editor' && strpos( wp_strip_all_tags( (string) ( $st['editor'] ?? '' ) ), '\u{2713}' ) === 0 ) { continue; }
+		if ( $w === 'html' && preg_match( '/RISK|ir-badge|irb-seal|seal/i', (string) ( $st['html'] ?? '' ) ) && strlen( wp_strip_all_tags( (string) $st['html'] ) ) < 80 ) { continue; }
+		if ( ! empty( $e['elements'] ) ) { $e['elements'] = irv_clean( $e['elements'] ); }
+		$out[] = $e;
+	}
+	return $out;
 }
 
 /** Keep chosen existing sections (in the given order), drop the rest, add the new ones. */
@@ -84,6 +99,7 @@ function irv_rebuild( $pid, $top, $keep, $bottom = [], $ids = [] ) {
 		$s = $by[ $t ];
 		if ( ! empty( $ids[ $t ] ) && empty( $s['settings']['_element_id'] ) ) { $s['settings']['_element_id'] = $ids[ $t ]; }
 		$s['settings']['css_classes'] = trim( ( $s['settings']['css_classes'] ?? '' ) . ' irv-kept' );
+		$s['elements'] = irv_clean( $s['elements'] ?? [] );
 		$kept[] = $s;
 	}
 	$els = array_merge( array_values( array_filter( $top ) ), $kept, array_values( array_filter( $bottom ) ) );
