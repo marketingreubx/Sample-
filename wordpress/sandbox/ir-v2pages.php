@@ -112,10 +112,10 @@ function irv_css_layer() {
 .irv-checks .elementor-icon-list-item{margin:0!important;padding:0!important}
 .irv-card{position:relative;transition:transform .2s ease,box-shadow .2s ease;text-decoration:none}
 .irv-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(10,22,51,.35)}
-.irv-card:after{content:"\2197";position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:1px solid var(--e-global-color-irborder);color:var(--e-global-color-irtext);background:#fff}
+.irv-card:after{content:"↗";position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:1px solid var(--e-global-color-irborder);color:var(--e-global-color-irtext);background:#fff}
 .irv-card.is-hl:after{border-color:transparent;color:var(--e-global-color-iraccent)}
 .irv-card h3{padding-right:48px}
-.irv-card-img{margin-top:auto}.irv-card-img img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%}
+.irv-card-img{margin-top:auto}.irv-card-img img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;width:100%}
 .irv-band{overflow:visible}
 .irv-band-media{align-self:stretch}
 .irv-band-img img{border-radius:24px;width:100%;height:100%;min-height:340px;object-fit:cover;margin:-32px 0 -32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
@@ -143,7 +143,7 @@ function irv_build_all() {
 		irv_split( 2592, '20 min', 'of filming a month from you', 'You film. I do everything else.', 'Every month you get a plan, scripts and edited Reels that show off your results, plus Stories and DM replies that turn viewers into bookings.', [ 'Content strategy and calendar', 'Content research and scripts', 'Reels edited for you', 'Stories built to sell', 'ManyChat comment-to-DM', 'Booking funnel and WhatsApp flow' ], [ 'Apply for a spot', '#apply' ] ),
 		irv_cards( 'What changes when we work together', 'Content is only half of it. The other half is turning views into booked appointments.', [
 			[ 'A fully booked calendar', '20+ booking enquiries a month from people near you.', 2590, '#pricing' ],
-			[ 'Content that gets seen', 'Reels built on what is already working in your niche.', 2637, '#results' ],
+			[ 'Content that gets seen', 'Reels built on what is already working in your niche.', 2676, '#results' ],
 			[ 'DMs that become bookings', 'ManyChat and real replies, so no lead goes cold.', 2588, '#pricing' ],
 			[ 'Proof every month', 'A clear report and a strategy call on what to do next.', 2589, '#pricing' ],
 		], 0 ),
