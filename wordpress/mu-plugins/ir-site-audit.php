@@ -139,6 +139,7 @@ function ir_sa_scan( $url ) {
 	if ( is_wp_error( $r ) || $code >= 400 || trim( (string) wp_remote_retrieve_body( $r ) ) === '' ) {
 		$add( 'health', 'critical', 'Your website did not open', 'When we tried to visit your site ' . ( $code ? 'it answered with error ' . $code : 'it did not respond' ) . '. Anyone who clicks your link right now sees an error, so every visitor is lost.', 'Check your hosting and domain renewal first. If the site is old or keeps going down, a rebuild on reliable hosting fixes it for good.', 'broken' );
 		$rep['metrics'] = [ 'load' => $ms, 'weight' => 0, 'requests' => 0, 'broken' => 1, 'links' => 0, 'imgs' => 0 ];
+		$rep['down'] = true;
 		return ir_sa_finish( $rep, $issues, [] );
 	}
 	$resp = $r['http_response'] ?? null;
@@ -378,6 +379,7 @@ function ir_sa_finish( $rep, $issues, $pass ) {
 	$total = (int) round( $total ); if ( $crit ) { $total = min( $total, 69 - 5 * min( 5, $crit - 1 ) ); }
 	usort( $issues, function ( $a, $b ) use ( $ord ) { return $ord[ $a['sev'] ] <=> $ord[ $b['sev'] ]; } );
 	$rep['issues'] = $issues; $rep['passed'] = array_values( $pass ); $rep['cats'] = $sc; $rep['catnames'] = array_map( function ( $c ) { return $c[0]; }, $cats ); $rep['score'] = max( 3, $total );
+	if ( ! empty( $rep['down'] ) ) { $rep['score'] = 5; $rep['cats'] = array_fill_keys( array_keys( $cats ), 0 ); }
 	$rep['counts'] = [ 'critical' => 0, 'high' => 0, 'medium' => 0, 'low' => 0 ];
 	foreach ( $issues as $i ) { $rep['counts'][ $i['sev'] ]++; }
 	$rep['plan'] = ir_sa_pick_plan( $rep );
@@ -387,6 +389,7 @@ function ir_sa_finish( $rep, $issues, $pass ) {
 	return $rep;
 }
 function ir_sa_pick_plan( $rep ) {
+	if ( ! empty( $rep['down'] ) ) { return 'growth'; }
 	if ( ! empty( $rep['ecom'] ) ) { return 'premium'; }
 	$svc = array_column( (array) $rep['issues'], 'svc' );
 	if ( in_array( 'booking', $svc, true ) || in_array( 'payment', $svc, true ) || $rep['score'] < 60 || ( $rep['cats']['leads'] ?? 100 ) < 70 ) { return 'growth'; }
