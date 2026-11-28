@@ -347,14 +347,15 @@ function ir_sa_scan( $url ) {
 	if ( preg_match( '/just another wordpress site|hello world!|sample page/i', $btext . ' ' . $title ) ) { $add( 'health', 'medium', 'Default WordPress text is still showing', 'Leftover demo text like "Just another WordPress site" makes the business look careless.', 'Remove demo content and set your real tagline.', 'content' ); }
 
 	/* ---------------- Bookings and sales ---------------- */
-	$has_wa   = (bool) preg_match( '/wa\.me\/|api\.whatsapp\.com|whatsapp\.com\/send|web\.whatsapp/', $low );
-	$has_tel  = (bool) preg_match( '/href=["\']tel:/', $low );
-	$has_book = (bool) preg_match( '/calendly|tidycal|fresha|booksy|vagaro|acuityscheduling|squareup\.com\/appointments|setmore|simplybook|zenoti|glossgenius|mindbody|bookingpress|amelia|bookly|book now|book an appointment|book appointment|book a session|book your|schedule (an? )?(appointment|consultation|call)/', $low );
+	$has_wa   = (bool) preg_match( '/wa\.me|wa\.link|whatsapp|joinchat|ht[-_]ctc|qlwapp|wpsc-whatsapp|click-to-chat|clicktochat|wati\.io|getbutton\.io|elfsight.*whatsapp/', $low );
+	$has_tel  = (bool) preg_match( '/tel:\+?[\d(]|callto:/', $low );
+	$has_book = (bool) preg_match( '/calendly|tidycal|fresha|booksy|vagaro|acuityscheduling|squareup\.com\/appointments|setmore|simplybook|zenoti|glossgenius|mindbody|bookingpress|amelia|bookly|latepoint|booknetic|appointment|book now|book a|book your|booking|reserve|schedule (an? )?(appointment|consultation|call)/', $low );
 	$has_form = false;
-	foreach ( $q( '//form' ) as $f ) { $fh = strtolower( $dom->saveHTML( $f ) ); if ( preg_match( '/type=["\'](email|tel)|<textarea/', $fh ) && strpos( $fh, 'role="search"' ) === false ) { $has_form = true; break; } }
+	foreach ( $q( '//form' ) as $f ) { $fh = strtolower( $dom->saveHTML( $f ) ); if ( preg_match( '/type=["\'](email|tel)|<textarea|name=["\'][^"\']*(email|phone|message)/', $fh ) && strpos( $fh, 'role="search"' ) === false ) { $has_form = true; break; } }
+	if ( ! $has_form && preg_match( '/wpcf7|wpforms|elementor-form|gform_|ninja-forms|fluentform|frm_form|hsforms|hbspt|typeform|jotform|tally\.so|formspree|mailchimp|mc4wp|klaviyo-form|calendly|tidycal/', $low ) ) { $has_form = true; }
 	$has_pay  = (bool) preg_match( '/paystack|flutterwave|stripe|paypal|woocommerce|squareup|monnify|interswitch|remita|selar|cdn\.shopify|checkout/', $low );
-	$has_ana  = (bool) preg_match( '/googletagmanager|gtag\(|google-analytics|fbq\(|connect\.facebook\.net|clarity\.ms|hotjar|plausible|matomo|static\.klaviyo/', $low );
-	$has_rev  = (bool) preg_match( '/testimonial|reviews?\b|what (our )?(clients|customers) say|★|⭐|5-star|five star|trustpilot/', $low );
+	$has_ana  = (bool) preg_match( '/googletagmanager|gtag|google-analytics|analytics\.js|fbq|fbevents|connect\.facebook\.net|facebook-pixel|pixelyoursite|clarity\.ms|hotjar|plausible|matomo|static\.klaviyo|tiktok\.com\/i18n\/pixel|analytics\.tiktok|sitekit|monsterinsights|wp-statistics|umami|fathom|segment\.com|shopify-analytics/', $low );
+	$has_rev  = (bool) preg_match( '/testimonial|review|what (our )?(clients|customers) say|★|⭐|&#9733;|5-star|five star|trustpilot|trustindex|elfsight|judge\.me|loox|yotpo|stamped|rating/', $low );
 	if ( ! $has_wa && ! $has_tel ) { $add( 'leads', 'high', 'No quick way to call or WhatsApp you', 'Most clients want to ask a quick question before they book. With no tap-to-call or WhatsApp button, they go to a competitor.', 'Add a WhatsApp button and tap-to-call on every page.', 'booking' ); } else { $pass[] = 'Visitors can call or WhatsApp you'; }
 	if ( ! $has_book && ! $rep['ecom'] ) { $add( 'leads', 'high', 'Visitors cannot book online', 'People decide fast. If they cannot pick a time and book on the spot, many never come back.', 'Add online booking (Calendly, TidyCal or WhatsApp booking) with a clear "Book now" button.', 'booking' ); } elseif ( $has_book ) { $pass[] = 'Online booking found'; }
 	if ( ! $has_form && ! $has_wa && ! $has_book ) { $add( 'leads', 'medium', 'No enquiry form', 'Visitors who are not ready to call have no way to leave their details, so you lose warm leads.', 'Add a short enquiry form that sends straight to your email and WhatsApp.', 'booking' ); }
@@ -491,7 +492,7 @@ foreach ( [ 'wp_ajax_ir_sa_lead', 'wp_ajax_nopriv_ir_sa_lead' ] as $h ) {
 function ir_sa_css() {
 	return <<<'CSS'
 .ast-container:has(.irsa),.site-content .ast-container:has(.irsa){max-width:none!important;padding-left:0!important;padding-right:0!important}.entry-content:has(.irsa),.ast-article-single:has(.irsa){margin:0!important;padding:0!important}
-.irsa{--n:#0B1530;--b:#1660E8;--o:#FF7A1A;--g:#12B76A;--t:#0B1530;--m:#55627D;--line:#E4E9F2;--soft:#F4F7FC;font-family:'Host Grotesk',-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--t);background:#fff;-webkit-font-smoothing:antialiased}
+.irsa{overflow-x:hidden;--n:#0B1530;--b:#1660E8;--o:#FF7A1A;--g:#12B76A;--t:#0B1530;--m:#55627D;--line:#E4E9F2;--soft:#F4F7FC;font-family:'Host Grotesk',-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--t);background:#fff;-webkit-font-smoothing:antialiased}
 .irsa *{box-sizing:border-box}.irsa a{text-decoration:none}
 .irsa-wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .irsa-hero{background:radial-gradient(1200px 500px at 80% -10%,#1d3a8a 0,transparent 60%),var(--n);color:#fff;padding:72px 0 64px;text-align:center}
@@ -516,14 +517,14 @@ function ir_sa_css() {
 .irsa-top{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 24px 60px -34px rgba(11,21,48,.4)}
 .irsa-ring{position:relative;width:200px;height:200px;margin:0 auto}.irsa-ring svg{transform:rotate(-90deg)}.irsa-ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:56px;font-weight:800;letter-spacing:-.03em}.irsa-ring b small{font-size:14px;font-weight:600;color:var(--m);letter-spacing:0}
 .irsa-site{font-size:14px;color:var(--m);margin:0 0 6px;word-break:break-all}.irsa-verdict{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
-.irsa-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.irsa-pill{font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--soft)}
+.irsa-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.irsa-pill{font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
 .irsa-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 0}.irsa-stat{background:var(--soft);border-radius:16px;padding:14px}.irsa-stat b{display:block;font-size:22px;font-weight:800}.irsa-stat span{font-size:13px;color:var(--m)}
 .irsa-acts{display:flex;flex-wrap:wrap;gap:10px}
 .irsa-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 0}.irsa-cat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.irsa-cat div{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:10px}.irsa-bar{height:8px;background:#EEF2F8;border-radius:9px;overflow:hidden}.irsa-bar i{display:block;height:100%;border-radius:9px}
 .irsa-h2{font-size:clamp(24px,3.2vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.irsa-lead{color:var(--m);font-size:17px;margin:0 0 24px;line-height:1.6}
-.irsa-iss{background:#fff;border:1px solid var(--line);border-left:5px solid #98A2B3;border-radius:18px;padding:20px 22px;margin:0 0 14px}
+.irsa-iss{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 14px}
 .irsa-iss h4{font-size:18px;line-height:1.35;margin:8px 0 8px}.irsa-iss p{margin:0 0 8px;color:#3B4763;font-size:15.5px;line-height:1.6}.irsa-iss .fx{color:var(--t)}.irsa-iss .fx b{color:var(--b)}
-.irsa-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:6px}.irsa-cat-t{font-size:12.5px;color:var(--m);font-weight:600}
+.irsa-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-right:10px}.irsa-tag:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.irsa-cat-t{font-size:12.5px;color:var(--m);font-weight:600}
 .irsa-iss ul{margin:6px 0 10px;padding-left:18px;font-size:13.5px;color:var(--m);word-break:break-all}
 .irsa-iss .fixme{display:inline-block;margin-top:4px;font-weight:700;font-size:14.5px;color:var(--b)}
 .irsa-lock{position:relative}.irsa-lock .irsa-blur{filter:blur(6px);pointer-events:none;user-select:none;max-height:520px;overflow:hidden}
@@ -610,14 +611,14 @@ function steps(){var s=document.querySelectorAll('.irsa-step'),i=0;s.forEach(fun
 function stepsDone(){clearInterval(tick);document.querySelectorAll('.irsa-step').forEach(function(x){x.className='irsa-step done'})}
 function unlocked(id){try{return localStorage.getItem('irsa_u_'+id)==='1'}catch(e){return false}}
 function issue(i,n){var s=SEV[i.sev]||SEV.low,d='';if(i.detail&&i.detail.length){d='<ul>'+i.detail.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
- return '<div class="irsa-iss" style="border-left-color:'+s[1]+'"><span class="irsa-tag" style="color:'+s[1]+';background:'+s[2]+'">'+s[0]+'</span><span class="irsa-cat-t">'+esc(R.catnames[i.cat]||'')+'</span><h4>'+(n+1)+'. '+esc(i.title)+'</h4><p>'+esc(i.why)+'</p>'+d+'<p class="fx"><b>How to fix:</b> '+esc(i.fix)+'</p><a class="fixme" href="'+esc(R.fix)+'#svc-'+esc(i.svc)+'">Fix this for me &rarr;</a></div>'}
+ return '<div class="irsa-iss"><span class="irsa-tag" style="color:'+s[1]+'">'+s[0]+'</span><span class="irsa-cat-t">'+esc(R.catnames[i.cat]||'')+'</span><h4>'+(n+1)+'. '+esc(i.title)+'</h4><p>'+esc(i.why)+'</p>'+d+'<p class="fx"><b>How to fix:</b> '+esc(i.fix)+'</p><a class="fixme" href="'+esc(R.fix)+'#svc-'+esc(i.svc)+'">Fix this for me &rarr;</a></div>'}
 function verdict(s,n){if(n===0)return 'Your website is in great shape.';if(s<45)return 'Your website is losing you clients every day.';if(s<60)return 'Your website is costing you bookings.';if(s<85)return 'Good, but you are leaving money on the table.';return 'Strong website, with a few quick wins.'}
 function render(rep){R=rep;var s=rep.score,c=col(s),n=rep.issues.length,m=rep.metrics||{},circ=2*Math.PI*86,off=circ*(1-s/100),cn=rep.counts;
  var pl=C.plans[rep.plan],top=rep.issues.slice(0,3).map(function(i){return i.title}).join('; ');
  var fixMsg='Hi Reuben, I just audited '+rep.host+' with your free tool. Score: '+s+'/100 with '+n+' issues ('+top+'). I want you to fix it. My report: '+rep.fix;
  var h='<section class="irsa-sec irsa-soft"><div class="irsa-wrap"><div class="irsa-top"><div class="irsa-ring"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="#EEF2F8" stroke-width="16"/><circle cx="100" cy="100" r="86" fill="none" stroke="'+c+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+circ+'" id="irsaArc" style="transition:stroke-dashoffset 1.4s ease"/></svg><b style="color:'+c+'">'+s+'<small>out of 100</small></b></div>'
  +'<div><p class="irsa-site">'+esc(rep.url)+(rep.platform?' · Built with '+esc(rep.platform):'')+'</p><h2 class="irsa-verdict">'+verdict(s,n)+'</h2><p style="margin:0;color:#3B4763;font-size:16.5px;line-height:1.6">We found <b>'+n+' issue'+(n===1?'':'s')+'</b> on your homepage'+(n?' that affect your speed, Google ranking and bookings.':'.')+'</p>'
- +'<div class="irsa-pills">'+['critical','high','medium','low'].filter(function(k){return cn[k]}).map(function(k){return '<span class="irsa-pill" style="color:'+SEV[k][1]+';background:'+SEV[k][2]+'">'+cn[k]+' '+SEV[k][0].toLowerCase()+'</span>'}).join('')+'</div>'
+ +'<div class="irsa-pills">'+['critical','high','medium','low'].filter(function(k){return cn[k]}).map(function(k){return '<span class="irsa-pill" style="color:'+SEV[k][1]+'">'+cn[k]+' '+SEV[k][0].toLowerCase()+'</span>'}).join('')+'</div>'
  +'<div class="irsa-acts"><a class="irsa-btn o" href="'+esc(rep.fix)+'">Fix these issues now</a><a class="irsa-btn wa" href="'+wa(fixMsg)+'" target="_blank" rel="noopener">Talk to me on WhatsApp</a></div></div></div>'
  +'<div class="irsa-stats"><div class="irsa-stat"><b>'+(m.load?(m.load/1000).toFixed(1)+'s':'n/a')+'</b><span>Load time</span></div><div class="irsa-stat"><b>'+(m.weight?(m.weight>1048576?(m.weight/1048576).toFixed(1)+' MB':Math.round(m.weight/1024)+' KB'):'n/a')+'</b><span>Page size</span></div><div class="irsa-stat"><b>'+(m.requests||0)+'</b><span>Files loaded</span></div><div class="irsa-stat"><b>'+(m.broken||0)+'</b><span>Broken links and images</span></div></div>'
  +(rep.psi?'<p style="margin:14px 0 0;color:#55627D;font-size:14px">Google PageSpeed (mobile): <b>'+rep.psi.perf+'/100</b> · Main content shows in '+rep.psi.lcp+'s</p>':'')
