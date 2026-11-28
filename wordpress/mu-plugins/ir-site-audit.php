@@ -533,6 +533,14 @@ function ir_sa_css() {
 .irsa-cta{background:var(--n);color:#fff;border-radius:28px;padding:40px;text-align:center}.irsa-cta h2{color:#fff;margin:0 0 10px;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em;line-height:1.1}.irsa-cta p{color:#C9D3EA;margin:0 auto 22px;max-width:600px;font-size:17px;line-height:1.6}.irsa-cta .irsa-acts{justify-content:center}
 .irsa-sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:9990;display:none;align-items:center;gap:12px;background:var(--n);color:#fff;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}.irsa-sticky b{font-size:15px;flex:1}.irsa-sticky .irsa-btn{padding:12px 18px;font-size:14.5px}
 .irsa-how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.irsa-how div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}.irsa-how b{display:block;font-size:13px;color:var(--o);letter-spacing:.1em;margin-bottom:6px}.irsa-how h4{margin:0 0 6px;font-size:18px}.irsa-how p{margin:0;color:var(--m);font-size:15px;line-height:1.55}
+.irsa-hero--img{background:linear-gradient(90deg,rgba(7,18,51,.96) 0%,rgba(7,18,51,.88) 50%,rgba(7,18,51,.6) 100%),var(--irsa-img) center/cover no-repeat;text-align:left;padding:130px 0 100px}
+.irsa-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.irsa-hero--img h1,.irsa-hero--img .irsa-sub{margin-left:0;margin-right:0}.irsa-hero--img .irsa-form{margin:0}.irsa-hero--img .irsa-chips{justify-content:flex-start}.irsa-hero--img .irsa-err{margin-left:0}.irsa-hero--img .irsa-acts{justify-content:flex-start!important}.irsa-hero--img .irsa-inc{justify-content:flex-start}
+.irsa-hero-vis{position:relative;height:440px}.irsa-shot{position:absolute;width:80%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:14px;border:6px solid #fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}.irsa-shot.a{right:0;top:0;transform:rotate(3deg)}.irsa-shot.b{left:0;bottom:0;transform:rotate(-4deg)}
+.irsa-split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}.irsa-split-img{width:100%;border-radius:28px;aspect-ratio:4/5;object-fit:cover}
+.irsa-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--line)}.irsa-list div{padding:16px 0;border-bottom:1px solid var(--line)}.irsa-list b{display:block;font-size:16.5px;margin-bottom:4px}.irsa-list span{color:var(--m);font-size:15px;line-height:1.55}
+.irsa-work{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.irsa-work a{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--t)}.irsa-work img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}.irsa-work span{display:block;padding:12px 14px;font-weight:700}
+@media(max-width:820px){.irsa-hero--img{padding:110px 0 56px}.irsa-hero-grid{grid-template-columns:1fr;gap:28px}.irsa-hero-vis{height:240px}.irsa-split{grid-template-columns:1fr;gap:28px}.irsa-split-img{aspect-ratio:16/10}.irsa-list{grid-template-columns:1fr}.irsa-work{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.irsa-work a{flex:0 0 72%;scroll-snap-align:start}}
 @media(max-width:820px){.irsa-top{grid-template-columns:1fr;text-align:center;padding:24px}.irsa-acts{justify-content:center}.irsa-pills{justify-content:center}.irsa-stats{grid-template-columns:repeat(2,1fr)}.irsa-cats{grid-template-columns:repeat(2,1fr)}.irsa-how{grid-template-columns:1fr}.irsa-pass{grid-template-columns:1fr}.irsa-sticky.on{display:flex}}
 @media(max-width:560px){.irsa-hero{padding:52px 0 46px}.irsa-form{flex-direction:column;border-radius:22px}.irsa-form .irsa-btn{width:100%}.irsa-cats{grid-template-columns:1fr}.irsa-cta{padding:30px 20px}.irsa-gate{padding:20px}}
 CSS;
@@ -545,30 +553,42 @@ add_shortcode( 'ir_site_audit', function () {
 	?>
 <style><?php echo ir_sa_css(); // phpcs:ignore ?></style>
 <div class="irsa" id="irsa">
-	<section class="irsa-hero"><div class="irsa-wrap">
-		<span class="irsa-eb">Free website audit</span>
+	<section class="irsa-hero irsa-hero--img" style="--irsa-img:url('<?php echo esc_url( (string) wp_get_attachment_image_url( 2677, 'full' ) ); ?>')"><div class="irsa-wrap irsa-hero-grid">
+		<div class="irsa-hero-copy">
 		<h1>Is your website <em>losing you clients?</em> Find out in 60 seconds.</h1>
-		<p class="irsa-sub">Paste your website link. I check 40+ things that cost you bookings and sales: speed, mobile, Google, broken links, security and how easy it is to book or buy. Then I show you exactly what to fix.</p>
+		<p class="irsa-sub">Paste your link. I check 40+ things that cost you bookings and sales: speed, mobile, Google, broken links, security and how easy it is to book or buy.</p>
 		<form class="irsa-form" id="irsaForm" novalidate><input id="irsaUrl" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" aria-label="Your website address"><button class="irsa-btn o" type="submit">Audit my website</button></form>
 		<div class="irsa-err" id="irsaErr" hidden></div>
-		<div class="irsa-chips"><span>100% free</span><span>See your score instantly</span><span>WordPress, Wix, Shopify and more</span></div>
+		<div class="irsa-chips"><span>100% free</span><span>Score in 60 seconds</span><span>WordPress, Wix, Shopify and more</span></div>
+		</div>
+		<div class="irsa-hero-vis" aria-hidden="true"><img class="irsa-shot a" src="<?php echo esc_url( (string) wp_get_attachment_image_url( 3014, 'large' ) ); ?>" alt=""><img class="irsa-shot b" src="<?php echo esc_url( (string) wp_get_attachment_image_url( 2699, 'large' ) ); ?>" alt=""></div>
 	</div></section>
 	<section class="irsa-sec irsa-soft" id="irsaRun" hidden><div class="irsa-wrap"><div class="irsa-run">
 		<h3>Auditing your website...</h3><p id="irsaRunHost">This takes about 30 to 60 seconds.</p>
 		<div class="irsa-step"><i></i>Opening your website</div><div class="irsa-step"><i></i>Measuring speed and page size</div><div class="irsa-step"><i></i>Checking every link and image</div><div class="irsa-step"><i></i>Reviewing Google and SEO setup</div><div class="irsa-step"><i></i>Checking mobile and security</div><div class="irsa-step"><i></i>Looking at how visitors book or buy</div>
 	</div></div></section>
 	<div id="irsaOut"></div>
-	<section class="irsa-sec" id="irsaHow"><div class="irsa-wrap">
-		<h2 class="irsa-h2">What the audit checks</h2><p class="irsa-lead">The same checks I run before every website I build for clients.</p>
-		<div class="irsa-how">
-			<div><b>01</b><h4>Speed and size</h4><p>Load time, page weight, oversized images, compression, caching and scripts that slow you down.</p></div>
-			<div><b>02</b><h4>Google and SEO</h4><p>Titles, descriptions, headlines, sitemap, schema, social previews and anything hiding you from Google.</p></div>
-			<div><b>03</b><h4>Broken parts</h4><p>Broken links and images, dead buttons, placeholder text, insecure files and an outdated footer.</p></div>
-			<div><b>04</b><h4>Mobile</h4><p>Whether your site fits phones properly, where most of your visitors are.</p></div>
-			<div><b>05</b><h4>Security and trust</h4><p>SSL padlock, secure redirects, security headers, privacy policy and reviews.</p></div>
-			<div><b>06</b><h4>Bookings and sales</h4><p>WhatsApp and call buttons, online booking, payments, calls to action and visitor tracking.</p></div>
+	<div id="irsaHow">
+	<section class="irsa-sec"><div class="irsa-wrap irsa-split">
+		<img class="irsa-split-img" src="<?php echo esc_url( (string) wp_get_attachment_image_url( 2591, 'large' ) ); ?>" alt="Checking a website on a laptop" loading="lazy">
+		<div>
+			<h2 class="irsa-h2">The same checks I run before every website I build</h2>
+			<p class="irsa-lead">You get a score, the problems ranked by how much they cost you, and a plain-English fix for each one.</p>
+			<div class="irsa-list">
+				<div><b>Speed and size</b><span>Load time, page weight, oversized images, compression and caching.</span></div>
+				<div><b>Google and SEO</b><span>Titles, descriptions, sitemap, schema and anything hiding you from Google.</span></div>
+				<div><b>Broken parts</b><span>Broken links and images, dead buttons and leftover placeholder text.</span></div>
+				<div><b>Mobile</b><span>Whether your site fits phones, where most of your visitors are.</span></div>
+				<div><b>Security and trust</b><span>The padlock, secure redirects, privacy policy and reviews.</span></div>
+				<div><b>Bookings and sales</b><span>WhatsApp and call buttons, online booking, payments and tracking.</span></div>
+			</div>
 		</div>
 	</div></section>
+	<section class="irsa-sec irsa-soft"><div class="irsa-wrap">
+		<h2 class="irsa-h2">Websites I have built</h2><p class="irsa-lead">Fast, mobile-first and built to book or sell. Tap any of them.</p>
+		<div class="irsa-work"><a href="https://essencecare.ng/" target="_blank" rel="noopener"><img src="<?php echo esc_url( (string) wp_get_attachment_image_url( 3014, 'large' ) ); ?>" alt="EssenceCare website" loading="lazy"><span>EssenceCare &rarr;</span></a><a href="https://zagsbeauty.com/" target="_blank" rel="noopener"><img src="<?php echo esc_url( (string) wp_get_attachment_image_url( 2699, 'large' ) ); ?>" alt="Zags Beauty website" loading="lazy"><span>Zags Beauty &rarr;</span></a><a href="https://snow-alligator-863694.hostingersite.com/" target="_blank" rel="noopener"><img src="<?php echo esc_url( (string) wp_get_attachment_image_url( 3015, 'large' ) ); ?>" alt="Iranda Aesthetics website" loading="lazy"><span>Iranda Aesthetics &rarr;</span></a><a href="https://red-dugong-373912.hostingersite.com/" target="_blank" rel="noopener"><img src="<?php echo esc_url( (string) wp_get_attachment_image_url( 3017, 'large' ) ); ?>" alt="99 Medspa website" loading="lazy"><span>99 Medspa &rarr;</span></a></div>
+	</div></section>
+	</div>
 	<div class="irsa-sticky" id="irsaSticky"><b id="irsaStickyT"></b><a class="irsa-btn o" id="irsaStickyA" href="#">Fix it now</a></div>
 </div>
 <script>window.IRSA=<?php echo wp_json_encode( $cfg ); ?>;</script>
@@ -648,8 +668,7 @@ add_shortcode( 'ir_site_fix', function () {
 	echo $css; // phpcs:ignore
 	?>
 <div class="irsa">
-	<section class="irsa-hero"><div class="irsa-wrap">
-		<span class="irsa-eb">Your website fix plan</span>
+	<section class="irsa-hero irsa-hero--img" style="--irsa-img:url('<?php echo esc_url( (string) wp_get_attachment_image_url( 2677, 'full' ) ); ?>')"><div class="irsa-wrap">
 		<h1><?php echo esc_html( $host ); ?> has <em><?php echo (int) $n; ?> problem<?php echo $n === 1 ? '' : 's'; ?></em> costing you clients. Here is how I fix every one in 3 days.</h1>
 		<p class="irsa-sub">Your score today is <b style="color:<?php echo esc_attr( $col ); ?>"><?php echo $s; ?>/100</b>. The sites I build score 90+, load fast on phones, show up on Google and turn visitors into bookings.</p>
 		<div class="irsa-acts" style="justify-content:center"><a class="irsa-btn o" href="<?php echo esc_url( $wa( $fixmsg ) ); ?>" target="_blank" rel="noopener">Fix my website now</a><a class="irsa-btn wa" href="<?php echo esc_url( $wa( $callmsg ) ); ?>" target="_blank" rel="noopener">Book a call on WhatsApp</a></div>
