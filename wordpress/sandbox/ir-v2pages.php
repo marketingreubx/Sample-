@@ -79,7 +79,7 @@ function irv_clean( $els ) {
 	foreach ( (array) $els as $e ) {
 		$w = $e['widgetType'] ?? ''; $st = $e['settings'] ?? [];
 		if ( $w === 'heading' && ( $st['__globals__']['typography_typography'] ?? '' ) === 'globals/typography?id=accent' ) { continue; }
-		if ( $w === 'text-editor' && strpos( wp_strip_all_tags( (string) ( $st['editor'] ?? '' ) ), '\u{2713}' ) === 0 ) { continue; }
+		if ( $w === 'text-editor' && strpos( wp_strip_all_tags( (string) ( $st['editor'] ?? '' ) ), "\u{2713}" ) === 0 ) { continue; }
 		if ( $w === 'html' && preg_match( '/RISK|ir-badge|irb-seal|seal/i', (string) ( $st['html'] ?? '' ) ) && strlen( wp_strip_all_tags( (string) $st['html'] ) ) < 80 ) { continue; }
 		if ( ! empty( $e['elements'] ) ) { $e['elements'] = irv_clean( $e['elements'] ); }
 		$out[] = $e;
