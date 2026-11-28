@@ -281,3 +281,6 @@ add_shortcode( 'ir_ig_plan', function () {
 } );
 
 add_filter( 'wp_robots', function ( $r ) { if ( is_page( 'instagram-plan' ) ) { $r['noindex'] = true; $r['nofollow'] = true; } return $r; } );
+
+/* The old content calendar lead magnet now points to the Instagram audit. */
+add_action( 'template_redirect', function () { if ( is_page( 'calendar' ) ) { wp_safe_redirect( home_url( '/instagram-audit/' ), 301 ); exit; } } );
