@@ -70,8 +70,9 @@ function ir_ig_analyse( $p ) {
 	if ( $link === '' && empty( $p['externalUrls'] ) ) { $add( 'high', 'There is no link in your bio', 'Interested people have nowhere to book, so they DM and wait, or go to a competitor.', 'Add one link that opens booking and WhatsApp.', 'booking' ); }
 	elseif ( preg_match( '/linktr\.ee|beacons|linkin\.bio|lnk\.bio|taplink|campsite|bio\.link|msha\.ke/', $link ) ) { $add( 'medium', 'Your bio link is a list of many links', 'Every extra tap loses clients. A page of links makes people choose instead of book.', 'Use one link that goes straight to booking, with your top treatments first.', 'booking' ); }
 	else { $pass[] = 'Bio link in place'; }
-	$hl = (int) ( $p['highlightReelCount'] ?? 0 );
-	if ( $hl === 0 ) { $add( 'high', 'You have no Story highlights', 'New visitors check highlights for prices, results and reviews. With none, they have to DM and many never do.', 'Create branded highlights: Services, Prices, Results, Reviews and Book.', 'profile' ); }
+	$hl = isset( $p['highlightReelCount'] ) ? (int) $p['highlightReelCount'] : -1;
+	if ( $hl === -1 ) { /* not reported by Instagram for this profile: skip */ }
+	elseif ( $hl === 0 ) { $add( 'high', 'You have no Story highlights', 'New visitors check highlights for prices, results and reviews. With none, they have to DM and many never do.', 'Create branded highlights: Services, Prices, Results, Reviews and Book.', 'profile' ); }
 	elseif ( $hl < 4 ) { $add( 'medium', 'You only have ' . $hl . ' highlight' . ( $hl > 1 ? 's' : '' ), 'Clients look for prices, results, reviews and how to book. Missing ones mean more questions and fewer bookings.', 'Add highlights for Services, Prices, Results, Reviews and Book, with matching covers.', 'profile' ); }
 	else { $pass[] = $hl . ' highlights'; }
 	if ( (int) ( $p['postsCount'] ?? 0 ) < 20 ) { $add( 'medium', 'Your page has very few posts', 'A thin grid looks new or inactive, so visitors do not trust you with their skin yet.', 'Build up your grid with results, treatments and tips.', 'content' ); }
