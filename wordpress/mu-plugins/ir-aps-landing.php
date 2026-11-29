@@ -304,7 +304,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.
 	<div>
 		<h1>Your clients pay for results, <em>not hours.</em> Deliver a week of work in one evening.</h1>
 		<p class="lead" style="margin:20px 0 28px">Content calendars, captions, scripts, proposals and ads, done properly in minutes. 3,000+ ready prompts and AI tools that turn ChatGPT into the assistant you never had.</p>
-		<a class="btn" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get the AI Profit System <?php echo $I( 'arrow' ); // phpcs:ignore ?></a>
+		<a class="btn" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get it for <?php echo $n; // phpcs:ignore ?> <?php echo $I( 'arrow' ); // phpcs:ignore ?></a>
 		<div class="proofline"><span class="stars"><?php echo str_repeat( $I( 'star' ), 5 ); // phpcs:ignore ?></span>"I used the prompt to create a calendar and my client loved it." Miss T</div>
 	</div>
 	<img class="heroimg cover" src="<?php echo ir_aps_img( 2932, 'large' ); ?>" alt="The AI Profit System" width="720" height="900" style="max-width:420px;justify-self:center">
@@ -360,10 +360,12 @@ f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.
 <section class="sec alt"><div class="w">
 	<h2 style="text-align:center">Everything you get</h2>
 	<div class="offer">
-		<ul style="margin-top:4px">
+		<p class="small" style="margin:0">One-time payment</p>
+		<div class="price"><b><?php echo $n; // phpcs:ignore ?></b><s><?php echo $w; // phpcs:ignore ?></s></div>
+		<ul>
 			<?php foreach ( $inside as $c ) { echo '<li class="li y">' . $I( 'check' ) . '<span><b>' . esc_html( $c[1] ) . '.</b> ' . esc_html( $c[2] ) . '</span></li>'; } // phpcs:ignore ?>
 		</ul>
-		<a class="btn full" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get instant access on Selar <?php echo $I( 'arrow' ); // phpcs:ignore ?></a>
+		<a class="btn full" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get instant access for <?php echo $n; // phpcs:ignore ?> <?php echo $I( 'arrow' ); // phpcs:ignore ?></a>
 		<div class="trust"><span><?php echo $I( 'lock' ); // phpcs:ignore ?>Secure checkout on Selar</span><span><?php echo $I( 'bolt' ); // phpcs:ignore ?>Instant access</span><span><?php echo $I( 'refresh' ); // phpcs:ignore ?>Free updates</span></div>
 	</div>
 </div></section>
@@ -371,11 +373,11 @@ f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.
 <section class="sec"><div class="wn faq">
 	<h2>Questions</h2>
 	<?php foreach ( $faq as $f ) { echo '<details><summary>' . esc_html( $f[0] ) . $I( 'plus' ) . '</summary><p>' . esc_html( $f[1] ) . '</p></details>'; } // phpcs:ignore ?>
-	<div style="text-align:center;margin-top:40px"><a class="btn" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get the AI Profit System <?php echo $I( 'arrow' ); // phpcs:ignore ?></a></div>
+	<div style="text-align:center;margin-top:40px"><a class="btn" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get it for <?php echo $n; // phpcs:ignore ?> <?php echo $I( 'arrow' ); // phpcs:ignore ?></a></div>
 </div></section>
 
 <footer class="foot"><div class="w">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Igho Reuben · <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy</a> · <a href="<?php echo esc_url( home_url( '/terms-of-service/' ) ); ?>">Terms</a></div></footer>
-<div class="sticky"><div class="t"><b>AI Profit System</b>One payment, instant access</div><a class="btn" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get access</a></div>
+<div class="sticky"><div class="t"><b><?php echo $n; // phpcs:ignore ?></b>One payment, instant access</div><a class="btn" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get access</a></div>
 </body></html>
 	<?php
 	endif;
