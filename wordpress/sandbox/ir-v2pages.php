@@ -24,7 +24,7 @@ function irv_hero( $img, $pill, $h1, $sub, $b1, $b2 = null, $float = null, $pos 
 		ir_c( [ 'dir' => 'row', 'gap' => 10, 'cls' => 'irv-hero-btns' ], [ ir_btn( $b1[0], $b1[1], 'primary' ), $b2 ? ir_btn( $b2[0], $b2[1], 'white' ) : null ] ),
 	] );
 	$right = $float ? ir_c( [ 'w' => 34, 'align' => 'flex-end', 'cls' => 'irv-hero-side', 'hide_m' => 1 ], [ $float ] ) : null;
-	return ir_section( [ 'title' => 'Hero', 'cls' => 'irv-hero', 'dir' => 'row', 'dir_t' => 'row', 'dir_m' => 'column', 'justify' => 'space-between', 'align' => 'flex-end', 'gap' => 32, 'gap_m' => 28, 'pad' => [ 150, 24, 88, 24 ], 'pad_m' => [ 96, 20, 56, 20 ], 'minh' => 700, 'set' => irv_bgimg( $img, $pos ) ], [ $left, $right ] );
+	return ir_section( [ 'title' => 'Hero', 'cls' => 'irv-hero', 'dir' => 'row', 'dir_t' => 'row', 'dir_m' => 'column', 'justify' => 'space-between', 'align' => 'flex-end', 'gap' => 32, 'gap_m' => 28, 'pad' => [ 150, 24, 88, 24 ], 'pad_m' => [ 72, 20, 64, 20 ], 'minh' => 700, 'set' => irv_bgimg( $img, $pos ) + [ 'min_height_mobile' => ir_px( 0 ), 'min_height_tablet' => ir_px( 560 ) ] ], [ $left, $right ] );
 }
 function irv_stats( $items ) {
 	$cells = [];
