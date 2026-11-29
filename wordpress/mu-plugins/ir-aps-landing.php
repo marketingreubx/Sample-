@@ -101,7 +101,7 @@ function ir_aps_css( $theme ) {
 		? '--bg:#0A1230;--bg2:#0F1A40;--card:#13214D;--line:#22346A;--ink:#F4F7FF;--muted:#AEBBDA;--acc:#FF7A1A;--acc2:#FF9A52;--btn:#FF7A1A;--btnh:#E8650E;--btnt:#0A1230;'
 		: '--bg:#FFFFFF;--bg2:#F5F7FC;--card:#FFFFFF;--line:#E4E9F2;--ink:#0B1530;--muted:#55627D;--acc:#1660E8;--acc2:#1660E8;--btn:#0FA968;--btnh:#0B8E57;--btnt:#FFFFFF;';
 	return ':root{' . $v . '}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Host Grotesk",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html,body{overflow-x:hidden}.hgrid>*{min-width:0}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Host Grotesk",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit}
 .w{max-width:1080px;margin:0 auto;padding:0 20px}.wn{max-width:760px;margin:0 auto;padding:0 20px}
 .top{background:' . ( $dark ? '#060C22' : '#0B1530' ) . ';color:#DCE4F7;font-size:14px;text-align:center;padding:10px 16px}.top b{color:#fff}
@@ -110,7 +110,7 @@ h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}h2{font-size:clamp(28px,3.8v
 h1 em,h2 em{font-style:normal;color:var(--acc)}
 .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);line-height:1.6}
 .sec{padding:84px 0}.alt{background:var(--bg2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--btn);color:var(--btnt);text-decoration:none;font:700 17px/1 inherit;padding:19px 30px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 14px 30px -14px var(--btn);transition:transform .15s,background .15s}.btn:hover{background:var(--btnh);transform:translateY(-1px)}.btn .i{width:19px;height:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--btn);color:var(--btnt);text-decoration:none;font-family:inherit;font-weight:700;font-size:17px;line-height:1;padding:19px 30px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 14px 30px -14px var(--btn);transition:transform .15s,background .15s}.btn:hover{background:var(--btnh);transform:translateY(-1px)}.btn .i{width:19px;height:19px}
 .btn.full{width:100%}.small{font-size:14px;color:var(--muted)}
 .hero{padding:56px 0 72px}.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .who{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--muted);margin:0 0 18px}.who img{width:36px;height:36px;border-radius:50%;object-fit:cover}
@@ -130,8 +130,8 @@ h1 em,h2 em{font-style:normal;color:var(--acc)}
 .me{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center}.me img{border-radius:22px;aspect-ratio:4/5;object-fit:cover}
 .foot{padding:34px 0 110px;text-align:center;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}.foot a{color:var(--muted)}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:' . ( $dark ? 'rgba(10,18,48,.96)' : 'rgba(255,255,255,.97)' ) . ';border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;gap:12px;backdrop-filter:blur(10px)}.sticky .t{flex:1;font-size:14px;line-height:1.3}.sticky .t b{display:block;font-size:17px}.sticky .btn{padding:14px 18px;font-size:15px}
-.modal{position:fixed;inset:0;z-index:60;background:rgba(6,12,34,.6);display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}.mbox{background:#fff;color:#0B1530;border-radius:22px;width:100%;max-width:440px;padding:28px;position:relative}.mbox h3{font-size:22px;margin-bottom:6px}.mbox p{margin:0 0 16px;color:#55627D;font-size:15px}.mbox label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}.mbox input{width:100%;border:1.5px solid #E4E9F2;border-radius:12px;padding:14px;font:500 16px inherit;margin:0 0 14px;outline:0}.mbox input:focus{border-color:#1660E8}.mx{position:absolute;top:12px;right:12px;background:none;border:0;cursor:pointer;color:#55627D;padding:6px}.merr{color:#B42318;font-size:14px;margin:10px 0 0}.mok{background:#ECFDF3;color:#067647;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600}
-@media(max-width:860px){.hgrid,.vs,.fit,.me{grid-template-columns:1fr}.hgrid{gap:28px}.cards,.steps{grid-template-columns:1fr}.revs{columns:1}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.sec{padding:60px 0}.hero{padding:34px 0 52px}.sticky{display:flex}.me img{max-width:260px}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(6,12,34,.6);display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}.mbox{background:#fff;color:#0B1530;border-radius:22px;width:100%;max-width:440px;padding:28px;position:relative}.mbox h3{font-size:22px;margin-bottom:6px}.mbox p{margin:0 0 16px;color:#55627D;font-size:15px}.mbox label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}.mbox input{width:100%;border:1.5px solid #E4E9F2;border-radius:12px;padding:14px;font-family:inherit;font-weight:500;font-size:16px;margin:0 0 14px;outline:0}.mbox input:focus{border-color:#1660E8}.mx{position:absolute;top:12px;right:12px;background:none;border:0;cursor:pointer;color:#55627D;padding:6px}.merr{color:#B42318;font-size:14px;margin:10px 0 0}.mok{background:#ECFDF3;color:#067647;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600}
+@media(max-width:860px){.hgrid,.vs,.fit,.me{grid-template-columns:1fr}.hgrid{gap:28px}.cards,.steps{grid-template-columns:1fr}.revs{columns:1}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.sec{padding:60px 0}.hero{padding:34px 0 52px}.sticky{display:flex}.me img{max-width:260px}.heroimg.cover{max-width:300px!important;margin:0 auto}}
 ';
 }
 
@@ -208,7 +208,6 @@ function ir_aps_page( $v ) {
 <section class="sec"><div class="w">
 	<h2>What buyers are saying</h2>
 	<p class="lead">Messages sent to me on WhatsApp. Shared with permission.</p>
-	<div class="shots"><?php foreach ( $shots as $s ) { echo '<img src="' . ir_aps_img( $s, 'medium_large' ) . '" alt="Message from a buyer" loading="lazy">'; } // phpcs:ignore ?></div>
 	<div class="revs"><?php foreach ( $reviews as $r ) { echo '<div class="rev"><span class="stars">' . str_repeat( $I( 'star' ), 5 ) . '</span><p>' . esc_html( $r[1] ) . '</p><b>' . esc_html( $r[0] ) . '</b> <span class="src">via WhatsApp</span></div>'; } // phpcs:ignore ?></div>
 </div></section>
 
@@ -308,7 +307,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.
 		<a class="btn" href="<?php echo esc_url( IR_APS_SELAR ); ?>" target="_blank" rel="noopener">Get the AI Profit System <?php echo $I( 'arrow' ); // phpcs:ignore ?></a>
 		<div class="proofline"><span class="stars"><?php echo str_repeat( $I( 'star' ), 5 ); // phpcs:ignore ?></span>"I used the prompt to create a calendar and my client loved it." Miss T</div>
 	</div>
-	<img class="heroimg" src="<?php echo ir_aps_img( 2932, 'large' ); ?>" alt="The AI Profit System" width="720" height="900" style="max-width:420px;justify-self:center">
+	<img class="heroimg cover" src="<?php echo ir_aps_img( 2932, 'large' ); ?>" alt="The AI Profit System" width="720" height="900" style="max-width:420px;justify-self:center">
 </div>
 <div class="w"><div class="stats"><div><b>3,000+</b><span>ready prompts</span></div><div><b>100+</b><span>Claude Skills</span></div><div><b>7</b><span>AI tools</span></div><div><b>1</b><span>payment, yours to keep</span></div></div></div>
 </header>
@@ -337,7 +336,6 @@ f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.
 
 <section class="sec alt"><div class="w">
 	<h2>Freelancers are already using it on client work</h2>
-	<div class="shots"><?php foreach ( $shots as $s ) { echo '<img src="' . ir_aps_img( $s, 'medium_large' ) . '" alt="Message from a buyer" loading="lazy">'; } // phpcs:ignore ?></div>
 	<div class="revs"><?php foreach ( array_merge( array_slice( $reviews, 1, 2 ), array_slice( $reviews, 3 ), array_slice( $reviews, 0, 1 ) ) as $r ) { echo '<div class="rev"><span class="stars">' . str_repeat( $I( 'star' ), 5 ) . '</span><p>' . esc_html( $r[1] ) . '</p><b>' . esc_html( $r[0] ) . '</b> <span class="src">via WhatsApp</span></div>'; } // phpcs:ignore ?></div>
 </div></section>
 
