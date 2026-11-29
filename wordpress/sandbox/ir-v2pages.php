@@ -224,7 +224,7 @@ function irv_build_all() {
 	/* Academy */
 	$out[] = irv_rebuild( 2618, [
 		irv_hero( 2591, 'Igho Reuben Academy', 'Learn the exact systems I use to land and keep clients.', 'Courses, AI tools and templates for social media managers and freelancers, with instant access in your dashboard.', [ 'See courses', '#courses' ], [ 'Student login', home_url( '/members/' ) ], irv_glass( 2942, 'AI Profit System', '3,000+ prompts and AI tools' ) ),
-		irv_stats( [ [ 5, 'Courses and toolkits' ], [ 3000, 'Ready-to-use AI prompts', '', '+' ], [ 8, 'Weeks in the SMM Workshop', '', ' weeks' ], [ 13, 'Student reviews on this page' ] ] ),
+		irv_stats( [ [ 5, 'Courses and toolkits' ], [ 3000, 'Ready-to-use AI prompts', '', '+' ], [ 4, 'Weeks in the SMM Workshop', '', ' weeks' ], [ 13, 'Student reviews on this page' ] ] ),
 	], [ 'Courses (Tutor LMS)', 'Digital products', 'Featured course', 'Student results', 'FAQ', 'Login strip' ], [], [ 'Courses (Tutor LMS)' => 'courses' ] );
 
 	/* Contact */
