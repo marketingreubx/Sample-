@@ -276,7 +276,7 @@ function liz13_academy() {
 
 	<section class="lh lh-about"><div class="lh-in lh-about-in">
 		<div class="lh-about-media" data-rv>
-			<img class="lh-ab1" src="<?php echo esc_url($u('2026/07/LIZAFFAIR-SPA-IN-ABUJA-3-scaled.jpeg')); ?>" alt="Lizaffair Beauty Academy training room, Gwarinpa, Abuja" loading="lazy" width="1440" height="960">
+			<img class="lh-ab1" src="<?php echo esc_url($u('2026/07/0b7c7ddc-95ce-4623-8f83-e9d007cc1013.jpg')); ?>" alt="Hands-on treatment training at Lizaffair Beauty Academy, Abuja" loading="lazy" width="1440" height="960">
 			<img class="lh-ab2" src="<?php echo esc_url($m('founder-2.jpeg')); ?>" alt="Alice Okefe, founder of the Lizaffair Beauty Academy" loading="lazy" width="1000" height="1465">
 		</div>
 		<div class="lh-about-copy" data-rv>
@@ -334,7 +334,7 @@ function liz13_academy() {
 	</div></section>
 
 	<section class="ac-gal" aria-label="Academy training rooms">
-		<?php foreach ([['2026/08/lizaffair-svc-massage.jpg', 'Massage therapy training at Lizaffair Beauty Academy'], ['2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-scaled.jpeg', 'Treatment room at the Lizaffair Gwarinpa branch'], ['2026/07/Lizaffair-Beauty-Spa-Abuja-Body-Scrub.jpg', 'Body treatment training at Lizaffair Beauty Academy']] as $i) echo '<img src="' . esc_url($u($i[0])) . '" alt="' . esc_attr($i[1]) . '" loading="lazy" width="1200" height="800">'; ?>
+		<?php foreach ([['2026/08/lizaffair-svc-massage.jpg', 'Massage therapy training at Lizaffair Beauty Academy'], ['2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-scaled.jpeg', 'Skincare training at Lizaffair Beauty Academy'], ['2026/07/Lizaffair-Beauty-Spa-Abuja-Body-Scrub.jpg', 'Body treatment training at Lizaffair Beauty Academy']] as $i) echo '<img src="' . esc_url($u($i[0])) . '" alt="' . esc_attr($i[1]) . '" loading="lazy" width="1200" height="800">'; ?>
 	</section>
 
 	<section class="lp-form" id="enquire"><div class="lh-in lp-form-in">
