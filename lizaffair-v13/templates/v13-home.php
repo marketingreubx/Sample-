@@ -34,7 +34,6 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 	</picture>
 	<div class="lh-hero-in">
 		<div class="lh-hero-copy">
-			<a class="lh-rating lh-glass" href="#lhReviews"><span class="lh-stars"><?php echo $stars; ?></span><b>4.8</b><span>408 Google reviews</span></a>
 			<h1 id="lhH1">Abuja’s luxury spa for <em>massage, facials</em> &amp; glowing skin</h1>
 			<p class="lh-lead">Unwind in a private suite in Jabi or Gwarinpa. Expert therapists, premium products and results you can see after one visit.</p>
 			<div class="lh-ctas">

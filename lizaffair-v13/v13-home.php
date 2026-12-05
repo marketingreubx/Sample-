@@ -1,7 +1,7 @@
 <?php
 /* Lizaffair v13 — premium homepage, site footer, About FAQ, booking polish */
 if (!defined('ABSPATH')) exit;
-define('LIZ13_VER', '13.1.0');
+define('LIZ13_VER', '13.4.0');
 
 function liz13_on() { return (bool) get_option('liz13_live') || isset($_GET['v13']); }
 function liz13_m($f) { return get_template_directory_uri() . '/assets/media/' . $f; }
@@ -33,10 +33,10 @@ add_filter('the_content', function ($c) {
 	if (!liz13_on() || !is_page('about') || !in_the_loop() || !is_main_query()) return $c;
 	return $c . liz13_faq_html();
 }, 30);
-function liz13_faq_html() {
+function liz13_faq_html($n = 0) {
 	$h = '<section class="lh lh-faq" id="faq" aria-labelledby="lhFaqH"><div class="lh-in lh-faq-in"><div class="lh-faq-l"><p class="lh-ey">GOOD TO KNOW</p><h2 id="lhFaqH" class="lh-h2">Frequently asked questions</h2><p class="lh-p">Still unsure? Call or WhatsApp us on <a href="tel:+2348072326127">+234 807 232 6127</a>, we reply fast.</p><a class="lh-btn lh-btn-dark" href="' . esc_url(home_url('/book/')) . '">Book appointment</a></div><div class="lh-faq-list">';
 	$ld = [];
-	foreach (liz13_faqs() as $i => $f) {
+	foreach (($n ? array_slice(liz13_faqs(), 0, $n) : liz13_faqs()) as $i => $f) {
 		$h .= '<details class="lh-q"' . '' . '><summary>' . esc_html($f[0]) . '<i aria-hidden="true"></i></summary><div><p>' . esc_html($f[1]) . '</p></div></details>';
 		$ld[] = ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]];
 	}
