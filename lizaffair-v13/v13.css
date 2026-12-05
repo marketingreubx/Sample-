@@ -632,3 +632,7 @@ body.lp-skin,.lp-skin main{background:var(--lh-cream)!important}
 .lp-skin .gfBghost,.lp-skin .gfBghostL,.lp-skin .locGhost{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
 .lp-skin .locShot img,.lp-skin .locShotMid img,.lp-skin .locShotTall img,.lp-skin .acSplit img,.lp-skin .acHero img{border-radius:22px!important}
 .lp-skin .svcTableWrap{background:#fff;border-radius:18px;padding:6px 14px}
+.lp-skin .svcHeadEl .elementor-heading-title,.lp-skin .acH2 .elementor-heading-title,.lp-skin .gfH2 .elementor-heading-title,.lp-skin .gfH2L .elementor-heading-title,.lp-skin .locDisplay .elementor-heading-title,.lp-skin .locVisitH .elementor-heading-title,.lp-skin .ctaHeadEl .elementor-heading-title{font-family:Sora,'Albert Sans',sans-serif!important;font-weight:600!important;font-size:clamp(26px,6.4vw,40px)!important;line-height:1.12!important;letter-spacing:-.03em!important;text-transform:none!important}
+.lp-skin .svcName a,.lp-skin .svcName{text-decoration:none!important;border-bottom:0!important}
+.lp-skin .svcName a{color:inherit!important}
+.lp-skin .elementor-element-189a7aa,.lp-skin .elementor-element-98c54d2{display:none!important}
