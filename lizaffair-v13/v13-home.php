@@ -1,7 +1,7 @@
 <?php
 /* Lizaffair v13 — premium homepage, site footer, About FAQ, booking polish */
 if (!defined('ABSPATH')) exit;
-define('LIZ13_VER', '13.6.0');
+define('LIZ13_VER', '13.7.0');
 
 function liz13_on() { return (bool) get_option('liz13_live') || isset($_GET['v13']); }
 function liz13_m($f) { return get_template_directory_uri() . '/assets/media/' . $f; }

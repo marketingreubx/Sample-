@@ -644,3 +644,19 @@ body.lp-skin,.lp-skin main{background:var(--lh-cream)!important}
 .lf-c{width:100%;grid-template-columns:repeat(3,1fr)!important;gap:32px!important}
 .lf-bar{max-width:1176px!important;padding:22px 32px 30px!important}
 }
+/* v13.7 mobile polish */
+.page-id-244 .lzl{padding:0!important}
+.e-con-inner:has(>.e-con>.spShot),.e-con:has(>.e-con>.spShot){flex-wrap:nowrap!important}
+.la-body td:last-child,.la-body th:last-child{white-space:nowrap}
+@media (max-width:767px){
+.la-cover img{aspect-ratio:auto!important;border-radius:18px}
+.la-body table{font-size:13.5px}
+.la-body th,.la-body td{padding:10px 8px!important;font-size:13.5px!important}
+.lf-c a{display:inline-block;padding:6px 0;min-height:32px}
+.lp-crumb a{display:inline-block;padding:8px 0}
+.lp-skin .svcSub,.lp-skin .locKicker{font-size:11.5px!important}
+.elementor-244 .elementor-element.elementor-element-4ae55a7{--min-height:500px!important;min-height:500px!important}
+.lp-skin .svcDesc,.lp-skin .svcTxt{font-size:14px!important;line-height:1.6!important;color:#5d5345!important}
+.lp-skin .svcRow{padding-block:12px!important}
+.lp-skin input,.lp-skin select,.lp-skin textarea,.lp-form input,.lp-form select,.lp-form textarea{font-size:16px!important}
+}
