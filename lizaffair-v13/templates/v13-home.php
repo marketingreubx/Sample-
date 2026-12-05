@@ -29,9 +29,12 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 
 <!-- HERO -->
 <section class="lh-hero" aria-labelledby="lhH1">
-	<picture class="lh-hero-bg">
+	<div class="lh-hero-bg lh-slides">
 		<img src="<?php echo esc_url(liz13_u('2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-scaled.jpeg')); ?>" alt="Client relaxing after a facial at Lizaffair Beauty Spa, Abuja" width="1440" height="804" fetchpriority="high">
-	</picture>
+		<img src="<?php echo esc_url(liz13_u('2026/07/ritual-facial.jpg')); ?>" alt="" width="1440" height="960" decoding="async" style="object-position:60% 40%">
+		<img src="<?php echo esc_url(liz13_u('2026/07/0b7c7ddc-95ce-4623-8f83-e9d007cc1013.jpg')); ?>" alt="" width="1440" height="960" decoding="async" style="object-position:50% 35%">
+		<img src="<?php echo esc_url(liz13_m('footer-bg.jpg')); ?>" alt="" width="1440" height="960" decoding="async" style="object-position:50% 50%">
+	</div>
 	<div class="lh-hero-in">
 		<div class="lh-hero-copy">
 			<h1 id="lhH1">Abuja’s luxury spa for <em>massage, facials</em> &amp; glowing skin</h1>

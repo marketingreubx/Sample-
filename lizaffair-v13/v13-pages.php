@@ -236,6 +236,25 @@ function liz13_post() {
 	liz13_page_close();
 }
 
+/* ---------- SKIN for Elementor-built pages (Services, Academy, Gift cards, Locations) ---------- */
+add_action('template_redirect', function () {
+	if (!function_exists('liz13_on') || !liz13_on() || isset($_GET['legacy']) || is_admin()) return;
+	$a = liz13_arrow(); $book = '<a class="lh-btn lh-btn-gold" href="' . esc_url(home_url('/book/')) . '">Book appointment ' . $a . '</a>';
+	$call = '<a class="lh-btn lh-btn-glass" href="tel:+2348072326127">' . liz13_ic('phone') . ' Call us</a>';
+	$map = [
+		'services' => ['Services', 'Treatments &amp; <em>prices</em>', 'Massages, facials, peels, waxing, nails, brows and spa packages, with every 2026 price in one place.', liz13_u('2026/07/ritual-facial.jpg'), $book . '<a class="lh-btn lh-btn-glass" href="#packages">Spa packages</a>', '60% 40%'],
+		'academy' => ['Academy', 'Train with <em>Lizaffair</em> Beauty Academy', 'Hands-on courses in facials, peels, lashes, brows, massage and spa management, taught on real clients in our Gwarinpa treatment rooms.', liz13_m('why-choose.jpeg'), '<a class="lh-btn lh-btn-gold" href="#courses">See all courses ' . $a . '</a><a class="lh-btn lh-btn-glass" href="' . esc_url(home_url('/contact/')) . '">Enquire</a>', 'center 25%'],
+		'gift-cards' => ['Gift cards', 'Give the gift of <em>calm</em>', 'Spa gift cards for birthdays, anniversaries and Christmas, redeemable at both Jabi and Gwarinpa branches.', liz13_u('2026/07/LLLizz-scaled-1.jpg'), $book . $call, 'center 30%'],
+		'locations' => ['Locations', 'Two calm spaces in <em>Abuja</em>', 'Visit us in Jabi or Gwarinpa, open seven days a week. Same treatments, same standards, same prices.', liz13_m('footer-bg.jpg'), $book . $call, 'center'],
+	];
+	foreach ($map as $slug => $h) {
+		if (!is_page($slug)) continue;
+		ob_start(); liz13_phero($h[0], $h[1], $h[2], $h[3], $h[4], $h[5]); $hero = ob_get_clean();
+		ob_start(function ($html) use ($hero) { return preg_replace('#<main class="liz-page-full">#', '<main class="liz-page-full lp-skin">' . str_replace('$', '\$', $hero), $html, 1); });
+		break;
+	}
+}, 2);
+
 /* Route: run before the old blog/Elementor renderers. */
 add_action('template_redirect', function () {
 	if (!function_exists('liz13_on') || !liz13_on() || isset($_GET['legacy']) || is_admin()) return;
