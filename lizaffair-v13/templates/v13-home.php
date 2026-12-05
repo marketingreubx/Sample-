@@ -30,7 +30,7 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 <!-- HERO -->
 <section class="lh-hero" aria-labelledby="lhH1">
 	<picture class="lh-hero-bg">
-		<source media="(max-width:767px)" srcset="<?php echo esc_url(liz13_u('2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-1024x572.jpeg')); ?>">
+		<source media="(max-width:767px)" srcset="<?php echo esc_url(liz13_m('why-choose.jpeg')); ?>">
 		<img src="<?php echo esc_url(liz13_u('2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-scaled.jpeg')); ?>" alt="Client relaxing after a facial at Lizaffair Beauty Spa, Abuja" width="1440" height="804" fetchpriority="high">
 	</picture>
 	<div class="lh-hero-in">

@@ -77,7 +77,7 @@ function liz12_tr() {
 	foreach ($posts as $p) $tiles .= '<a href="https://www.instagram.com/' . $p[1] . '/' . $p[0] . '/" target="_blank" rel="noopener" aria-label="View post on Instagram"><img src="' . esc_url($g . $p[0] . '.jpg') . '" alt="" loading="lazy" decoding="async" width="300" height="300">' . ($p[2] === 1 ? '<i>' . liz12_ico('reel') . '</i>' : '<i>' . liz12_ico('multi') . '</i>') . '</a>';
 	return '<section id="lzTr" class="lzTr" aria-labelledby="lzTrH"><div class="lzTr-in">'
 		. '<p class="lzTr-ey">REAL CLIENTS &middot; REAL RESULTS</p><h2 id="lzTrH">Skin transformations</h2>'
-		. '<p class="lzTr-sub">Drag the handle on each photo to see the difference our facials and peels make.</p>'
+		. '<p class="lzTr-sub">Drag the round handle on each photo to see the difference our facials and peels make.</p>'
 		. '<div class="lzTr-track">' . $cards . '</div>'
 		. '<div class="lzTr-nav"><button type="button" data-tr-prev aria-label="Previous">&#8249;</button><div class="lzTr-dots"></div><button type="button" data-tr-next aria-label="Next">&#8250;</button></div>'
 		. '<div class="lzIg"><div class="lzIg-h"><a class="lzIg-av" href="' . $ig . '" target="_blank" rel="noopener" aria-label="Instagram profile"><span><img src="' . esc_url($g . 'avatar.jpg') . '" alt="Lizaffair Beauty Spa on Instagram" width="64" height="64" loading="lazy"></span></a>'

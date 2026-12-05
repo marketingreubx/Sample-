@@ -21,7 +21,7 @@ add_filter('template_include', function ($t) {
 
 add_action('wp_head', function () {
 	if (!is_front_page() || !liz13_on()) return;
-	echo '<link rel="preload" as="image" href="' . esc_url(liz13_u('2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-1024x572.jpeg')) . '" media="(max-width:767px)">' . "\n";
+	echo '<link rel="preload" as="image" href="' . esc_url(liz13_m('why-choose.jpeg')) . '" media="(max-width:767px)">' . "\n";
 	echo '<link rel="preload" as="image" href="' . esc_url(liz13_u('2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-scaled.jpeg')) . '" media="(min-width:768px)">' . "\n";
 }, 2);
 
@@ -42,10 +42,10 @@ add_filter('the_content', function ($c) {
 	return $c . liz13_faq_html();
 }, 30);
 function liz13_faq_html() {
-	$h = '<section class="lh lh-faq" id="faq" aria-labelledby="lhFaqH"><div class="lh-in lh-faq-in"><div class="lh-faq-l"><p class="lh-ey">GOOD TO KNOW</p><h2 id="lhFaqH" class="lh-h2">Frequently asked questions</h2><p class="lh-p">Still unsure? Call or WhatsApp us on <a href="tel:+2348072326127">+234 807 232 6127</a>, we reply fast.</p><a class="lh-btn" href="' . esc_url(home_url('/book/')) . '">Book appointment</a></div><div class="lh-faq-list">';
+	$h = '<section class="lh lh-faq" id="faq" aria-labelledby="lhFaqH"><div class="lh-in lh-faq-in"><div class="lh-faq-l"><p class="lh-ey">GOOD TO KNOW</p><h2 id="lhFaqH" class="lh-h2">Frequently asked questions</h2><p class="lh-p">Still unsure? Call or WhatsApp us on <a href="tel:+2348072326127">+234 807 232 6127</a>, we reply fast.</p><a class="lh-btn lh-btn-dark" href="' . esc_url(home_url('/book/')) . '">Book appointment</a></div><div class="lh-faq-list">';
 	$ld = [];
 	foreach (liz13_faqs() as $i => $f) {
-		$h .= '<details class="lh-q"' . ($i === 0 ? ' open' : '') . '><summary>' . esc_html($f[0]) . '<i aria-hidden="true"></i></summary><div><p>' . esc_html($f[1]) . '</p></div></details>';
+		$h .= '<details class="lh-q"' . '' . '><summary>' . esc_html($f[0]) . '<i aria-hidden="true"></i></summary><div><p>' . esc_html($f[1]) . '</p></div></details>';
 		$ld[] = ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]];
 	}
 	$h .= '</div></div></section>';
