@@ -1,7 +1,7 @@
 <?php
 /* Lizaffair v12 — site polish, transformations slider, Instagram card, simple mobile footer */
 if (!defined('ABSPATH')) exit;
-define('LIZ12_VER', '12.0.0');
+define('LIZ12_VER', '12.1.0');
 
 add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_style('liz12', LIZB_URL . 'assets/v12-site.css', [], LIZ12_VER);
@@ -81,3 +81,4 @@ function liz12_tr() {
 		. '<div class="lzIg-g">' . $tiles . '</div></div>'
 		. '</div></section>';
 }
+require __DIR__ . '/v12-staff.php';

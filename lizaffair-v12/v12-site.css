@@ -84,3 +84,66 @@ html,body{overflow-x:clip}
 	.lzTr-track{grid-auto-columns:86%;gap:14px;margin:0 -16px;padding:6px 16px 10px;scroll-padding:0 16px}
 	.lzIg{margin-top:54px;padding:18px}
 }
+/* v12.1 — stop sideways drift: clip each homepage section */
+#ritual,#about,#shop,#founder,#research,#why,#pricing,#serviceMenu,#testimonials,#faq,#contact,#lzTr{overflow-x:clip;max-width:100vw}
+@supports not (overflow:clip){#ritual,#about,#shop,#founder,#research,#why,#pricing,#serviceMenu,#testimonials,#faq,#contact,#lzTr{overflow-x:hidden}}
+@media (max-width:767px){#why [style*="spinSlow"]{inset:-8px!important}#why .whyGrid{grid-template-columns:1fr!important}}
+/* v12.1 — staff mobile menu: full height, page stays still */
+@media (max-width:900px){
+	#lzs .s2-side{top:0!important;bottom:0!important;left:0!important;right:auto!important;inset:0 auto 0 0!important;height:100vh!important;height:100lvh!important;max-height:none!important;width:min(300px,84vw)!important;border-radius:0 28px 28px 0!important;padding:calc(26px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom))!important;z-index:120!important}
+	#lzs.s2-open .s9-tab{transform:none!important;opacity:1!important;pointer-events:none}
+	#lzs.s2-open .s2-shell:after{inset:0!important;height:100lvh}
+}
+/* v12.1 — Availability + Import */
+.lz12-lead{margin:-6px 0 18px;max-width:640px}
+.lz12-mut{color:#8a7d6b;font-size:14px;line-height:1.55;margin:6px 0 12px}
+.lz12-av,.lz12-av>.s2-card{display:block}.lz12-av>.s2-card,.s2-main>div>.s2-card{margin-bottom:16px}
+.lz12-days{display:flex;flex-direction:column}
+.lz12-day{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(60,40,15,.08);flex-wrap:wrap}
+.lz12-day:first-child{border-top:0}
+.lz12-day em{display:none;font-style:normal;color:#a3967f;font-size:14px}
+.lz12-day.off .lz12-tm{display:none}.lz12-day.off em{display:block}
+.lz12-tm{display:flex;align-items:center;gap:8px}.lz12-tm span{color:#8a7d6b;font-size:14px}
+.lz12-tm input{width:118px;font-size:16px}
+.lz12-sw{display:flex;align-items:center;gap:12px;cursor:pointer;min-width:150px}
+.lz12-sw input{position:absolute;opacity:0;pointer-events:none}
+.lz12-sw i{width:42px;height:24px;border-radius:20px;background:#d9d0c2;position:relative;transition:background .2s;flex:none}
+.lz12-sw i:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.lz12-sw input:checked+i{background:#b07414}.lz12-sw input:checked+i:after{transform:translateX(18px)}
+.lz12-sw input:focus-visible+i{outline:2px solid #e9b96a;outline-offset:2px}
+.lz12-sw b{font-weight:600;font-size:15px}
+.lz12-offs{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.lz12-off{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;background:rgba(176,116,20,.07)}
+.lz12-off b{display:block;font-size:14.5px}.lz12-off span{display:block;font-size:13px;color:#8a7d6b}
+.lz12-off button{width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;padding:0}
+.lz12-add{display:grid;grid-template-columns:170px 1fr auto auto;gap:10px;align-items:center}
+.lz12-add input{font-size:16px}
+.lz12-chk{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.lz12-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lz12-rules label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.lz12-rules span{display:flex;align-items:center;gap:8px;font-weight:400;color:#8a7d6b}
+.lz12-rules input{width:100px;font-size:16px}
+.lz12-save{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:flex-end;z-index:5}
+.lz12-save .s2-btn,.lz12-go .s2-btn{min-height:46px;padding:0 22px;font-size:15px;box-shadow:0 12px 24px -12px rgba(60,40,15,.5)}
+.lz12-seg{display:inline-flex;padding:4px;border-radius:14px;background:rgba(60,40,15,.07);margin-bottom:14px}
+.lz12-seg button{border:0;background:none;padding:9px 18px;border-radius:10px;font:600 14.5px inherit;color:#6f6455;cursor:pointer}
+.lz12-seg button.on{background:#fff;color:#1d1812;box-shadow:0 2px 8px rgba(60,40,15,.12)}
+.lz12-drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:30px 16px;border:1.5px dashed rgba(176,116,20,.45);border-radius:18px;background:rgba(176,116,20,.04);cursor:pointer;text-align:center}
+.lz12-drop b{font-size:16px}.lz12-drop span{font-size:13.5px;color:#8a7d6b}
+.lz12-tpl{display:inline-block;margin-top:12px;font-size:14px}
+.lz12-map{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.lz12-map label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.lz12-map select{font-size:16px}
+.lz12-tw{overflow-x:auto;margin:4px 0 8px;border-radius:12px;border:1px solid rgba(60,40,15,.08)}
+.lz12-tbl{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.lz12-tbl th,.lz12-tbl td{padding:9px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid rgba(60,40,15,.06)}
+.lz12-tbl th{background:rgba(60,40,15,.04);font-weight:600}
+.lz12-go{margin-top:10px}
+.lz12-done{margin-top:14px;padding:14px;border-radius:14px;background:rgba(46,125,50,.08);font-size:15px}
+.lz12-err{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:#9a3b2a;line-height:1.6}
+@media (max-width:767px){
+	.lz12-add{grid-template-columns:1fr 1fr}.lz12-add input[type=text]{grid-column:1/-1;order:2}.lz12-add .lz12-chk{order:3}.lz12-add button{order:4}
+	.lz12-rules,.lz12-map{grid-template-columns:1fr}
+	.lz12-day{gap:10px}.lz12-tm input{width:112px}
+	.lz12-save .s2-btn{width:100%}
+}
