@@ -267,7 +267,7 @@
 @media (min-width:900px){.lh-faq{padding:120px 0}.lh-faq-in{grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.lh-faq-l{position:sticky;top:120px}}
 
 /* ---------- HEADER on light pages ---------- */
-body:not(.home) #siteHeader.heroNav{background:rgba(21,16,11,.78)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
+body #siteHeader.heroNav,body #siteHeader.heroNav.scrolled{background:rgba(21,16,11,.78)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
 
 /* ---------- BOOKING PAGE ---------- */
 body.lizb-page{background:var(--lh-cream)!important}
