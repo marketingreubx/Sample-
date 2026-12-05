@@ -250,7 +250,8 @@ add_action('template_redirect', function () {
 	foreach ($map as $slug => $h) {
 		if (!is_page($slug)) continue;
 		ob_start(); liz13_phero($h[0], $h[1], $h[2], $h[3], $h[4], $h[5]); $hero = ob_get_clean();
-		ob_start(function ($html) use ($hero) { return preg_replace('#<main class="liz-page-full">#', '<main class="liz-page-full lp-skin">' . str_replace('$', '\$', $hero), $html, 1); });
+		add_filter('body_class', function ($c) { $c[] = 'lp-skin'; return $c; });
+		ob_start(function ($html) use ($hero) { $i = strpos($html, '<div data-elementor-type="wp-page"'); return $i === false ? $html : substr_replace($html, $hero, $i, 0); });
 		break;
 	}
 }, 2);

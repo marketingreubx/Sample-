@@ -605,7 +605,7 @@ a.lp-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(40,
 .lh-hero h1,.lh-hero .lh-lead,.lh-hero p{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 @media (min-width:900px){.lh-hero:before{background:linear-gradient(90deg,rgba(12,9,6,.94) 0%,rgba(12,9,6,.8) 40%,rgba(12,9,6,.45) 70%,rgba(12,9,6,.3) 100%),linear-gradient(0deg,rgba(12,9,6,.7),transparent 40%)!important}}
 /* v13.5 skin for Elementor pages */
-.lp-skin{background:var(--lh-cream)!important}
+body.lp-skin,.lp-skin main{background:var(--lh-cream)!important}
 .lp-skin .svcBanner,.lp-skin .acBanner,.lp-skin .gfBanner{display:none!important}
 .lp-skin .svcWrap,.lp-skin .acBody,.lp-skin .elementor-widget-html>.elementor-widget-container>div{background:transparent}
 .lp-skin .svcHeadEl,.lp-skin .acH2,.lp-skin .gfH2,.lp-skin .gfH2L,.lp-skin .locDisplay,.lp-skin .locVisitH,.lp-skin .acGroupT+*,.lp-skin .pkgName{font-family:Sora,'Albert Sans',sans-serif!important;letter-spacing:-.03em!important;text-transform:none!important;color:#15110c}
