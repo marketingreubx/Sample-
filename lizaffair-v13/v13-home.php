@@ -88,9 +88,21 @@ function liz13_rv_data() {
 	}
 	return $rv;
 }
-function liz13_faces($n = 3) {
+function liz13_faces($n = 4) {
+	$o = get_transient('liz13_faces');
+	if (is_string($o) && $o !== '') return $o;
 	$o = '';
-	foreach (liz13_rv_data() as $r) { if (!$r['i']) continue; $o .= '<img src="' . esc_url($r['i']) . '" alt="' . esc_attr($r['n']) . '" width="40" height="40" referrerpolicy="no-referrer">'; if (--$n <= 0) break; }
+	foreach (liz13_rv_data() as $r) {
+		$u = $r['i']; if (!$u || strpos($u, content_url()) !== 0) continue;
+		$f = WP_CONTENT_DIR . substr($u, strlen(content_url()));
+		$im = file_exists($f) ? @imagecreatefromstring(file_get_contents($f)) : false; if (!$im) continue;
+		$sm = imagecreatetruecolor(24, 24); imagecopyresampled($sm, $im, 0, 0, 0, 0, 24, 24, imagesx($im), imagesy($im));
+		$c = []; for ($x = 0; $x < 24; $x++) for ($y = 0; $y < 24; $y++) $c[imagecolorat($sm, $x, $y) >> 4 & 0xF0F0F] = 1;
+		if (count($c) < 80) continue; // skip Google letter avatars, keep real photos
+		$o .= '<img src="' . esc_url($u) . '" alt="' . esc_attr($r['n']) . '" width="40" height="40">';
+		if (--$n <= 0) break;
+	}
+	if ($o) set_transient('liz13_faces', $o, 6 * HOUR_IN_SECONDS);
 	return $o;
 }
 function liz13_reviews() {
