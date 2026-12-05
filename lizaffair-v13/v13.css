@@ -389,3 +389,4 @@ body:has(#faq.lh-faq) #faqs{display:none!important}
 .lf{background-color:#3b2414!important}
 .lf:before{background:linear-gradient(180deg,rgba(110,66,34,.72),rgba(52,31,16,.92))!important}
 .lf-glass{background:linear-gradient(160deg,rgba(233,185,106,.16),rgba(255,255,255,.05))!important;border-top:1px solid rgba(243,208,140,.3)!important}
+@media (max-width:899px){.lh-svc .lh-head{align-items:flex-start}.lh-svc .lh-head .lh-btn{align-self:flex-start;margin-left:0}}
