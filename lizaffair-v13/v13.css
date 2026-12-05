@@ -777,3 +777,4 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 .lh-head:has(>.lh-btn) .lh-h2{font-size:clamp(25px,7vw,32px)!important}
 .lh-rv{-webkit-mask:none!important;mask:none!important;-webkit-overflow-scrolling:touch;transform:translateZ(0)}
 }
+@media (max-width:899px){.lh-rv{padding-left:20px!important;padding-right:20px!important;scroll-padding-left:20px;scroll-snap-type:x mandatory}.lh-rv-card{scroll-snap-align:start;flex-basis:min(300px,82vw)!important}}
