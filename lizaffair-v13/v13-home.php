@@ -66,6 +66,5 @@ function liz13_footer() {
 		. '<div class="lf-brand"><a href="' . $u('/') . '" aria-label="Lizaffair Beauty Spa home"><img src="' . esc_url(liz13_u('lizaffair-grey-gold-logo.png')) . '" alt="Lizaffair Beauty Spa" width="170" height="52" loading="lazy"></a>'
 		. '<p>Luxury beauty spa in Jabi &amp; Gwarinpa, Abuja. Massage, facials, skin, nails and body wellness.</p><div class="lf-s">' . $s . '</div></div>'
 		. '<nav class="lf-c" aria-label="Footer">' . $c . '</nav>'
-		. '<div class="lf-v"><h4>Visit</h4><p><b>Jabi</b>Alex Ekwueme Way, Nera Hotel</p><p><b>Gwarinpa</b>17, 4th Avenue</p><p><b>Hours</b>Mon–Sat 9am–9pm · Sun 2pm–9pm</p><a class="lf-tel" href="tel:+2348072326127">+234 807 232 6127</a></div>'
 		. '</div><div class="lf-bar"><span>&copy; ' . date('Y') . ' Lizaffair Beauty Spa, Abuja</span><span><a href="' . $u('/privacy-policy/') . '">Privacy</a> · <a href="' . $u('/return-policy/') . '">Returns</a></span></div></div></footer>';
 }
