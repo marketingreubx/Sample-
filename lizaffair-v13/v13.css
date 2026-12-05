@@ -778,3 +778,13 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 .lh-rv{-webkit-mask:none!important;mask:none!important;-webkit-overflow-scrolling:touch;transform:translateZ(0)}
 }
 @media (max-width:899px){.lh-rv{padding-left:20px!important;padding-right:20px!important;scroll-padding-left:20px;scroll-snap-type:x mandatory}.lh-rv-card{scroll-snap-align:start;flex-basis:min(300px,82vw)!important}}
+/* v13.13 mobile home hero: compact, readable */
+@media (max-width:899px){
+.lh-hero{min-height:0!important;align-items:flex-end!important}
+.lh-hero:before{background:linear-gradient(180deg,rgba(10,7,4,.78) 0%,rgba(10,7,4,.66) 35%,rgba(10,7,4,.8) 65%,rgba(10,7,4,.97) 100%)!important}
+.lh-hero-in{padding:104px 20px 34px!important}
+.lh-hero h1{font-size:clamp(31px,8.6vw,40px)!important;line-height:1.06!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.lh-hero .lh-lead{font-size:15.5px!important;line-height:1.6!important;margin-top:12px!important;color:rgba(255,255,255,.88)!important}
+.lh-hero .lh-ctas{margin-top:20px!important}
+.lh-hero-cards{display:none!important}
+}
