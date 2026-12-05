@@ -264,3 +264,16 @@ add_action('template_redirect', function () {
 	elseif (is_page('blog')) liz13_blog();
 	elseif (is_singular('post')) liz13_post();
 }, 1);
+
+/* v13.8: staff/admin who book for themselves see their confirmation on My Account. */
+add_filter('do_shortcode_tag', function ($out, $tag) {
+	if ($tag !== 'liz_dashboard' || empty($_GET['booked']) || !is_user_logged_in() || !function_exists('lizb_can') || !lizb_can()) return $out;
+	$ref = sanitize_text_field(wp_unslash($_GET['booked']));
+	$ids = function_exists('lizb_q') ? lizb_q(['_ref' => $ref]) : [];
+	if (!$ids) return $out;
+	$b = lizb_booking($ids[0]);
+	if ((int) $b['user'] !== get_current_user_id() && !current_user_can('manage_options')) return $out;
+	$svc = implode(' + ', array_map(fn($s) => $s['name'], (array) $b['services']));
+	$card = '<div class="lz-staffbk"><p class="k">Booking confirmed</p><h2>' . esc_html($svc) . '</h2><p>' . esc_html(lizb_fmt_when($b)) . '</p><p>Ref <b>' . esc_html($b['ref']) . '</b> · ' . esc_html(lizb_naira($b['total'])) . ' · ' . ($b['pay_method'] === 'spa' ? 'Pay at the spa' : 'Awaiting online payment') . '</p><p>You are signed in with a staff account, so this booking is managed from the staff portal.</p></div>';
+	return $card . $out;
+}, 10, 2);

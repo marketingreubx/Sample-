@@ -660,3 +660,28 @@ body.lp-skin,.lp-skin main{background:var(--lh-cream)!important}
 .lp-skin .svcRow{padding-block:12px!important}
 .lp-skin input,.lp-skin select,.lp-skin textarea,.lp-form input,.lp-form select,.lp-form textarea{font-size:16px!important}
 }
+/* v13.8 booking page */
+body.lizb-page{background:#f6f0e6!important}
+body.lizb-page .liz-wrap{background:#f6f0e6!important}
+body.lizb-page #lizb-book.lizb{position:relative;isolation:isolate;margin:0!important;max-width:none!important;width:auto!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:128px 16px 56px!important}
+body.lizb-page #lizb-book.lizb:before{left:0;right:0;top:0;height:292px!important;border-radius:0 0 28px 28px!important;background:linear-gradient(180deg,rgba(10,7,4,.72),rgba(10,7,4,.9)),url(/wp-content/themes/lizaffair-spa/assets/media/ritual.jpg) center 40%/cover!important}
+body.lizb-page #lizb-book .lizb-steps{margin-bottom:64px!important}
+body.lizb-page #lizb-book .lizb-flow>h2:first-of-type,body.lizb-page #lizb-book .lizb-steps+*{margin-top:0!important}
+body.lizb-page #lizb-book .lizb-date{color:#1b140c!important;border-color:#e4d8c4!important}
+body.lizb-page #lizb-book .lizb-date small,body.lizb-page #lizb-book .lizb-date span{opacity:1!important;color:#8a7a63}
+body.lizb-page #lizb-book .lizb-date.on,body.lizb-page #lizb-book .lizb-date.on *{color:#fff!important}
+body.lizb-page #lizb-book .lizb-aside{background:#fff!important;border:1px solid #eadfcd!important;box-shadow:0 30px 60px -36px rgba(40,25,8,.45)!important}
+body.lizb-page #lizb-book .lizb-aside .lizb-eyebrow{color:#a66d14!important}
+@media (min-width:900px){
+body.lizb-page #lizb-book.lizb{display:flex!important;align-items:flex-start!important;justify-content:center;gap:40px!important;padding:150px 32px 90px!important}
+body.lizb-page #lizb-book.lizb:before{height:336px!important;border-radius:0 0 44px 44px!important}
+body.lizb-page #lizb-book .lizb-flow{flex:1 1 auto;max-width:760px!important;min-width:0}
+body.lizb-page #lizb-book .lizb-aside{flex:0 0 340px;width:340px!important;position:sticky!important;top:110px!important;margin-top:212px!important}
+body.lizb-page #lizb-book h1{font-size:52px!important}
+body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!important;z-index:30!important;box-shadow:0 24px 50px -20px rgba(21,17,12,.6)}
+}
+.lz-staffbk{max-width:560px;margin:0 auto 22px;padding:22px 24px;border-radius:22px;background:#15110c;color:#f6efe2;font-family:'Albert Sans',sans-serif;box-shadow:0 30px 60px -34px rgba(21,17,12,.7)}
+.lz-staffbk p{margin:0 0 6px;font-size:14.5px;line-height:1.55;color:rgba(246,239,226,.78)}
+.lz-staffbk .k{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#f3d08c;margin-bottom:10px}
+.lz-staffbk h2{font:600 22px/1.2 Sora,sans-serif;color:#fff;margin:0 0 8px;letter-spacing:-.02em}
+.lz-staffbk b{color:#fff}
