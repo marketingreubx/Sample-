@@ -27,7 +27,7 @@
 .lh-link svg{width:16px;height:16px}
 .lh-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 /* reveal */
-[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--lh-ease) var(--d,0ms),transform .9s var(--lh-ease) var(--d,0ms)}
+[data-rv]{opacity:0;transition:opacity .7s ease var(--d,0ms)}
 [data-rv].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){[data-rv]{opacity:1;transform:none;transition:none}}
 
@@ -298,3 +298,58 @@ body.lizb-page #lizb-book .lizb-form input,body.lizb-page #lizb-book .lizb-form 
 body.lizb-page #lizb-book .lizb-bar{background:rgba(21,17,12,.86)!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important;backdrop-filter:blur(22px) saturate(160%)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:26px!important;box-shadow:0 20px 40px -14px rgba(0,0,0,.55)!important}
 body.lizb-page #lizb-book .lizb-bar .lizb-btn:not(:disabled){background:linear-gradient(135deg,#f3d08c,#e2a94f)!important;color:#1b130a!important}
 body.lizb-page #lizb-book .lizb-btn{border-radius:999px!important;min-height:52px}
+
+/* ===== v13.1 fixes ===== */
+/* solid charcoal header everywhere (beats old home/post transparent rules) */
+#siteHeader#siteHeader,#siteHeader#siteHeader.scrolled,#siteHeader#siteHeader.liz-white-nav,body.home #siteHeader#siteHeader:not(.scrolled){background:#2e2e2e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-bottom:0!important}
+/* shorter mobile hero */
+@media (max-width:899px){
+	.lh-hero{min-height:0;align-items:stretch}
+	.lh-hero .lh-hero-bg img{object-position:62% 50%}
+	.lh-hero-in{padding:96px 20px 34px;gap:0}
+	.lh-hero h1{font-size:clamp(30px,8.4vw,44px);line-height:1.06}
+	.lh-rating{margin-bottom:14px;font-size:13px}
+	.lh-lead{font-size:15.5px;margin-top:12px}
+	.lh-hero .lh-ctas{margin-top:18px}
+	.lh-proof{margin-top:16px}
+}
+/* one FAQ on About: hide the old Elementor block, ours carries all its questions */
+body:has(#faq.lh-faq) #faqs{display:none!important}
+.lh-faq-list{display:grid;gap:10px}
+
+/* ===== service pages (hub) ===== */
+.liz-wrap:has(.lizb-hub),.liz-wrap:has(.lizv-guide){background:#f6f1e9}
+.lizb.lizb-hub{max-width:none!important;width:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;border:0!important;background:#f6f1e9!important;padding:104px 20px 48px!important;color:#15110c;font-family:'Albert Sans',sans-serif}
+.lizb-hub>*{max-width:980px;margin-left:auto!important;margin-right:auto!important}
+.lizb-hub>.lizb-eyebrow{color:#e9b96a!important;letter-spacing:.2em;font-size:12px;font-weight:700;margin-bottom:10px}
+.lizb-hub>h1{font:600 clamp(30px,8vw,52px)/1.06 Sora,'Albert Sans',sans-serif!important;letter-spacing:-.04em;color:#fff!important;margin-top:0!important;padding-bottom:34px;margin-bottom:26px!important;border-image:linear-gradient(160deg,#2b2016,#15110c 70%) fill 0//120vh 100vw 0}
+.lizb-hub>p{font-size:16.5px;line-height:1.7;color:#4a4034}
+.lizb-hub>h2{font:600 clamp(23px,6vw,34px)/1.15 Sora,'Albert Sans',sans-serif!important;letter-spacing:-.03em;color:#15110c!important;margin:46px auto 18px!important}
+.lizb-hub .lizb-btn,.lizb-hub .lizb-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px!important;border-radius:999px!important;background:linear-gradient(135deg,#f3d08c,#e2a94f 55%,#c98d32)!important;color:#1b130a!important;font-weight:600;text-decoration:none!important;box-shadow:0 14px 30px -14px rgba(201,141,50,.8);border:0!important}
+.lizb-hub-list{display:grid;gap:12px}
+@media (min-width:760px){.lizb-hub-list{grid-template-columns:1fr 1fr}}
+.lizb-hub-row{background:#fff!important;border:1px solid rgba(21,17,12,.06)!important;border-radius:20px!important;padding:18px 18px 16px!important;box-shadow:0 10px 28px -18px rgba(40,25,10,.35)!important;display:flex;flex-direction:column;gap:12px}
+.lizb-hub-row a{color:#15110c!important;text-decoration:none!important;font-weight:600}
+.lizb-hub-row h3,.lizb-hub-row strong,.lizb-hub-row b{font-family:Sora,'Albert Sans',sans-serif}
+.lizb-hub-row p,.lizb-hub-row small{color:#6b6052!important;line-height:1.55}
+.lizb-hub-price{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 18px Sora,sans-serif;color:#15110c}
+.lizb-hub-price a,.lizb-hub-price .lizb-btn{min-height:40px;padding:0 18px!important;border-radius:999px!important;background:#15110c!important;color:#fff!important;font:600 14px 'Albert Sans',sans-serif;box-shadow:none}
+.lizb-faq{display:grid;gap:10px}
+.lizb-faq details{background:#fff!important;border:1px solid rgba(21,17,12,.06)!important;border-radius:18px!important;padding:0!important;box-shadow:0 8px 22px -18px rgba(40,25,10,.4)}
+.lizb-faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 18px!important;position:relative;font-weight:600;color:#15110c;line-height:1.4}
+.lizb-faq summary::-webkit-details-marker{display:none}
+.lizb-faq summary:after{content:"+";position:absolute;right:16px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#f6efe2;display:grid;place-items:center;font-size:18px;color:#15110c;transition:transform .3s}
+.lizb-faq details[open] summary:after{content:"×";background:#e9b96a}
+.lizb-faq details p{padding:0 18px 18px!important;margin:0!important;color:#5b5142;line-height:1.65}
+.lizb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lizb-hub .lizb-chip{background:#fff!important;border:1px solid rgba(201,141,50,.35)!important;color:#7a5418!important;border-radius:999px!important;padding:9px 15px!important;font-size:14px;text-decoration:none!important}
+.lizv-guide{background:#f6f1e9!important;color:#3d342a!important;padding:20px 20px 64px!important;max-width:none!important;margin:0!important}
+.lizv-guide>*{max-width:780px;margin-left:auto!important;margin-right:auto!important}
+.lizv-guide h2{font:600 clamp(22px,5.6vw,30px)/1.2 Sora,'Albert Sans',sans-serif!important;letter-spacing:-.03em;color:#15110c!important;margin-top:40px!important}
+.lizv-guide h3{font:600 19px/1.3 Sora,sans-serif!important;color:#15110c!important}
+.lizv-guide p,.lizv-guide li{color:#4a4034!important;font-size:16px;line-height:1.75}
+.lizv-guide a:not(.lizb-btn){color:#a66d14!important}
+.lizv-guide ul{padding-left:0;list-style:none}
+.lizv-guide li{position:relative;padding-left:22px;margin-bottom:8px}
+.lizv-guide li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:#e2a94f}
+.lizv-guide .lizb-btn,.lizv-guide a[class*=btn]{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#15110c!important;color:#fff!important;text-decoration:none!important;font-weight:600}
