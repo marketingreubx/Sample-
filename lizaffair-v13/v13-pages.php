@@ -236,6 +236,122 @@ function liz13_post() {
 	liz13_page_close();
 }
 
+/* ---------- ACADEMY (v13.9) ---------- */
+function liz13_academy_courses() {
+	return [
+		'Skin' => [
+			['Manual Facial', 4, 300000, ['Introduction to facials', 'Skin types and conditions', 'Skin analysis and consultation', 'Facial massage techniques', 'Step by step facial procedure', 'Facial tools and products', 'Health, safety and hygiene']],
+			['Micro-Needling &amp; Microdermabrasion', 3, 300000, ['Introduction to microdermabrasion', 'Skin anatomy and microdermabrasion', 'Equipment and tools', 'Health, safety and contraindications', 'Step by step microdermabrasion procedure', 'Introduction to micro-needling', 'Micro-needling device', 'Health, safety and contraindications', 'Post-treatment skin recovery and aftercare', 'Step by step process for micro-needling', 'Advanced technique on needling and microdermabrasion', 'Advanced needling']],
+			['Chemical Peel', 2, 350000, ['Introduction to chemical peel', 'Skin anatomy and physiology', 'Types of peels and chemical agents used', 'Safety, contraindications and client consultation', 'Peel application, pre and post care guidelines']],
+			['Facial Electrical Treatments', 2, 200000, ['Introduction to high frequency facials', 'High-frequency treatment and benefits', 'Microcurrent application and techniques', 'Introduction to LED light therapy', 'Health, safety and contraindications', 'Hands-on practice']],
+			['Skin Tag Removal', 1, 150000, ['Introduction to skin tags', 'Skin anatomy and skin tags', 'Skin tag removal methods', 'Client consultation', 'Health and safety considerations', 'Aftercare and client management']],
+			['Product Knowledge', 2, 200000, ['Introduction to skincare products', 'Understanding skin types and concerns', 'Skincare product ingredients 101', 'Tailoring skincare routines for clients', 'Ingredient safety and contraindications', 'Retailing skincare products']],
+		],
+		'Brows &amp; Lashes' => [
+			['Microblading', 1, 150000, ['Introduction to microblading', 'Skin anatomy and hair growth cycle', 'Materials and tools used in microblading', 'Pigment selection and application techniques', 'Health, safety and sanitation', 'Microblading techniques and practice', 'Client aftercare']],
+			['Lash Tech', 2, 200000, ['Introduction to lash extensions', 'Understanding natural lashes', 'Tools and products for lash extensions', 'Health, safety, client consultation and preparation', 'Lash lifting and tinting', 'Lash application and customising for different eye shapes', 'Client aftercare and retention tips']],
+		],
+		'Body' => [
+			['Massage Therapy', 6, 350000, ['Introduction to massage therapy', 'Anatomy and physiology', 'Ethics and professional conduct', 'Massage techniques', 'Swedish massage techniques', 'Deep tissue massage techniques', 'Massage tools and products', 'Client consultation and tailored approaches', 'Step by step procedures', 'Health and safety: body mechanics, client comfort, hygiene']],
+			['Waxing', 2, 200000, ['Introduction to waxing', 'Anatomy and physiology of skin and hair', 'Types of wax and wax products', 'Waxing techniques', 'Wax application on different body areas', 'Post-waxing care and aftercare advice', 'Hygiene and sanitation of equipment', 'Health and safety: temperature control, skin protection, allergic reactions', 'Professional ethics and conduct']],
+			['Manicure &amp; Pedicure', 2, 150000, ['Introduction to nail care', 'Tools, equipment and product knowledge', 'Sanitation and safety procedures', 'Manicure and pedicure procedures and techniques', 'Specialised treatments', 'Hand and foot massage', 'Nail polish techniques and types']],
+		],
+		'Specialist' => [
+			['Teeth Whitening', 1, 200000, ['Introduction to teeth whitening and anatomy of the teeth', 'Whitening product application and equipment use', 'Client consultation and assessment', 'Post-whitening care and sensitivity management', 'Results management and follow-up treatments', 'Health and safety: oral hygiene, product safety, handling of chemical agents']],
+			['Spa Management', 2, 1000000, ['Introduction to spa management and operations', 'Spa business operations and efficiency', 'Leadership, team management and staff training', 'Customer service, client experience and retention', 'Health and safety: regulatory compliance, sanitation protocols']],
+		],
+	];
+}
+
+function liz13_academy() {
+	$a = liz13_arrow(); $u = 'liz13_u'; $m = 'liz13_m';
+	$courses = liz13_academy_courses();
+	liz13_page_open();
+	liz13_phero('Academy', 'Train with <em>Lizaffair</em> Beauty Academy', 'Thirteen hands-on courses in skin, brows, lashes, body and spa management, taught on real clients in our Gwarinpa treatment rooms.', $m('why-choose.jpeg'),
+		'<a class="lh-btn lh-btn-gold" href="#courses">See all 13 courses ' . $a . '</a><a class="lh-btn lh-btn-glass" href="#enquire">Enquire</a>', 'center 25%');
+	?>
+	<section class="lp-nums"><div class="lh-in lp-nums-in">
+		<?php foreach ([['13', 'Courses across skin, body and business'], ['1–6', 'Weeks per course, full-time and hands-on'], ['4', 'Study tracks: skin, lashes &amp; brows, body, specialist'], ['Real', 'Clients, real skin, supervised in our rooms']] as $n) echo '<div data-rv><b>' . $n[0] . '</b><span>' . $n[1] . '</span></div>'; ?>
+	</div></section>
+
+	<section class="lh lh-about"><div class="lh-in lh-about-in">
+		<div class="lh-about-media" data-rv>
+			<img class="lh-ab1" src="<?php echo esc_url($u('2026/07/LIZAFFAIR-SPA-IN-ABUJA-3-scaled.jpeg')); ?>" alt="Lizaffair Beauty Academy training room, Gwarinpa, Abuja" loading="lazy" width="1440" height="960">
+			<img class="lh-ab2" src="<?php echo esc_url($m('founder-2.jpeg')); ?>" alt="Alice Okefe, founder of the Lizaffair Beauty Academy" loading="lazy" width="1000" height="1465">
+		</div>
+		<div class="lh-about-copy" data-rv>
+			<p class="lh-ey">TRAINING · ABUJA</p>
+			<h2 class="lh-h2">Learn the craft from a working spa</h2>
+			<p class="lh-p">Founded by Alice Okefe, the Lizaffair Beauty Academy trains aspiring and practising estheticians through practical, hands-on education, not only in technique but in how to build a beauty business that lasts.</p>
+			<p class="lh-p">You are taught by the same team who see clients in our treatment rooms every day, so what you learn is what actually works on real skin.</p>
+			<div class="lh-ctas"><a class="lh-btn lh-btn-dark" href="#courses">Browse courses <?php echo $a; ?></a><a class="lh-link" href="<?php echo esc_url(home_url('/alice-okefe/')); ?>">Meet Alice <?php echo $a; ?></a></div>
+		</div>
+	</div></section>
+
+	<section class="lh lp-pillars ac-teach"><div class="lh-in">
+		<div class="lh-head" data-rv><div><p class="lh-ey">WHAT WE TEACH</p><h2 class="lh-h2">More than technique</h2></div><p class="lh-p">Most training teaches the treatment and stops there. Ours covers everything around it, because skill alone does not build a practice.</p></div>
+		<ol class="lp-steps ac-steps">
+		<?php foreach ([['Technical competence', 'Hands-on training in treatment technique, on real skin under supervision rather than from a screen.'], ['Consultation skills', 'How to analyse skin, ask the right questions and recommend honestly, including when to decline.'], ['Treatment protocols', 'A safe, repeatable protocol for each treatment, and what to do when a client does not respond as expected.'], ['Business systems', 'Pricing, booking, records and the operational basics that separate a business from a hobby.'], ['Customer retention', 'Why clients return, what makes them leave, and how to build a book that sustains you.'], ['Operational excellence', 'Hygiene, standards, staff review and the daily discipline that protects a reputation.']] as $i => $c)
+			echo '<li data-rv style="--d:' . ($i % 3 * 90) . 'ms"><span class="lp-step-n">0' . ($i + 1) . '</span><h3>' . esc_html($c[0]) . '</h3><p>' . esc_html($c[1]) . '</p></li>'; ?>
+		</ol>
+	</div></section>
+
+	<section class="lh lh-founder ac-real"><div class="lh-in lh-founder-in">
+		<div class="lh-founder-media" data-rv>
+			<img src="<?php echo esc_url($u('2026/07/ritual-facial.jpg')); ?>" alt="Facial training in progress at Lizaffair Beauty Academy" loading="lazy" width="1200" height="800">
+			<div class="lh-founder-tag lh-glass"><b>Gwarinpa campus</b><span>17, 4th Avenue, Gwarinpa</span></div>
+		</div>
+		<div data-rv>
+			<p class="lh-ey">HOW YOU LEARN</p>
+			<h2 class="lh-h2">On real skin, not a mannequin</h2>
+			<p class="lh-p">Every course runs in our Gwarinpa treatment rooms, in small groups. Each module starts with theory, then your hands are on the work: supervised, corrected and repeated until the technique holds.</p>
+			<ul class="lp-ticks"><li>Small groups, so every student gets corrected</li><li>Taught by working therapists, not lecturers</li><li>Theory first, then supervised practice on clients</li></ul>
+		</div>
+	</div></section>
+
+	<section class="lh ac-courses" id="courses"><div class="lh-in">
+		<div class="lh-head" data-rv><div><p class="lh-ey">COURSES &amp; TUITION</p><h2 class="lh-h2">Thirteen courses, one to six weeks</h2></div><p class="lh-p">All taught at our Gwarinpa branch, hands-on and in small groups. Tap a course to see every module.</p></div>
+		<div class="ac-filter" role="tablist" data-rv><button class="on" data-f="all">All courses</button><?php foreach (array_keys($courses) as $g) echo '<button data-f="' . esc_attr(sanitize_title($g)) . '">' . $g . '</button>'; ?></div>
+		<div class="ac-grid">
+		<?php $k = 0; foreach ($courses as $g => $list) foreach ($list as $c) { $n = count($c[3]); ?>
+			<article class="ac-card" data-g="<?php echo esc_attr(sanitize_title($g)); ?>" data-rv style="--d:<?php echo ($k++ % 3) * 70; ?>ms">
+				<div class="ac-card-top"><span class="ac-tag"><?php echo $g; ?></span><span class="ac-fee">₦<?php echo number_format($c[2]); ?></span></div>
+				<h3><?php echo $c[0]; ?></h3>
+				<p class="ac-meta"><span><?php echo $c[1]; ?> week<?php echo $c[1] > 1 ? 's' : ''; ?></span><span><?php echo $n; ?> modules</span><span>Gwarinpa</span></p>
+				<details><summary>What you will learn</summary><ol><?php foreach ($c[3] as $mod) echo '<li>' . esc_html($mod) . '</li>'; ?></ol></details>
+				<a class="ac-cta" href="#enquire" data-course="<?php echo esc_attr(wp_strip_all_tags(html_entity_decode($c[0]))); ?>">Enquire about this course <?php echo $a; ?></a>
+			</article>
+		<?php } ?>
+		</div>
+	</div></section>
+
+	<section class="lh ac-join"><div class="lh-in">
+		<div class="lh-head" data-rv><div><p class="lh-ey">HOW TO JOIN</p><h2 class="lh-h2">From enquiry to your first class</h2></div></div>
+		<ol class="lp-steps">
+		<?php foreach ([['Send an enquiry', 'Tell us which course you are interested in, or ask us to recommend one for where you are now.'], ['Choose your intake', 'We call you back with the next start dates, group size and what to bring on day one.'], ['Train in Gwarinpa', 'Learn the theory, then practise on real clients under supervision until the technique holds.']] as $i => $c)
+			echo '<li data-rv style="--d:' . ($i * 90) . 'ms"><span class="lp-step-n">0' . ($i + 1) . '</span><h3>' . esc_html($c[0]) . '</h3><p>' . esc_html($c[1]) . '</p></li>'; ?>
+		</ol>
+	</div></section>
+
+	<section class="ac-gal" aria-label="Academy training rooms">
+		<?php foreach ([['2026/08/lizaffair-svc-massage.jpg', 'Massage therapy training at Lizaffair Beauty Academy'], ['2026/07/LIZAFFAIR-SPA-IN-ABUJA-2-scaled.jpeg', 'Treatment room at the Lizaffair Gwarinpa branch'], ['2026/07/Lizaffair-Beauty-Spa-Abuja-Body-Scrub.jpg', 'Body treatment training at Lizaffair Beauty Academy']] as $i) echo '<img src="' . esc_url($u($i[0])) . '" alt="' . esc_attr($i[1]) . '" loading="lazy" width="1200" height="800">'; ?>
+	</section>
+
+	<section class="lp-form" id="enquire"><div class="lh-in lp-form-in">
+		<div class="lp-form-copy" data-rv>
+			<p class="lh-ey">ENQUIRE ABOUT TRAINING</p>
+			<h2 class="lh-h2">Start your beauty career with us</h2>
+			<p class="lh-p">Leave your details and the course you are interested in. Our academy team will call you back with start dates and everything you need to know.</p>
+			<ul class="lp-ticks"><li>Next intake dates and group sizes</li><li>Help choosing the right course</li><li>Visit the Gwarinpa training rooms</li></ul>
+			<div class="lh-ctas"><a class="lh-btn lh-btn-glass" href="tel:+2348072326127"><?php echo liz13_ic('phone'); ?> 0807 232 6127</a></div>
+		</div>
+		<div class="lp-form-card" data-rv><?php echo do_shortcode('[wpforms id="283"]'); ?></div>
+	</div></section>
+	<script>(function(){var f=document.querySelector('.ac-filter');if(!f)return;f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var v=b.getAttribute('data-f');document.querySelectorAll('.ac-card').forEach(function(c){c.hidden=v!=='all'&&c.getAttribute('data-g')!==v})});document.addEventListener('click',function(e){var a=e.target.closest('.ac-cta');if(!a)return;var t=document.querySelector('#enquire textarea');if(t&&!t.value)t.value='I would like to know more about the '+a.getAttribute('data-course')+' course.'});})();</script>
+	<?php
+	liz13_page_close();
+}
+
 /* ---------- SKIN for Elementor-built pages (Services, Academy, Gift cards, Locations) ---------- */
 add_action('template_redirect', function () {
 	if (!function_exists('liz13_on') || !liz13_on() || isset($_GET['legacy']) || is_admin()) return;
@@ -261,6 +377,7 @@ add_action('template_redirect', function () {
 	if (!function_exists('liz13_on') || !liz13_on() || isset($_GET['legacy']) || is_admin()) return;
 	if (is_page('about')) liz13_about();
 	elseif (is_page('contact')) liz13_contact();
+	elseif (is_page('academy')) liz13_academy();
 	elseif (is_page('blog')) liz13_blog();
 	elseif (is_singular('post')) liz13_post();
 }, 1);

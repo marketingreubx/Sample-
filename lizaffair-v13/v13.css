@@ -685,3 +685,45 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 .lz-staffbk .k{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#f3d08c;margin-bottom:10px}
 .lz-staffbk h2{font:600 22px/1.2 Sora,sans-serif;color:#fff;margin:0 0 8px;letter-spacing:-.02em}
 .lz-staffbk b{color:#fff}
+/* v13.9 academy */
+.ac-teach{background:var(--lh-paper,#fffbf4)}
+.ac-steps{grid-template-columns:1fr}
+.ac-courses{background:var(--lh-cream,#f6f1e9)}
+.ac-filter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 26px;padding:2px 20px}
+.ac-filter::-webkit-scrollbar{display:none}
+.ac-filter button{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(35,27,19,.14);background:#fff;color:#15110c;font:600 14px 'Albert Sans',sans-serif;cursor:pointer;transition:.25s}
+.ac-filter button.on{background:#15110c;border-color:#15110c;color:#fff}
+.ac-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.ac-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(35,27,19,.08);border-radius:24px;padding:22px 22px 18px;box-shadow:0 24px 50px -38px rgba(40,25,8,.55);transition:transform .35s var(--lh-ease),box-shadow .35s}
+.ac-card[hidden]{display:none}
+.ac-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.ac-tag{font:700 11.5px/1 'Albert Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a66d14;background:rgba(233,185,106,.16);padding:7px 10px;border-radius:999px}
+.ac-fee{font:600 19px/1 Sora,sans-serif;letter-spacing:-.02em;color:#15110c}
+.ac-card h3{margin:0 0 10px;font:600 21px/1.25 Sora,sans-serif;letter-spacing:-.02em;color:#15110c}
+.ac-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.ac-meta span{font:500 13px/1 'Albert Sans',sans-serif;color:#6b6052;background:#f6f1e9;padding:8px 11px;border-radius:999px}
+.ac-card details{border-top:1px solid rgba(35,27,19,.1);margin-top:auto}
+.ac-card summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font:600 14.5px 'Albert Sans',sans-serif;color:#15110c}
+.ac-card summary::-webkit-details-marker{display:none}
+.ac-card summary:after{content:"+";font:400 22px/1 Sora,sans-serif;color:#a66d14;transition:transform .3s}
+.ac-card details[open] summary:after{transform:rotate(45deg)}
+.ac-card ol{margin:0 0 14px;padding:0 0 0 20px;color:#5d5345;font-size:14.5px;line-height:1.55}
+.ac-card ol li{padding:4px 0}
+.ac-card ol li::marker{color:#a66d14;font-weight:600}
+.ac-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:4px;padding:0 18px;align-self:flex-start;border-radius:999px;background:#15110c;color:#fff!important;text-decoration:none;font:600 14px 'Albert Sans',sans-serif}
+.ac-cta svg{width:14px;height:14px}
+.ac-join{background:var(--lh-paper,#fffbf4)}
+.ac-gal{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:0 10px 10px;background:var(--lh-paper,#fffbf4)}
+.ac-gal img{width:100%;height:220px;object-fit:cover;border-radius:20px;display:block}
+.ac-gal img:first-child{grid-column:1/-1;height:260px}
+@media (min-width:700px){.ac-grid{grid-template-columns:repeat(2,1fr)}.ac-steps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){
+.ac-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+.ac-steps{grid-template-columns:repeat(3,1fr);gap:0 40px}
+.ac-card{padding:26px 26px 22px}
+.ac-card:hover{transform:translateY(-4px);box-shadow:0 34px 60px -36px rgba(40,25,8,.6)}
+.ac-filter{margin:0 0 34px;padding:2px 0;flex-wrap:wrap}
+.ac-gal{grid-template-columns:1.3fr 1fr 1fr;gap:14px;padding:0 14px 14px}
+.ac-gal img,.ac-gal img:first-child{grid-column:auto;height:380px}
+}
+.ac-courses .lh-head>.lh-p,.ac-teach .lh-head>.lh-p{max-width:440px;margin:0;color:#6b6052}
