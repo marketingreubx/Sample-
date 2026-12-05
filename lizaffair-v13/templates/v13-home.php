@@ -169,7 +169,7 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 			<h2 id="lhRvH" class="lh-h2">Rated 4.8 by 408 guests on Google</h2>
 			<div class="lh-rv-sum"><span class="lh-stars"><?php echo $stars; ?></span><a href="https://search.google.com/local/writereview?placeid=ChIJ7cUjA8HfTRARH4lc2tMNgi4" target="_blank" rel="noopener">Leave a review</a></div>
 		</div>
-		<div class="lh-grw"><?php echo do_shortcode('[grw id=634]'); ?></div>
+		<div class="lh-grw"><?php echo str_replace('&quot;autoplay&quot;:true', '&quot;autoplay&quot;:false', do_shortcode('[grw id=634]')); ?></div>
 	</div>
 </section>
 
