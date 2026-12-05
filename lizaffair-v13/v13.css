@@ -728,3 +728,7 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 }
 .ac-courses .lh-head>.lh-p,.ac-teach .lh-head>.lh-p{max-width:440px;margin:0;color:#6b6052}
 .ac-real .lp-ticks li{color:#3d342a!important}.ac-real .lp-ticks{margin-top:18px}
+/* v13.10 footer: solid dark brown */
+.lf{background:#24160d!important}
+.lf:before{background:linear-gradient(180deg,#2b1a0f 0%,#1d1209 100%)!important}
+.lf-glass{background:rgba(255,255,255,.03)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid rgba(243,208,140,.18)!important}
