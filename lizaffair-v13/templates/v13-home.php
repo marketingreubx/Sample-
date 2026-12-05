@@ -77,7 +77,7 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 	<div class="lh-in">
 		<div class="lh-head" data-rv>
 			<div><p class="lh-ey">TREATMENTS &amp; PRICES</p><h2 id="lhSvcH" class="lh-h2">Treatments Abuja books again and again</h2></div>
-			<a class="lh-btn lh-btn-dark" href="<?php echo esc_url(home_url('/services/')); ?>">View all services <?php echo $arrow; ?></a>
+			<a class="lh-btn lh-btn-dark" href="<?php echo esc_url(home_url('/services/')); ?>">View all<span class="lh-xs"> services</span> <?php echo $arrow; ?></a>
 		</div>
 		<div class="lh-svc-grid">
 			<?php foreach (array_slice($svcs, 0, 3) as $n => $s) : ?>
@@ -176,7 +176,7 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 	<div class="lh-in">
 		<div class="lh-head" data-rv>
 			<div><p class="lh-ey">SHOP OUR SKINCARE</p><h2 id="lhShH" class="lh-h2">Glow you can take home</h2></div>
-			<a class="lh-btn lh-btn-dark" href="https://shop.lizaffair.com/" target="_blank" rel="noopener">Visit the shop <?php echo $arrow; ?></a>
+			<a class="lh-btn lh-btn-dark" href="https://shop.lizaffair.com/" target="_blank" rel="noopener">Visit<span class="lh-xs"> the</span> shop <?php echo $arrow; ?></a>
 		</div>
 		<div class="lh-shop-grid">
 			<?php foreach ([['TIAM Vita B3 Source, 40ml', 'Niacinamide serum that evens tone for a lit-from-within glow.', 'product-tiam-cut.png'], ['OLLY Glowing Skin', 'Daily supplement support for radiant, hydrated skin.', 'product-olly.webp'], ['Olay Moisture Wash', 'Gentle daily cleanser that keeps skin soft and calm.', 'product-olay-cut.png']] as $p) : ?>
