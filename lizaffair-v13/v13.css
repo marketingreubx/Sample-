@@ -592,3 +592,4 @@ a.lp-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(40,
 @media (max-width:899px){.la-meta{gap:8px 14px}.la-by{flex-basis:100%;margin-bottom:4px}.la-by+span:before{display:none}.la-meta span+span:before{margin-right:14px}}
 @media (min-width:900px){.lp-hero-in{max-width:1240px!important}}
 .la-body table{display:table!important;table-layout:auto}@media (max-width:599px){.la-body th,.la-body td{padding:10px;font-size:14.5px}}
+@media (max-width:899px){.la-meta .la-by+span:before{display:none}}
