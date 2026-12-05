@@ -788,3 +788,15 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 .lh-hero .lh-ctas{margin-top:20px!important}
 .lh-hero-cards{display:none!important}
 }
+/* v13.14 mobile home hero = same simple banner as inner pages */
+@media (max-width:899px){
+.lh-hero{min-height:min(86svh,700px)!important;align-items:flex-end!important}
+.lh-hero:before{background:linear-gradient(180deg,rgba(12,9,6,.45) 0%,rgba(12,9,6,.25) 32%,rgba(12,9,6,.85) 72%,rgba(12,9,6,.96))!important}
+.lh-hero-in{padding:120px 20px 44px!important}
+.lh-hero h1{font-size:clamp(38px,10.5vw,76px)!important;line-height:1!important;text-shadow:none}
+.lh-hero .lh-lead{font-size:16px!important;line-height:1.6!important;margin-top:14px!important;color:rgba(255,255,255,.86)!important}
+.lh-hero .lh-ctas{margin-top:24px!important}
+.lh-hero .lh-proof,.lh-hero .lh-rating,.lh-hero-cards{display:none!important}
+.lh-qb-wrap{margin-top:0!important;padding-top:20px!important}
+}
+@media (max-width:899px){.lh-hero .lh-ctas{display:flex!important;flex-wrap:nowrap!important;gap:10px!important}.lh-hero .lh-ctas .lh-btn{flex:1 1 0!important;min-width:0;padding:0 14px!important;white-space:nowrap}}

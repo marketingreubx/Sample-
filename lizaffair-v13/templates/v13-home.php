@@ -41,7 +41,7 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 			<p class="lh-lead">Unwind in a private suite in Jabi or Gwarinpa. Expert therapists, premium products and results you can see after one visit.</p>
 			<div class="lh-ctas">
 				<a class="lh-btn lh-btn-gold" href="<?php echo $book; ?>">Book appointment <?php echo $arrow; ?></a>
-				<a class="lh-btn lh-btn-glass" href="<?php echo esc_url($wa); ?>" target="_blank" rel="noopener"><?php echo $i('wa'); ?> WhatsApp us</a>
+				<a class="lh-btn lh-btn-glass" href="<?php echo esc_url(home_url('/services/')); ?>">Our treatments</a>
 			</div>
 			<div class="lh-proof"><span class="lh-faces"><?php echo function_exists('liz13_faces') && liz13_faces() ? liz13_faces() : ''; ?></span><span><b>9 in 10 guests</b> rebook within 60 days</span></div>
 		</div>
