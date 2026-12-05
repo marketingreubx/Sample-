@@ -472,3 +472,4 @@ a.lp-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(40,
 .single-post .liz-article-body{font-family:'Albert Sans',sans-serif}
 .single-post .liz-article-body h2,.single-post .liz-article-body h3{font-family:Sora,'Albert Sans',sans-serif!important;letter-spacing:-.02em}
 .single-post .liz-article-body p,.single-post .liz-article-body li{font-size:16.5px!important;line-height:1.8!important}
+.lp-post .lh-link{align-self:flex-start}.lp-post-b b{text-transform:none}
