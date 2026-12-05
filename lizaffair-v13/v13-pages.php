@@ -107,12 +107,12 @@ function liz13_contact() {
 		['tel:+2348072326127', 'phone', 'Call or text', '+234 807 232 6127'],
 		[$book, 'spark', 'Book online', 'See free times today'],
 		['mailto:contact@lizaffair.com', 'mail', 'Email', 'contact@lizaffair.com'],
-		['', 'clock', 'Opening hours', 'Mon–Sat 9am–9pm · Sun 2pm–9pm'],
+		['', 'clock', 'Opening hours', 'Mon–Sat 9am–9pm<br>Sunday 2pm–9pm'],
 	]; ?>
 	<section class="lc-panel-wrap"><div class="lc-panel" data-rv>
 		<?php foreach ($rows as $r) {
 			$t = $r[0] ? 'a' : 'div';
-			echo '<' . $t . ' class="lc-row"' . ($r[0] ? ' href="' . esc_url($r[0]) . '"' : '') . '><span class="lc-ic">' . liz13_ic($r[1]) . '</span><span class="lc-t"><small>' . esc_html($r[2]) . '</small><b>' . esc_html($r[3]) . '</b></span>' . ($r[0] ? '<span class="lc-go">' . $a . '</span>' : '') . '</' . $t . '>';
+			echo '<' . $t . ' class="lc-row"' . ($r[0] ? ' href="' . esc_url($r[0]) . '"' : '') . '><span class="lc-ic">' . liz13_ic($r[1]) . '</span><span class="lc-t"><small>' . esc_html($r[2]) . '</small><b>' . wp_kses($r[3], ["br" => []]) . '</b></span>' . ($r[0] ? '<span class="lc-go">' . $a . '</span>' : '') . '</' . $t . '>';
 		} ?>
 	</div></section>
 
@@ -183,6 +183,14 @@ function liz13_blog() {
 
 /* ---------- SINGLE ARTICLE ---------- */
 function liz13_mins($id = null) { return max(2, (int) ceil(str_word_count(wp_strip_all_tags(get_post_field('post_content', $id))) / 220)); }
+function liz13_post_body($id) {
+	$c = str_replace('>Message us on WhatsApp<', '>Get a recommendation<', apply_filters('the_content', get_the_content()));
+	$t = get_post_thumbnail_id($id);
+	$f = $t ? pathinfo(get_attached_file($t), PATHINFO_FILENAME) : '';
+	// Drop the first in-body figure when it repeats the cover image.
+	if ($f && preg_match('#<figure\b.*?</figure>#s', $c, $m, PREG_OFFSET_CAPTURE) && strpos($m[0][0], preg_replace('#-scaled$#', '', $f)) !== false && $m[0][1] < 3000) $c = substr_replace($c, '', $m[0][1], strlen($m[0][0]));
+	return $c;
+}
 function liz13_post() {
 	the_post();
 	$a = liz13_arrow(); $id = get_the_ID(); $book = esc_url(home_url('/book/'));
@@ -200,7 +208,7 @@ function liz13_post() {
 			<figure class="la-cover"><img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" fetchpriority="high"></figure>
 		</header>
 		<div class="la-wrap">
-			<div class="la-body"><?php echo apply_filters('the_content', get_the_content()); ?></div>
+			<div class="la-body"><?php echo liz13_post_body($id); ?></div>
 			<aside class="la-side">
 				<div class="la-book">
 					<p class="lh-ey">FEEL IT FOR YOURSELF</p>
