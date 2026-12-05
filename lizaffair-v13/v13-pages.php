@@ -24,7 +24,7 @@ function liz13_phero($ey, $h1, $lead, $img, $ctas = '') {
 function liz13_cta_band() {
 	$a = liz13_arrow();
 	echo '<section class="lp-cta"><div class="lp-cta-in lh-glass"><div><p class="lh-ey">READY WHEN YOU ARE</p><h2 class="lh-h2">Book your next visit in under a minute</h2><p>Free times today in Jabi &amp; Gwarinpa. Pay online or at the spa.</p></div>'
-		. '<div class="lh-ctas"><a class="lh-btn lh-btn-gold" href="' . esc_url(home_url('/book/')) . '">Book appointment ' . $a . '</a><a class="lh-btn lh-btn-glass" href="https://wa.me/2348072326127" target="_blank" rel="noopener">' . liz13_ic('wa') . ' WhatsApp us</a></div></div></section>';
+		. '<div class="lh-ctas"><a class="lh-btn lh-btn-gold" href="' . esc_url(home_url('/book/')) . '">Book appointment ' . $a . '</a><a class="lh-btn lh-btn-glass" href="tel:+2348072326127">' . liz13_ic('phone') . ' +234 807 232 6127</a></div></div></section>';
 }
 function liz13_page_open() { get_header(); echo '<main class="lh-page lp-page">'; }
 function liz13_page_close() { echo '</main>'; if (function_exists('liz13_footer')) liz13_footer(); echo '</div><!-- .liz-wrap -->'; wp_footer(); echo '</body></html>'; exit; }
@@ -98,12 +98,12 @@ function liz13_about() {
 function liz13_contact() {
 	$a = liz13_arrow(); $u = 'liz13_u';
 	liz13_page_open();
-	liz13_phero('CONTACT US', 'Contact <em>Lizaffair</em> Beauty Spa', 'Bookings, gift vouchers, couples or group visits: reach us the way that suits you. We reply fast.', $u('2026/07/Lizaffair-Beauty-Spa-Best-Spa-in-Abuja-Nigeria0130.jpg'),
-		'<a class="lh-btn lh-btn-gold" href="https://wa.me/2348072326127" target="_blank" rel="noopener">' . liz13_ic('wa') . ' Chat on WhatsApp</a><a class="lh-btn lh-btn-glass" href="tel:+2348072326127">' . liz13_ic('phone') . ' Call us</a>');
+	liz13_phero('CONTACT US', 'Contact <em>Lizaffair</em> Beauty Spa', 'Bookings, gift vouchers, couples or group visits: call, email or book online and we will take it from there.', $u('2026/07/Lizaffair-Beauty-Spa-Best-Spa-in-Abuja-Nigeria0130.jpg'),
+		'<a class="lh-btn lh-btn-gold" href="' . esc_url(home_url('/book/')) . '">Book appointment ' . $a . '</a><a class="lh-btn lh-btn-glass" href="tel:+2348072326127">' . liz13_ic('phone') . ' Call us</a>');
 	?>
 	<section class="lh lp-quick"><div class="lh-in"><div class="lp-grid4">
 		<a class="lp-card lp-qc" href="tel:+2348072326127" data-rv><span class="lp-ic"><?php echo liz13_ic('phone'); ?></span><small>Call us</small><b>+234 807 232 6127</b></a>
-		<a class="lp-card lp-qc" href="https://wa.me/2348072326127" target="_blank" rel="noopener" data-rv style="--d:80ms"><span class="lp-ic"><?php echo liz13_ic('wa'); ?></span><small>WhatsApp</small><b>Chat with the team</b></a>
+		<a class="lp-card lp-qc" href="<?php echo esc_url(home_url('/book/')); ?>" data-rv style="--d:80ms"><span class="lp-ic"><?php echo liz13_ic('clock'); ?></span><small>Book online</small><b>See free times today</b></a>
 		<a class="lp-card lp-qc" href="mailto:contact@lizaffair.com" data-rv style="--d:160ms"><span class="lp-ic"><?php echo liz13_ic('mail'); ?></span><small>Email</small><b>contact@lizaffair.com</b></a>
 		<div class="lp-card lp-qc" data-rv style="--d:240ms"><span class="lp-ic"><?php echo liz13_ic('clock'); ?></span><small>Opening hours</small><b>Mon–Sat 9am–9pm<br>Sun 2pm–9pm</b></div>
 	</div></div></section>
