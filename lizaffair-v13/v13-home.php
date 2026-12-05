@@ -119,3 +119,4 @@ function liz13_reviews() {
 	$h .= '</div></div>';
 	return $h;
 }
+require_once __DIR__ . '/v13-pages.php';
