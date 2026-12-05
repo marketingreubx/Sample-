@@ -219,7 +219,7 @@
 /* ---------- FOOTER (glass, full width) ---------- */
 .lf{position:relative;background:#120d09 var(--lf-bg) center/cover no-repeat;color:#f3ece0;font-family:'Albert Sans',sans-serif;isolation:isolate;margin-top:-1px}
 .lf:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,10,6,.45),rgba(14,10,6,.75))}
-.lf-glass{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border-top:1px solid rgba(255,255,255,.18);border-radius:32px 32px 0 0;margin-top:70px}
+.lf-glass{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border-top:1px solid rgba(255,255,255,.18);border-radius:0;margin-top:0}
 .lf-in{max-width:1240px;margin:0 auto;padding:46px 22px 10px;display:grid;gap:36px}
 .lf-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .lf-brand img{height:54px;width:auto}
