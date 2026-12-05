@@ -355,3 +355,4 @@ body:has(#faq.lh-faq) #faqs{display:none!important}
 .lizv-guide .lizb-btn,.lizv-guide a[class*=btn]{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#15110c!important;color:#fff!important;text-decoration:none!important;font-weight:600}
 .lizb-hub-price a,.lizb-hub-price .lizb-btn{display:inline-flex!important;align-items:center;justify-content:center;line-height:1!important}
 .lzl-links:not(:has(>ul a,>p a,>div:not(.footSec) a,>nav a)){display:none!important}
+@media (max-width:899px){.lh-hero-in{padding-bottom:58px}.lh-qb-wrap{margin-top:-30px}}
