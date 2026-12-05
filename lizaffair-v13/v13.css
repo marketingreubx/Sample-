@@ -800,3 +800,14 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 .lh-qb-wrap{margin-top:0!important;padding-top:20px!important}
 }
 @media (max-width:899px){.lh-hero .lh-ctas{display:flex!important;flex-wrap:nowrap!important;gap:10px!important}.lh-hero .lh-ctas .lh-btn{flex:1 1 0!important;min-width:0;padding:0 14px!important;white-space:nowrap}}
+/* v13.15 mobile home hero: stronger overlay, buttons fit */
+@media (max-width:899px){
+.lh-hero:before{background:linear-gradient(180deg,rgba(10,7,4,.62) 0%,rgba(10,7,4,.58) 30%,rgba(10,7,4,.82) 58%,rgba(10,7,4,.96) 100%)!important}
+.lh-hero h1{text-shadow:0 2px 18px rgba(0,0,0,.45)!important}
+.lh-hero .lh-lead{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.lh-hero .lh-ctas{gap:8px!important}
+.lh-hero .lh-ctas .lh-btn{font-size:15px!important;padding:0 12px!important;gap:6px!important;overflow:hidden}
+.lh-hero .lh-ctas .lh-btn-gold{flex:1.25 1 0!important}
+.lh-hero .lh-ctas .lh-btn svg{width:14px!important;height:14px!important;flex:none}
+}
+@media (max-width:370px){.lh-hero .lh-ctas .lh-btn svg{display:none!important}}
