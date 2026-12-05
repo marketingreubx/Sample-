@@ -60,3 +60,50 @@ function liz13_footer() {
 		. '<nav class="lf-c" aria-label="Footer">' . $c . '</nav>'
 		. '</div><div class="lf-bar"><span>&copy; ' . date('Y') . ' Lizaffair Beauty Spa, Abuja</span><span><a href="' . $u('/privacy-policy/') . '">Privacy</a> · <a href="' . $u('/return-policy/') . '">Returns</a></span></div></div></footer>';
 }
+
+/* Google reviews rendered as plain HTML cards (no plugin JS needed). */
+function liz13_rv_data() {
+	$cached = get_transient('liz13_rv');
+	if (is_array($cached) && $cached) { $rv = $cached; } else {
+		$rv = [];
+		$html = do_shortcode('[grw id=634]');
+		if ($html && class_exists('DOMDocument')) {
+			$d = new DOMDocument(); libxml_use_internal_errors(true);
+			$d->loadHTML('<?xml encoding="utf-8"?>' . $html); libxml_clear_errors();
+			$x = new DOMXPath($d);
+			foreach ($x->query('//div[contains(@class,"grw-review ")]') as $n) {
+				$t = $x->query('.//*[contains(@class,"wp-google-text")]', $n)->item(0);
+				$nm = $x->query('.//*[contains(@class,"wp-google-name")]', $n)->item(0);
+				$tm = $x->query('.//*[contains(@class,"wp-google-time")]', $n)->item(0);
+				$im = $x->query('.//img[contains(@class,"grw-img")]', $n)->item(0);
+				$st = $x->query('.//*[contains(@class,"rpi-stars")]', $n)->item(0);
+				$r = 5; if ($st && preg_match('/--rating:\s*([\d.]+)/', $st->getAttribute('style'), $m)) $r = (float) $m[1];
+				$txt = $t ? trim($t->textContent) : '';
+				if ($txt === '' || $r < 4) continue;
+				$src = $im ? ($im->getAttribute('data-src') ?: $im->getAttribute('src')) : '';
+				$rv[] = ['n' => $nm ? trim($nm->textContent) : 'Google user', 't' => $txt, 'w' => $tm ? trim($tm->textContent) : '', 'i' => (strpos($src, 'http') === 0 ? $src : ''), 'r' => $r];
+			}
+		}
+		if ($rv) set_transient('liz13_rv', $rv, 6 * HOUR_IN_SECONDS);
+	}
+	return $rv;
+}
+function liz13_faces($n = 3) {
+	$o = '';
+	foreach (liz13_rv_data() as $r) { if (!$r['i']) continue; $o .= '<img src="' . esc_url($r['i']) . '" alt="' . esc_attr($r['n']) . '" width="40" height="40" referrerpolicy="no-referrer">'; if (--$n <= 0) break; }
+	return $o;
+}
+function liz13_reviews() {
+	$rv = liz13_rv_data();
+	if (!$rv) return do_shortcode('[grw id=634]');
+	$star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>';
+	$g = '<svg class="lh-rv-g" viewBox="0 0 24 24" aria-label="Google"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 7l3.7 2.9C6.6 7.3 9.1 5.4 12 5.4z"/></svg>';
+	$h = '<div class="lh-rv"><div class="lh-rv-track">';
+	foreach (array_merge($rv, $rv) as $j => $r) {
+		$ini = strtoupper(mb_substr($r['n'], 0, 1));
+		$av = $r['i'] ? '<img src="' . esc_url($r['i']) . '" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+		$h .= '<figure class="lh-rv-card"' . ($j >= count($rv) ? ' aria-hidden="true"' : '') . '><div class="lh-rv-top"><span class="lh-stars">' . str_repeat($star, (int) round($r['r'])) . '</span>' . $g . '</div><blockquote>' . esc_html($r['t']) . '</blockquote><figcaption><span class="lh-rv-av">' . esc_html($ini) . $av . '</span><span><b>' . esc_html($r['n']) . '</b><small>' . esc_html($r['w']) . ' · Google</small></span></figcaption></figure>';
+	}
+	$h .= '</div></div>';
+	return $h;
+}

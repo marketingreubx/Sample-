@@ -41,7 +41,7 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 				<a class="lh-btn lh-btn-gold" href="<?php echo $book; ?>">Book appointment <?php echo $arrow; ?></a>
 				<a class="lh-btn lh-btn-glass" href="<?php echo esc_url($wa); ?>" target="_blank" rel="noopener"><?php echo $i('wa'); ?> WhatsApp us</a>
 			</div>
-			<div class="lh-proof"><span class="lh-faces"><img src="<?php echo esc_url(liz13_u('lizaffair-ig/DghPE4sIsa8.jpg')); ?>" alt="" width="40" height="40"><img src="<?php echo esc_url(liz13_u('lizaffair-ig/DgS3IQqAbwz.jpg')); ?>" alt="" width="40" height="40"><img src="<?php echo esc_url(liz13_u('lizaffair-ig/DPteNZDiCVT.jpg')); ?>" alt="" width="40" height="40"></span><span><b>9 in 10 guests</b> rebook within 60 days</span></div>
+			<div class="lh-proof"><span class="lh-faces"><?php echo function_exists('liz13_faces') && liz13_faces() ? liz13_faces() : ''; ?></span><span><b>9 in 10 guests</b> rebook within 60 days</span></div>
 		</div>
 		<aside class="lh-hero-cards" aria-label="Opening hours">
 			<div class="lh-glass lh-hc"><span class="lh-dot"></span><div><b>Open today</b><span>Mon–Sat 9am–9pm · Sun 2pm–9pm</span></div></div>
@@ -75,10 +75,10 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 	<div class="lh-in">
 		<div class="lh-head" data-rv>
 			<div><p class="lh-ey">TREATMENTS &amp; PRICES</p><h2 id="lhSvcH" class="lh-h2">Treatments Abuja books again and again</h2></div>
-			<p class="lh-p">Transparent prices, private suites and therapists who listen. Tap a treatment to see the full menu, or book straight away.</p>
+			<a class="lh-btn lh-btn-dark" href="<?php echo esc_url(home_url('/services/')); ?>">View all services <?php echo $arrow; ?></a>
 		</div>
 		<div class="lh-svc-grid">
-			<?php foreach ($svcs as $n => $s) : ?>
+			<?php foreach (array_slice($svcs, 0, 3) as $n => $s) : ?>
 			<a class="lh-card" href="<?php echo esc_url(home_url($s[4])); ?>" data-rv style="--d:<?php echo ($n % 4) * 70; ?>ms">
 				<img src="<?php echo esc_url(liz13_m($s[3])); ?>" alt="<?php echo esc_attr($s[0] . ' at Lizaffair Beauty Spa Abuja'); ?>" loading="lazy" decoding="async" width="400" height="500">
 				<span class="lh-card-price lh-glass">from ₦<?php echo $s[2]; ?></span>
@@ -86,10 +86,6 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 				<span class="lh-card-go"><?php echo $arrow; ?></span>
 			</a>
 			<?php endforeach; ?>
-		</div>
-		<div class="lh-more" data-rv>
-			<?php foreach ($more as $m) echo '<a href="' . esc_url(home_url($m[2])) . '">' . esc_html($m[0]) . ($m[1] ? ' <span>from ₦' . $m[1] . '</span>' : '') . '</a>'; ?>
-			<a class="lh-more-all" href="<?php echo esc_url(home_url('/services/')); ?>">Full menu <?php echo $arrow; ?></a>
 		</div>
 	</div>
 </section>
@@ -169,7 +165,7 @@ $arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v
 			<h2 id="lhRvH" class="lh-h2">Rated 4.8 by 408 guests on Google</h2>
 			<div class="lh-rv-sum"><span class="lh-stars"><?php echo $stars; ?></span><a href="https://search.google.com/local/writereview?placeid=ChIJ7cUjA8HfTRARH4lc2tMNgi4" target="_blank" rel="noopener">Leave a review</a></div>
 		</div>
-		<div class="lh-grw"><?php echo str_replace('&quot;autoplay&quot;:true', '&quot;autoplay&quot;:false', do_shortcode('[grw id=634]')); ?></div>
+		<div class="lh-grw"><?php echo liz13_reviews(); ?></div>
 	</div>
 </section>
 
