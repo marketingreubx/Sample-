@@ -9,7 +9,7 @@
 		el.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; axis = ''; drag = true; rect = el.getBoundingClientRect(); }, { passive: true });
 		el.addEventListener('touchmove', function (e) {
 			if (!drag) return; var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-			if (!axis) { if (Math.abs(dx) < 3 && Math.abs(dy) < 3) return; axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'; }
+			if (!axis) { if (!dx && !dy) { if (e.cancelable) e.preventDefault(); return; } axis = Math.abs(dx) >= Math.abs(dy) * 0.75 ? 'x' : 'y'; }
 			if (axis === 'y') { drag = false; return; }
 			if (e.cancelable) e.preventDefault(); to(t.clientX);
 		}, { passive: false });
