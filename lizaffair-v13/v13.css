@@ -636,3 +636,11 @@ body.lp-skin,.lp-skin main{background:var(--lh-cream)!important}
 .lp-skin .svcName a,.lp-skin .svcName{text-decoration:none!important;border-bottom:0!important}
 .lp-skin .svcName a{color:inherit!important}
 .lp-skin .elementor-element-189a7aa,.lp-skin .elementor-element-98c54d2{display:none!important}
+/* v13.6 stronger hero overlay + footer layout */
+.lh-hero:before{background:linear-gradient(180deg,rgba(10,7,4,.78) 0%,rgba(10,7,4,.62) 35%,rgba(10,7,4,.78) 60%,rgba(10,7,4,.97) 100%)!important}
+@media (min-width:900px){.lh-hero:before{background:linear-gradient(90deg,rgba(10,7,4,.95) 0%,rgba(10,7,4,.85) 38%,rgba(10,7,4,.62) 68%,rgba(10,7,4,.5) 100%),linear-gradient(0deg,rgba(10,7,4,.75),transparent 45%)!important}}
+@media (min-width:900px){
+.lf-in{max-width:1176px!important;grid-template-columns:minmax(280px,1fr) minmax(0,1.5fr)!important;gap:72px!important;padding:72px 32px 44px!important}
+.lf-c{width:100%;grid-template-columns:repeat(3,1fr)!important;gap:32px!important}
+.lf-bar{max-width:1176px!important;padding:22px 32px 30px!important}
+}
