@@ -396,58 +396,6 @@ add_filter('do_shortcode_tag', function ($out, $tag) {
 	return $card . $out;
 }, 10, 2);
 
-/* Slider test page: https://lizaffair.com/?slidertest=1
-   Three before/after builds side by side on a bare page (no theme scripts), each with a live readout
-   of what the phone sent, so the right one can be picked on a real iPhone. */
-add_action('template_redirect', function () {
-	if (empty($_GET['slidertest'])) return;
-	do_action('litespeed_control_set_nocache');
-	nocache_headers();
-	header('X-Robots-Tag: noindex');
-	$img = content_url('uploads/lizaffair-tr/');
-	$a = esc_url($img . 'tr4-after.webp'); $b = esc_url($img . 'tr4-before.webp');
-	$ico = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>';
-	$inner = '<img src="' . $a . '" alt=""><img class="b" src="' . $b . '" alt=""><span class="lzCmp-h"></span><button type="button" class="lzCmp-k">' . $ico . '</button><span class="lzCmp-t l">BEFORE</span><span class="lzCmp-t r">AFTER</span>';
-	?><!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Slider test</title>
-<link rel="stylesheet" href="<?php echo esc_url(LIZB_URL . 'assets/v12-site.css?t=' . time()); ?>">
-<link rel="stylesheet" href="<?php echo esc_url(LIZB_URL . 'assets/v13.css?t=' . time()); ?>">
-<style>
-body{margin:0;background:#f6f1e8;font:15px/1.5 -apple-system,system-ui,sans-serif;color:#1d1812}
-.st{padding:22px 0 30px;border-bottom:1px solid #e4dccd}.st h2{margin:0 20px 4px;font-size:22px}.st p{margin:0 20px 12px;color:#6b5f50}
-.st-row{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
-.st-row>*{scroll-snap-align:center}.st-dbg{margin:10px 20px 0;font:12px/1.4 ui-monospace,monospace;color:#8a7a64;min-height:34px}
-.zz{position:relative;aspect-ratio:420/461;border-radius:20px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;--p:50%;background:#ddd}
-.zz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.zz .b{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.zz .lzCmp-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
-.zz .lzCmp-k{position:absolute;top:50%;left:var(--p);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);pointer-events:none}
-.zz .lzCmp-t{position:absolute;bottom:14px;padding:7px 12px;border-radius:10px;font:700 11px/1 sans-serif;letter-spacing:.14em;background:rgba(255,255,255,.88);pointer-events:none}.zz .l{left:14px}.zz .r{right:14px}
-.zz input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:4;-webkit-appearance:none;appearance:none}
-.cc{cursor:ew-resize}
-</style></head><body>
-<div class="st"><h2>A. Native slider (zagsbeauty build)</h2><p>Touch the photo and drag.</p><div class="st-row"><?php for ($i = 0; $i < 2; $i++) echo '<div class="zz" data-t>' . $inner . '<input type="range" min="0" max="100" value="50" aria-label="Compare"></div>'; ?></div><div class="st-dbg" id="dA">–</div></div>
-<div class="st"><h2>B. Fast slider (live on homepage now)</h2><p>Line moves 2.5 to 5 times your finger.</p><div class="st-row lzTr-track" style="overflow-x:hidden"><?php for ($i = 0; $i < 2; $i++) echo '<div class="lzCmp" data-t style="--p:50%">' . $inner . '</div>'; ?></div><div class="st-dbg" id="dB">–</div></div>
-<div class="st"><h2>C. Follow-finger slider</h2><p>The line stays exactly under your finger.</p><div class="st-row"><?php for ($i = 0; $i < 2; $i++) echo '<div class="zz cc" data-t>' . $inner . '</div>'; ?></div><div class="st-dbg" id="dC">–</div></div>
-<p style="padding:16px 20px;color:#6b5f50">Tell me which letter feels right (A, B or C). If none do, send a screenshot of this page after dragging: the grey lines show what your phone sent.</p>
-<script>
-document.querySelectorAll('.zz input').forEach(function(r){var c=r.parentNode;r.addEventListener('input',function(){c.style.setProperty('--p',r.value+'%')})});
-document.querySelectorAll('.cc').forEach(function(el){var on=0,ax='',sx=0,sy=0;
- function to(x){var b=el.getBoundingClientRect();el.style.setProperty('--p',Math.max(0,Math.min(100,(x-b.left)/b.width*100))+'%')}
- el.addEventListener('touchstart',function(e){on=1;ax='';sx=e.touches[0].clientX;sy=e.touches[0].clientY;to(sx)},{passive:true});
- el.addEventListener('touchmove',function(e){if(!on)return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(!ax){if(Math.abs(dx)<4&&Math.abs(dy)<4)return;ax=Math.abs(dx)>=Math.abs(dy)*.7?'x':'y'}if(ax==='y'){on=0;return}if(e.cancelable)e.preventDefault();to(t.clientX)},{passive:false});
- el.addEventListener('touchend',function(){on=0},{passive:true});});
-[['dA','.zz:not(.cc)'],['dB','.lzCmp'],['dC','.cc']].forEach(function(x){var out=document.getElementById(x[0]);document.querySelectorAll(x[1]).forEach(function(el){var n=0,c=0,x0=0,x1=0,t0=0,can=0;
- function line(){var k=el.querySelector('.lzCmp-k').getBoundingClientRect(),r=el.getBoundingClientRect();return Math.round((k.left+k.width/2-r.left)/r.width*100)}
- el.addEventListener('touchstart',function(e){n=0;c=0;can=0;x0=x1=e.touches[0].clientX;t0=performance.now();el._l0=line()},{passive:true,capture:true});
- el.addEventListener('touchmove',function(e){n++;if(e.cancelable)c++;x1=e.touches[0].clientX},{passive:true,capture:true});
- el.addEventListener('touchcancel',function(){can=1},{passive:true,capture:true});
- function show(){setTimeout(function(){out.textContent='finger moved '+Math.round(x1-x0)+'px in '+Math.round(performance.now()-t0)+'ms · moves '+n+' (cancelable '+c+')'+(can?' · CANCELLED by phone':'')+' · line '+el._l0+'% → '+line()+'%'},260)}
- el.addEventListener('touchend',show,{passive:true,capture:true});el.addEventListener('touchcancel',show,{passive:true,capture:true});});});
-</script>
-<script src="<?php echo esc_url(LIZB_URL . 'assets/v12-tr.js?t=' . time()); ?>"></script>
-</body></html><?php
-	exit;
-}, 0);
-
 /* ---------- 404 ---------- */
 function liz13_404() {
 	$a = liz13_arrow();
