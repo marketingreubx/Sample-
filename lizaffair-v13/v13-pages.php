@@ -428,7 +428,7 @@ add_action('wp_head', function () {
 	foreach ($m[1] as $i => $n) {
 		$a = str_replace(['<li>', '</li>', '<br>', '<br />', '<br/>'], [' ', '. ', ' ', ' ', ' '], $m[2][$i]);
 		$a = trim(preg_replace('/\s+/', ' ', html_entity_decode(wp_strip_all_tags($a), ENT_QUOTES, 'UTF-8')));
-		$q[] = ['@type' => 'Question', 'name' => html_entity_decode(wp_strip_all_tags($n), ENT_QUOTES, 'UTF-8'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => str_replace(':.', ':', $a)]];
+		$q[] = ['@type' => 'Question', 'name' => html_entity_decode(wp_strip_all_tags($n), ENT_QUOTES, 'UTF-8'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => preg_replace(['/:\./', '/\.\s*\./'], [':', '.'], $a)]];
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $q], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
 }, 30);
