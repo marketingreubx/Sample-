@@ -813,14 +813,9 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 @media (max-width:370px){.lh-hero .lh-ctas .lh-btn svg{display:none!important}}
 /* v13.16 before/after: no sideways row scroll under the photos on phones, so the slider owns every drag */
 @media (max-width:899px){.lzTr-dots i{cursor:pointer;position:relative}.lzTr-dots i:after{content:'';position:absolute;inset:-10px -4px}}
-/* v13.22 before/after slider rebuild: transform-only, row does not scroll under the photos on phones */
-@media (max-width:899px){.lzTr-track{overflow-x:hidden!important;overscroll-behavior-x:none}}
-.lzCmp.lzCmp-x{-webkit-mask-image:-webkit-radial-gradient(#fff,#000);isolation:isolate;touch-action:pan-y!important}
-.lzCmp-x .lzCmp-bw{position:absolute;inset:0;overflow:hidden;will-change:transform;z-index:1;pointer-events:none}
-.lzCmp-x .lzCmp-bw img.b{clip-path:none!important;will-change:transform}
-.lzCmp-x .lzCmp-h,.lzCmp-x .lzCmp-k{left:0!important;will-change:transform;z-index:2}
-.lzCmp-x .lzCmp-k{pointer-events:none}
-.lzCmp-x .lzCmp-t{z-index:2}
+/* v13.24 before/after: follow-finger slider (C); row scrolls natively under captions */
+.lzCmp .lzCmp-k{pointer-events:none}
+.lzTr-track{overscroll-behavior-x:contain}
 /* v13.23 mobile audit fixes */
 /* branch & treatment landing pages ([liz_local]): page sat on a dark wrapper, so dark text was unreadable */
 body:has(.lzl),.liz-wrap:has(>.lzl){background:#f6f1e8!important}
