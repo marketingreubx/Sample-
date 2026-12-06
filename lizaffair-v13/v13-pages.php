@@ -415,3 +415,20 @@ add_filter('elementor/frontend/the_content', function ($c) {
 	if (!is_page(['services', 'locations', 'gift-cards'])) return $c;
 	return preg_replace('#<h1 class="(svcBannerTitle|gfBannerTitle)"([^>]*)>(.*?)</h1>#s', '<p class="$1"$2>$3</p>', $c);
 });
+
+/* v13.26 SEO: FAQPage schema for /faqs/, built from the page's own questions and answers */
+add_action('wp_head', function () {
+	if (!is_page('faqs')) return;
+	$d = json_decode((string) get_post_meta(get_queried_object_id(), '_elementor_data', true), true);
+	if (!is_array($d)) return;
+	$t = '';
+	array_walk_recursive($d, function ($v) use (&$t) { if (is_string($v)) $t .= $v; });
+	if (!preg_match_all('#class="fqQ"><span>(.*?)</span>.*?class="fqA"[^>]*><div>(.*?)</div></div></div>#s', $t, $m)) return;
+	$q = [];
+	foreach ($m[1] as $i => $n) {
+		$a = str_replace(['<li>', '</li>', '<br>', '<br />', '<br/>'], [' ', '. ', ' ', ' ', ' '], $m[2][$i]);
+		$a = trim(preg_replace('/\s+/', ' ', html_entity_decode(wp_strip_all_tags($a), ENT_QUOTES, 'UTF-8')));
+		$q[] = ['@type' => 'Question', 'name' => html_entity_decode(wp_strip_all_tags($n), ENT_QUOTES, 'UTF-8'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => str_replace(':.', ':', $a)]];
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $q], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+}, 30);
