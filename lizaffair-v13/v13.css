@@ -821,3 +821,12 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 .lzCmp-x .lzCmp-h,.lzCmp-x .lzCmp-k{left:0!important;will-change:transform;z-index:2}
 .lzCmp-x .lzCmp-k{pointer-events:none}
 .lzCmp-x .lzCmp-t{z-index:2}
+/* v13.23 mobile audit fixes */
+/* branch & treatment landing pages ([liz_local]): page sat on a dark wrapper, so dark text was unreadable */
+body:has(.lzl),.liz-wrap:has(>.lzl){background:#f6f1e8!important}
+.lzl-ghost{background:#fff}
+/* mobile menu: fully opaque panel (page no longer shows through) and no clash between the close button and Book Now */
+.mobPanel{background-color:#140e08!important}
+body:has(.mobPanel.mobOpen) #siteHeader .bookNowTop{visibility:hidden!important}
+/* readable small text on phones */
+@media (max-width:899px){.mobHours{font-size:13px!important}.mobAll,.mobBook{font-size:12.5px!important}.lzl-eye{font-size:12px!important}}
