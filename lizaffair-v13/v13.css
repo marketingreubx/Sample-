@@ -825,3 +825,8 @@ body:has(.lzl),.liz-wrap:has(>.lzl){background:#f6f1e8!important}
 body:has(.mobPanel.mobOpen) #siteHeader .bookNowTop{visibility:hidden!important}
 /* readable small text on phones */
 @media (max-width:899px){.mobHours{font-size:13px!important}.mobAll,.mobBook{font-size:12.5px!important}.lzl-eye{font-size:12px!important}}
+/* v13.25 404 page */
+.lp-404{padding:56px 20px 64px;background:#f6f1e8}.lp-404-in{max-width:900px;margin:0 auto}
+.lp-404-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lp-404-links a{padding:11px 18px;border:1px solid #e7dccb;border-radius:99px;background:#fff;color:#211b13;text-decoration:none;font-size:15px;font-weight:500}
+.lp-404-links a:hover{border-color:#b8862f;color:#b07414}

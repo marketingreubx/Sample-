@@ -380,6 +380,7 @@ add_action('template_redirect', function () {
 	elseif (is_page('academy')) liz13_academy();
 	elseif (is_page('blog')) liz13_blog();
 	elseif (is_singular('post')) liz13_post();
+	elseif (is_404()) liz13_404();
 }, 1);
 
 /* v13.8: staff/admin who book for themselves see their confirmation on My Account. */
@@ -446,3 +447,23 @@ document.querySelectorAll('.cc').forEach(function(el){var on=0,ax='',sx=0,sy=0;
 </body></html><?php
 	exit;
 }, 0);
+
+/* ---------- 404 ---------- */
+function liz13_404() {
+	$a = liz13_arrow();
+	liz13_page_open();
+	liz13_phero('Page not found', 'This page has <em>moved on</em>', 'The link may be old or mistyped. Everything you came for is one tap away.', liz13_m('ritual.jpg'),
+		'<a class="lh-btn lh-btn-gold" href="' . esc_url(home_url('/book/')) . '">Book appointment ' . $a . '</a><a class="lh-btn lh-btn-glass" href="' . esc_url(home_url('/services/')) . '">Treatments &amp; prices</a>');
+	$links = ['Massage' => '/massage-in-abuja/', 'Facials' => '/facial-in-abuja/', 'Acne treatment' => '/acne-treatment-in-abuja/', 'Spa packages' => '/spa-packages-in-abuja/', 'Gift cards' => '/gift-cards/', 'Locations' => '/locations/', 'Academy' => '/academy/', 'Contact' => '/contact/', 'Blog' => '/blog/'];
+	echo '<section class="lp-404"><div class="lp-404-in"><p class="lh-ey">POPULAR PAGES</p><h2 class="lh-h2">Where would you like to go?</h2><div class="lp-404-links">';
+	foreach ($links as $t => $u) echo '<a href="' . esc_url(home_url($u)) . '">' . esc_html($t) . '</a>';
+	echo '</div></div></section>';
+	liz13_cta_band();
+	liz13_page_close();
+}
+
+/* Legacy Elementor banners on these pages are hidden behind the new hero; keep their titles out of the h1 outline */
+add_filter('elementor/frontend/the_content', function ($c) {
+	if (!is_page(['services', 'locations', 'gift-cards'])) return $c;
+	return preg_replace('#<h1 class="(svcBannerTitle|gfBannerTitle)"([^>]*)>(.*?)</h1>#s', '<p class="$1"$2>$3</p>', $c);
+});
