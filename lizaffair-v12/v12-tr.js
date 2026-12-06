@@ -9,7 +9,7 @@
 		el.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; axis = ''; drag = true; rect = el.getBoundingClientRect(); }, { passive: true });
 		el.addEventListener('touchmove', function (e) {
 			if (!drag) return; var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-			if (!axis) { if (!dx && !dy) { if (e.cancelable) e.preventDefault(); return; } axis = Math.abs(dx) >= Math.abs(dy) * 0.75 ? 'x' : 'y'; }
+			if (!axis) { if (!dx && !dy) { if (e.cancelable) e.preventDefault(); return; } axis = Math.abs(dx) >= Math.abs(dy) * 0.5 ? 'x' : 'y'; }
 			if (axis === 'y') { drag = false; return; }
 			if (e.cancelable) e.preventDefault(); to(t.clientX);
 		}, { passive: false });
@@ -31,7 +31,11 @@
 		document.querySelectorAll('.lzTr').forEach(function (s) {
 			var tr = s.querySelector('.lzTr-track'), cards = tr ? tr.children : [], dots = s.querySelector('.lzTr-dots');
 			if (!tr || !cards.length) return;
-			if (dots) for (var i = 0; i < cards.length; i++) dots.appendChild(document.createElement('i'));
+			if (dots) for (var i = 0; i < cards.length; i++) (function (j) { var d = document.createElement('i'); d.addEventListener('click', function () { go(j); }); dots.appendChild(d); })(i);
+			/* phones: the row does not swipe under the photos (the photos are sliders); swipe the caption area instead */
+			var tx = 0, ty = 0, on = false;
+			tr.addEventListener('touchstart', function (e) { on = !e.target.closest('.lzCmp'); var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+			tr.addEventListener('touchend', function (e) { if (!on) return; on = false; var t = e.changedTouches[0], dx = t.clientX - tx; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - ty)) go(idx() + (dx < 0 ? 1 : -1)); }, { passive: true });
 			function idx() { var best = 0, bd = 1e9, c = tr.getBoundingClientRect().left + tr.clientWidth / 2; for (var i = 0; i < cards.length; i++) { var r = cards[i].getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = i; } } return best; }
 			function mark() { var n = idx(); if (dots) Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === n); }); }
 			function go(n) { n = (n + cards.length) % cards.length; var c = cards[n]; tr.scrollTo({ left: c.offsetLeft - (tr.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }
