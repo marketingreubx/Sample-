@@ -1,67 +1,15 @@
 (function () {
 	'use strict';
-	/* Before/after slider (v13.18). Everything moves with transforms only (GPU, no repaint), and the
-	   handle sits on a wide grab strip with touch-action:none, so a finger on the handle is never taken
-	   by the page scroll. A drag that starts elsewhere on the photo moves the line if it goes sideways
-	   and scrolls the page if it goes up or down. */
+	/* Before/after slider (v13.20), built the same way as zagsbeauty.com: a see-through native
+	   range control covers the whole photo and its value drives --p. No custom touch code, no demo animation. */
 	function cmp(el) {
-		var bimg = el.querySelector('img.b'), h = el.querySelector('.lzCmp-h'), k = el.querySelector('.lzCmp-k');
-		if (!bimg) return;
-		var bw = document.createElement('div'); bw.className = 'lzCmp-bw';
-		bimg.parentNode.insertBefore(bw, bimg); bw.appendChild(bimg);
-		var g = document.createElement('span'); g.className = 'lzCmp-g'; el.appendChild(g);
-		el.classList.add('lzCmp-x');
-		var W = el.clientWidth || 1, p = 50, raf = 0, want = 50, user = false;
-		function paint() {
-			var x = Math.round(p / 100 * W * 10) / 10;
-			bw.style.transform = 'translate3d(' + (x - W) + 'px,0,0)';
-			bimg.style.transform = 'translate3d(' + (W - x) + 'px,0,0)';
-			var t = 'translate3d(' + x + 'px,0,0)';
-			if (h) h.style.transform = t; if (k) k.style.transform = t; g.style.transform = t;
-			if (k) k.setAttribute('aria-valuenow', Math.round(p));
-		}
-		function set(v) { p = Math.max(0, Math.min(100, v)); paint(); }
-		function ask(v) { want = v; if (raf) return; raf = requestAnimationFrame(function () { raf = 0; set(want); }); }
-		function at(clientX, off) { var r = el.getBoundingClientRect(); W = r.width || W; return (clientX - off - r.left) / W * 100; }
-		window.addEventListener('resize', function () { W = el.clientWidth || W; paint(); });
-		paint();
-		/* touch: the photo has touch-action:none, so the phone can never take a drag away mid-way.
-		   Sideways = the line follows the finger for the whole drag. Up/down = we scroll the page ourselves. */
-		var mode = '', sx = 0, sy = 0, ly = 0, lt = 0, vy = 0, off = 0, left = 0, coast = 0;
-		function stopCoast() { if (coast) { cancelAnimationFrame(coast); coast = 0; } }
-		el.addEventListener('touchstart', function (e) {
-			user = true; stopCoast(); var t = e.touches[0], r = el.getBoundingClientRect(); W = r.width || W; left = r.left;
-			sx = t.clientX; sy = ly = t.clientY; lt = performance.now(); vy = 0;
-			if (e.target === g) { mode = 'grab'; off = t.clientX - (left + p / 100 * W); } else { mode = 'wait'; off = 0; }
-		}, { passive: true });
-		el.addEventListener('touchmove', function (e) {
-			if (!mode || e.touches.length > 1) return; var t = e.touches[0];
-			if (e.cancelable) e.preventDefault();
-			if (mode === 'wait') {
-				var dx = t.clientX - sx, dy = t.clientY - sy;
-				if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
-				mode = Math.abs(dx) >= Math.abs(dy) * 0.6 ? 'move' : 'scroll';
-			}
-			if (mode === 'scroll') { var now = performance.now(), d = ly - t.clientY; window.scrollBy(0, d); if (now > lt) vy = vy * 0.3 + (d / (now - lt)) * 0.7; ly = t.clientY; lt = now; return; }
-			ask((t.clientX - off - left) / W * 100);
-		}, { passive: false });
-		el.addEventListener('touchend', function (e) {
-			if (mode === 'wait' && e.changedTouches[0]) ask(at(e.changedTouches[0].clientX, 0));
-			if (mode === 'scroll' && Math.abs(vy) > 0.05 && performance.now() - lt < 80) { var v = vy * 16; (function c() { window.scrollBy(0, v); v *= 0.95; coast = Math.abs(v) > 0.5 ? requestAnimationFrame(c) : 0; })(); }
-			mode = '';
-		}, { passive: true });
-		el.addEventListener('touchcancel', function () { mode = ''; }, { passive: true });
-		/* mouse and pen */
-		var md = false;
-		el.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') return; user = true; md = true; try { el.setPointerCapture(e.pointerId); } catch (x) {} ask(at(e.clientX, 0)); e.preventDefault(); });
-		el.addEventListener('pointermove', function (e) { if (md && e.pointerType !== 'touch') ask(at(e.clientX, 0)); });
-		['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { el.addEventListener(n, function () { md = false; }); });
-		el.addEventListener('dragstart', function (e) { e.preventDefault(); });
-		if (k) k.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { user = true; set(p - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { user = true; set(p + 5); e.preventDefault(); } });
-		if ('IntersectionObserver' in window) {
-			var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) return; io.disconnect(); W = el.clientWidth || W; var t0 = null; function f(t) { if (user) return; if (!t0) t0 = t; var d = (t - t0) / 1600; if (d >= 1) { set(50); return; } set(50 + Math.sin(d * Math.PI * 2) * 18); requestAnimationFrame(f); } requestAnimationFrame(f); }); }, { threshold: .6 });
-			io.observe(el);
-		}
+		var r = document.createElement('input'), k = el.querySelector('.lzCmp-k');
+		r.type = 'range'; r.min = 0; r.max = 100; r.step = 'any'; r.value = 50; r.className = 'lzCmp-rg';
+		r.setAttribute('aria-label', 'Compare before and after');
+		if (k) { k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; k.removeAttribute('role'); }
+		el.appendChild(r);
+		el.style.setProperty('--p', '50%');
+		r.addEventListener('input', function () { el.style.setProperty('--p', r.value + '%'); });
 	}
 	function ready() {
 		document.querySelectorAll('.lzCmp').forEach(cmp);
@@ -69,10 +17,6 @@
 			var tr = s.querySelector('.lzTr-track'), cards = tr ? tr.children : [], dots = s.querySelector('.lzTr-dots');
 			if (!tr || !cards.length) return;
 			if (dots) for (var i = 0; i < cards.length; i++) (function (j) { var d = document.createElement('i'); d.addEventListener('click', function () { go(j); }); dots.appendChild(d); })(i);
-			/* phones: the row does not swipe under the photos (the photos are sliders); swipe the caption area instead */
-			var tx = 0, ty = 0, on = false;
-			tr.addEventListener('touchstart', function (e) { on = !e.target.closest('.lzCmp'); var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
-			tr.addEventListener('touchend', function (e) { if (!on) return; on = false; var t = e.changedTouches[0], dx = t.clientX - tx; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - ty)) go(idx() + (dx < 0 ? 1 : -1)); }, { passive: true });
 			function idx() { var best = 0, bd = 1e9, c = tr.getBoundingClientRect().left + tr.clientWidth / 2; for (var i = 0; i < cards.length; i++) { var r = cards[i].getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = i; } } return best; }
 			function mark() { var n = idx(); if (dots) Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === n); }); }
 			function go(n) { n = (n + cards.length) % cards.length; var c = cards[n]; tr.scrollTo({ left: c.offsetLeft - (tr.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }
