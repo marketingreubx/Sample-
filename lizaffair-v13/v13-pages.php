@@ -432,3 +432,10 @@ add_action('wp_head', function () {
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $q], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
 }, 30);
+
+/* v13.27 Reviews: send each client straight to the Google review form of the branch they visited */
+function liz13_review_link($b) {
+	$ids = ['jabi' => 'ChIJGR1Xo7Z1ThARmGNtMJsxkXc', 'gwarinpa' => 'ChIJ7cUjA8HfTRARH4lc2tMNgi4'];
+	$k = strtolower((string) ($b['branch'] ?? ''));
+	return isset($ids[$k]) ? 'https://search.google.com/local/writereview?placeid=' . $ids[$k] : lizb_opt('review_url');
+}
