@@ -1,28 +1,37 @@
 (function () {
 	'use strict';
+	/* Before/after slider, rebuilt on the browser's own range control.
+	   A see-through <input type="range"> covers the photo with a wide invisible thumb over the round handle,
+	   so dragging the handle is handled natively by the phone (no gesture guessing). A drag that starts
+	   anywhere else on the photo is followed by script: sideways moves the line, up/down scrolls the page. */
 	function cmp(el) {
-		var k = el.querySelector('.lzCmp-k'), drag = false, raf = 0, lx = 0, rect = null;
-		function set(p) { p = Math.max(0, Math.min(100, p)); el.style.setProperty('--p', p + '%'); if (k) k.setAttribute('aria-valuenow', Math.round(p)); }
-		function to(x) { lx = x; if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var r = rect || el.getBoundingClientRect(); set((lx - r.left) / r.width * 100); }); }
-		/* touch: decide the axis on the first move, then own horizontal drags and leave vertical ones to the page */
-		var sx = 0, sy = 0, axis = '';
-		el.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; axis = ''; drag = true; rect = el.getBoundingClientRect(); }, { passive: true });
+		var k = el.querySelector('.lzCmp-k'), r = document.createElement('input'), raf = 0, lx = 0, box = null;
+		r.type = 'range'; r.min = 0; r.max = 100; r.step = 0.1; r.value = 50; r.className = 'lzCmp-r';
+		r.setAttribute('aria-label', 'Compare before and after');
+		if (k) { k.setAttribute('aria-hidden', 'true'); k.setAttribute('tabindex', '-1'); k.removeAttribute('role'); }
+		el.appendChild(r);
+		var user = false;
+		function set(p, fromInput) { p = Math.max(0, Math.min(100, p)); el.style.setProperty('--p', p + '%'); if (!fromInput) r.value = p; }
+		function to(x) { lx = x; if (raf) return; raf = requestAnimationFrame(function () { raf = 0; var b = box || el.getBoundingClientRect(); set((lx - b.left) / b.width * 100); }); }
+		r.addEventListener('input', function () { user = true; set(parseFloat(r.value), true); });
+		var sx = 0, sy = 0, axis = '', drag = false;
+		el.addEventListener('touchstart', function (e) {
+			user = true; var t = e.touches[0]; box = el.getBoundingClientRect();
+			var hx = box.left + box.width * parseFloat(r.value) / 100;
+			drag = Math.abs(t.clientX - hx) > 34; /* on the handle: let the native control take it */
+			sx = t.clientX; sy = t.clientY; axis = '';
+		}, { passive: true });
 		el.addEventListener('touchmove', function (e) {
 			if (!drag) return; var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-			if (!axis) { if (!dx && !dy) { if (e.cancelable) e.preventDefault(); return; } axis = Math.abs(dx) >= Math.abs(dy) * 0.5 ? 'x' : 'y'; }
+			if (!axis) { if (Math.abs(dx) < 2 && Math.abs(dy) < 2) { if (e.cancelable) e.preventDefault(); return; } axis = Math.abs(dx) >= Math.abs(dy) * 0.5 ? 'x' : 'y'; }
 			if (axis === 'y') { drag = false; return; }
 			if (e.cancelable) e.preventDefault(); to(t.clientX);
 		}, { passive: false });
-		el.addEventListener('touchend', function (e) { if (drag && !axis && e.changedTouches[0]) to(e.changedTouches[0].clientX); drag = false; rect = null; }, { passive: true });
-		el.addEventListener('touchcancel', function () { drag = false; rect = null; }, { passive: true });
-		/* mouse and pen */
-		el.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') return; drag = true; rect = el.getBoundingClientRect(); try { el.setPointerCapture(e.pointerId); } catch (x) {} to(e.clientX); });
-		el.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch' && drag) to(e.clientX); });
-		['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { el.addEventListener(t, function (e) { if (e.pointerType !== 'touch') { drag = false; rect = null; } }); });
-		el.addEventListener('dragstart', function (e) { e.preventDefault(); });
-		if (k) k.addEventListener('keydown', function (e) { var v = parseFloat(getComputedStyle(el).getPropertyValue('--p')) || 50; if (e.key === 'ArrowLeft') { set(v - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(v + 5); e.preventDefault(); } });
+		el.addEventListener('touchend', function (e) { if (drag && !axis && e.changedTouches[0]) to(e.changedTouches[0].clientX); drag = false; box = null; }, { passive: true });
+		el.addEventListener('touchcancel', function () { drag = false; box = null; }, { passive: true });
+		el.addEventListener('mousedown', function () { user = true; });
 		if ('IntersectionObserver' in window) {
-			var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) return; io.disconnect(); var t0 = null, moved = false; el.addEventListener('touchstart', function () { moved = true; }, { passive: true, once: true }); function f(t) { if (!t0) t0 = t; var d = (t - t0) / 1600; if (d >= 1 || drag || moved) { if (!drag && !moved) set(50); return; } set(50 + Math.sin(d * Math.PI * 2) * 18); requestAnimationFrame(f); } requestAnimationFrame(f); }); }, { threshold: .6 });
+			var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) return; io.disconnect(); var t0 = null; function f(t) { if (!t0) t0 = t; var d = (t - t0) / 1600; if (user) return; if (d >= 1) { set(50); return; } set(50 + Math.sin(d * Math.PI * 2) * 18); requestAnimationFrame(f); } requestAnimationFrame(f); }); }, { threshold: .6 });
 			io.observe(el);
 		}
 	}

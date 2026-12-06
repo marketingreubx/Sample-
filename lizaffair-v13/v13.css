@@ -813,3 +813,11 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 @media (max-width:370px){.lh-hero .lh-ctas .lh-btn svg{display:none!important}}
 /* v13.16 before/after: no sideways row scroll under the photos on phones, so the slider owns every drag */
 @media (max-width:899px){.lzTr-track{overflow-x:hidden!important;overscroll-behavior-x:none}.lzTr-dots i{cursor:pointer;position:relative}.lzTr-dots i:after{content:'';position:absolute;inset:-10px -4px}}
+/* v13.17 before/after on the native range control */
+.lzCmp .lzCmp-r{position:absolute;top:0;left:-36px;width:calc(100% + 72px);height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:transparent;z-index:3;pointer-events:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.lzCmp .lzCmp-r::-webkit-slider-runnable-track{height:100%;background:transparent;border:0}
+.lzCmp .lzCmp-r::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:72px;height:2000px;background:transparent;border:0;margin-top:-1000px;pointer-events:auto;cursor:ew-resize}
+.lzCmp .lzCmp-r::-moz-range-thumb{width:72px;height:2000px;background:transparent;border:0;pointer-events:auto}
+.lzCmp .lzCmp-r::-moz-range-track{height:100%;background:transparent}
+.lzCmp-k{pointer-events:none}
+.lzCmp:has(.lzCmp-r:focus-visible) .lzCmp-k{outline:3px solid #e9b96a;outline-offset:2px}
