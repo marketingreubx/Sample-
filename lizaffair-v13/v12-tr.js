@@ -25,36 +25,31 @@
 		function at(clientX, off) { var r = el.getBoundingClientRect(); W = r.width || W; return (clientX - off - r.left) / W * 100; }
 		window.addEventListener('resize', function () { W = el.clientWidth || W; paint(); });
 		paint();
-		/* touch */
-		var mode = '', sx = 0, sy = 0, off = 0, left = 0, hist = [], glide = 0;
-		function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = 0; } }
-		function fling() {
-			var n = hist.length; if (n < 2) return; var a = hist[n - 1], i = n - 2;
-			while (i > 0 && a.t - hist[i].t < 90) i--;
-			var b = hist[i], dt = a.t - b.t; if (dt <= 0 || a.t - b.t > 160 || performance.now() - a.t > 90) return;
-			var v = (a.x - b.x) / dt; if (Math.abs(v) < 0.25) return;
-			var from = p, to = Math.max(0, Math.min(100, p + v * 320 / W * 100)), t0 = performance.now(), dur = 380;
-			function step(t) { var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3); set(from + (to - from) * k); glide = k < 1 ? requestAnimationFrame(step) : 0; }
-			glide = requestAnimationFrame(step);
-		}
+		/* touch: the photo has touch-action:none, so the phone can never take a drag away mid-way.
+		   Sideways = the line follows the finger for the whole drag. Up/down = we scroll the page ourselves. */
+		var mode = '', sx = 0, sy = 0, ly = 0, lt = 0, vy = 0, off = 0, left = 0, coast = 0;
+		function stopCoast() { if (coast) { cancelAnimationFrame(coast); coast = 0; } }
 		el.addEventListener('touchstart', function (e) {
-			user = true; stopGlide(); hist = []; var t = e.touches[0], r = el.getBoundingClientRect(); W = r.width || W; left = r.left;
-			sx = t.clientX; sy = t.clientY;
-			if (e.target === g) { mode = 'grab'; off = t.clientX - (left + p / 100 * W); }
-			else { mode = 'wait'; off = 0; }
+			user = true; stopCoast(); var t = e.touches[0], r = el.getBoundingClientRect(); W = r.width || W; left = r.left;
+			sx = t.clientX; sy = ly = t.clientY; lt = performance.now(); vy = 0;
+			if (e.target === g) { mode = 'grab'; off = t.clientX - (left + p / 100 * W); } else { mode = 'wait'; off = 0; }
 		}, { passive: true });
 		el.addEventListener('touchmove', function (e) {
-			if (!mode) return; var t = e.touches[0];
+			if (!mode || e.touches.length > 1) return; var t = e.touches[0];
+			if (e.cancelable) e.preventDefault();
 			if (mode === 'wait') {
 				var dx = t.clientX - sx, dy = t.clientY - sy;
-				if (Math.abs(dx) < 3 && Math.abs(dy) < 3) { if (e.cancelable) e.preventDefault(); return; }
-				if (Math.abs(dx) >= Math.abs(dy) * 0.6) mode = 'move'; else { mode = ''; return; }
+				if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+				mode = Math.abs(dx) >= Math.abs(dy) * 0.6 ? 'move' : 'scroll';
 			}
-			if (e.cancelable) e.preventDefault();
-			hist.push({ x: t.clientX, t: performance.now() }); if (hist.length > 12) hist.shift();
+			if (mode === 'scroll') { var now = performance.now(), d = ly - t.clientY; window.scrollBy(0, d); if (now > lt) vy = vy * 0.3 + (d / (now - lt)) * 0.7; ly = t.clientY; lt = now; return; }
 			ask((t.clientX - off - left) / W * 100);
 		}, { passive: false });
-		el.addEventListener('touchend', function (e) { if (mode === 'wait' && e.changedTouches[0]) ask(at(e.changedTouches[0].clientX, 0)); else if (mode === 'grab' || mode === 'move') { if (raf) { cancelAnimationFrame(raf); raf = 0; set(want); } fling(); } mode = ''; }, { passive: true });
+		el.addEventListener('touchend', function (e) {
+			if (mode === 'wait' && e.changedTouches[0]) ask(at(e.changedTouches[0].clientX, 0));
+			if (mode === 'scroll' && Math.abs(vy) > 0.05 && performance.now() - lt < 80) { var v = vy * 16; (function c() { window.scrollBy(0, v); v *= 0.95; coast = Math.abs(v) > 0.5 ? requestAnimationFrame(c) : 0; })(); }
+			mode = '';
+		}, { passive: true });
 		el.addEventListener('touchcancel', function () { mode = ''; }, { passive: true });
 		/* mouse and pen */
 		var md = false;

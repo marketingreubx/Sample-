@@ -821,3 +821,4 @@ body.lizb-page #lizb-book .lizb-bar{position:sticky!important;bottom:18px!import
 .lzCmp-x .lzCmp-k{pointer-events:none}
 .lzCmp-x .lzCmp-t{z-index:2}
 .lzCmp-x .lzCmp-g{position:absolute;top:0;bottom:0;left:0;width:84px;margin-left:-42px;z-index:4;touch-action:none;cursor:ew-resize;will-change:transform;-webkit-tap-highlight-color:transparent}
+.lzCmp.lzCmp-x{touch-action:none!important}
