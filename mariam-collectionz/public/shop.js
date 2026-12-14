@@ -108,9 +108,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-info="ship"]'))
 // ---- misc ----
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
-setTimeout(()=>$('#heroimg').classList.add('in'),80);
-const b=$('#burger'),m=$('#menu');b.onclick=()=>{b.classList.toggle('on');m.classList.toggle('on')};
-$$('#menu a').forEach(a=>a.onclick=()=>{b.classList.remove('on');m.classList.remove('on')});
+
+const b=$('#burger'),m=$('#menu');b.onclick=()=>{b.classList.toggle('on');m.classList.toggle('on');document.body.classList.toggle('menu-open')};
+$$("#menu a").forEach(a=>a.onclick=()=>{b.classList.remove("on");m.classList.remove("on");document.body.classList.remove("menu-open")});
 $('#nl').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Welcome to the inner circle.';e.target.reset()};
 
 async function loadProducts(){products=await (await fetch('/api/products')).json();renderGrid();renderCart()}
