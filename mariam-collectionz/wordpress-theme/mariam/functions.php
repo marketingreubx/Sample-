@@ -17,7 +17,7 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('mc-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap', [], null);
+    wp_enqueue_style('mc-fonts', 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap', [], null);
     wp_enqueue_style('mc-style', get_stylesheet_uri(), ['mc-fonts'], MC_VER . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
     wp_enqueue_script('mc-js', get_template_directory_uri() . '/mariam.js', [], MC_VER . '.' . filemtime(get_stylesheet_directory() . '/mariam.js'), true);
     wp_localize_script('mc-js', 'MC', [
@@ -62,7 +62,7 @@ add_action('wp_ajax_nopriv_mc_subscribe', 'mc_subscribe');
 
 /* page banner */
 function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', $pos = 'center 18%') {
-    echo '<div class="wrap"><div class="pbanner"><img src="' . esc_url(mc_img($img)) . '" alt="" style="object-position:' . esc_attr($pos) . '"><div class="pb-in">' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div></div></div>';
+    echo '<div class="wrap"><div class="pbanner"><img src="' . esc_url(mc_img($img)) . '" alt="" style="object-position:center ' . mc_face_pos($img) . '%"><div class="pb-in">' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div></div></div>';
 }
 function mc_page_banner() {
     if (is_front_page()) return;
@@ -106,3 +106,9 @@ function mc_looks_section($intro = true) { ?>
  <div class="sl-thumbs" id="slThumbs" role="tablist"></div>
 </div></section>
 <?php }
+
+/* vertical focal point so the face is always inside the banner crop */
+function mc_face_pos($img) {
+    $fy = ['leaf-kaftan-2.jpg' => .206, 'striped-set.jpg' => .163, 'blue-overall.jpg' => .177, 'blue-overall-2.jpg' => .154, 'pink-fringe.jpg' => .171, 'gold-kaftan.jpg' => .185, 'gold-kaftan-2.jpg' => .209, 'agbada.jpg' => .178, 'agbada-2.jpg' => .163, 'hijab-set.jpg' => .196, 'gown.jpg' => .144, 'gown-close.jpg' => .179, 'stripe-kaftan.jpg' => .199, 'leaf-kaftan.jpg' => .19][$img] ?? .18;
+    return round(max(0, min(100, ($fy - 0.124) / 0.724 * 100)), 1);
+}

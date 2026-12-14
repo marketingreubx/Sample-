@@ -4,9 +4,9 @@ Description: Luxury ready-to-wear storefront for Mariam Collectionz (WooCommerce
 Version: 1.0.0
 Text Domain: mariam
 */
-:root{--ink:#1c1318;--plum:#612f46;--plum-d:#3f1c2e;--plum-l:#8a4d68;--cream:#faf6f1;--sand:#f3ede7;--line:#e8e0d9;--grey:#7d7378;--gold:#c9a232;--gold-d:#9a7b1c;--ivory:#fff;--serif:'Cormorant Garamond','Cormorant',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--r:20px}
+:root{--ink:#1c1318;--plum:#612f46;--plum-d:#3f1c2e;--plum-l:#8a4d68;--cream:#faf6f1;--sand:#f3ede7;--line:#e8e0d9;--grey:#7d7378;--gold:#c9a232;--gold-d:#9a7b1c;--ivory:#fff;--serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:150px}
-body{font-family:var(--sans);font-weight:400;font-size:14px;color:#3a2f35;background:#fff;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--sans);font-weight:400;font-size:15px;color:#3a2f35;background:#fff;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none}button{font-family:inherit}
 .wrap{width:min(1320px,93%);margin:0 auto}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.1;color:var(--ink);letter-spacing:0}
@@ -39,7 +39,7 @@ header#hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);back
 /* hero */
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1rem 0 0}
 .hero a{position:relative;overflow:hidden;display:block;border-radius:var(--r);height:min(calc(100vh - 210px),700px);min-height:480px;color:#fff;background:var(--sand)}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform 1.6s var(--ease)}.hero a:hover img{transform:scale(1.03)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 0%;transition:transform 1.6s var(--ease)}.hero a:hover img{transform:scale(1.03)}
 .hero a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(30,12,22,.6))}
 .hero .cap{position:absolute;z-index:2;left:2rem;bottom:2rem;right:2rem}
 .hero .cap small{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.4rem;opacity:.92}
@@ -67,7 +67,7 @@ section{padding:clamp(3.2rem,6vw,5.5rem) 0}
 .card .pr{margin-top:.25rem;font-size:.9rem;font-weight:500;letter-spacing:.03em}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .cats a{display:block}.cats .im{aspect-ratio:3/3.6;overflow:hidden;background:var(--sand);border-radius:var(--r)}
-.cats img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transition:transform 1.4s var(--ease)}.cats a:hover img{transform:scale(1.04)}
+.cats img{width:100%;height:100%;object-fit:cover;object-position:center 0%;transition:transform 1.4s var(--ease)}.cats a:hover img{transform:scale(1.04)}
 .cats span{display:flex;justify-content:space-between;margin-top:.8rem;font-family:var(--serif);font-size:1.5rem;font-weight:500}
 .about{background:var(--cream)}.ab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
 .ab img.p{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
@@ -91,7 +91,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:4rem 0 1.6rem;ma
 
 /* product page */
 .pd{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,4rem);padding:1rem 0 3rem}
-.gal{position:relative}.gal .main{aspect-ratio:3/3.9;border-radius:var(--r);overflow:hidden;background:var(--sand)}.gal .main img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.gal{position:relative}.gal .main{aspect-ratio:3/3.9;border-radius:var(--r);overflow:hidden;background:var(--sand)}.gal .main img{width:100%;height:100%;object-fit:cover;object-position:center 0%}
 .gal .th{display:flex;gap:.7rem;margin-top:.8rem}.gal .th button{width:92px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--sand)}.gal .th button.on{border-color:var(--plum)}.gal .th img{width:100%;height:100%;object-fit:cover}
 .info h1{font-size:clamp(2.3rem,3.6vw,3.2rem);margin:.8rem 0 .4rem}
 .info .price{font-family:var(--serif);font-size:1.9rem;font-weight:500;margin-bottom:1rem}
@@ -306,17 +306,17 @@ p.stars a{display:inline-block;width:1.2em;overflow:hidden;white-space:nowrap;te
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1c1318}.btn.gold:hover{background:#e0bb48;border-color:#e0bb48}
 .btn.ghostw{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}.btn.ghostw:hover{background:#fff;color:var(--plum)}
 .hb-i{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;padding:1.2rem 1.2rem 1.2rem 0}
-.hb-i img{width:100%;height:100%;object-fit:cover;object-position:center 15%;border-radius:20px}.hb-i img:nth-child(1){margin-top:2.6rem}.hb-i img:nth-child(3){margin-top:1.3rem}
+.hb-i img{width:100%;height:100%;object-fit:cover;object-position:center 0%;border-radius:20px}.hb-i img:nth-child(1){margin-top:2.6rem}.hb-i img:nth-child(3){margin-top:1.3rem}
 .hero{padding-top:1rem}.hero a{height:min(70vh,560px);min-height:420px}
 .promo{border-radius:28px;background:linear-gradient(110deg,var(--plum-d),var(--plum));color:#fff;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;overflow:hidden;margin:1rem auto}
 .promo>div{padding:clamp(2rem,5vw,4rem)}.promo small{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .promo h2{color:#fff;font-size:clamp(2.2rem,4vw,3.6rem);margin:.6rem 0}.promo p{color:#eadde3;margin-bottom:1.6rem;max-width:30rem}
-.promo img{width:100%;height:100%;min-height:300px;max-height:420px;object-fit:cover;object-position:center 20%}
+.promo img{width:100%;height:100%;min-height:300px;max-height:420px;object-fit:cover;object-position:center 0%}
 @media(max-width:1000px){.mainnav{display:none}.burger{display:grid}.nav1{height:68px;grid-template-columns:auto 1fr auto}.nav1 .sbox{display:none}.brand{justify-self:center}.brand img{height:50px}
  .hbanner{grid-template-columns:1fr}.hb-i{padding:0 1rem 1rem}.hb-i img:nth-child(n){margin-top:0}.hb-i{height:300px}.promo{grid-template-columns:1fr}.promo img{max-height:260px}.hero a+a{display:block}.hero{grid-template-columns:1fr 1fr}.hero a{height:auto;aspect-ratio:3/4;min-height:0}}
 @media(max-width:560px){.hero .cap b{font-size:1.5rem}.hero .cap{left:1rem;bottom:1rem}.hero .cap span{display:none}}
 body.mc:not(.admin-bar){padding-top:0!important}
-.pbanner img{left:auto;right:0;width:46%;opacity:1;object-position:center 22%!important}
+.pbanner img{left:auto;right:0;width:46%;opacity:1}
 .pbanner::after{background:linear-gradient(90deg,var(--plum-d) 0,var(--plum-d) 52%,rgba(63,28,46,.0) 78%)}
 @media(max-width:700px){.pbanner img{width:100%;opacity:.35}.pbanner::after{background:linear-gradient(90deg,rgba(63,28,46,.9),rgba(63,28,46,.4))}}
 .woocommerce-result-count{color:var(--grey);font-size:.85rem}.shopbar{justify-content:space-between}
@@ -369,7 +369,7 @@ table.sg{width:100%;border-collapse:collapse;margin:1rem 0}table.sg th,table.sg 
 /* ---- v4: uncut photos + stacking sections ---- */
 .sl-fig{height:660px;margin-bottom:0}.sl-fig img{border-radius:18px;filter:none;box-shadow:0 20px 40px rgba(40,20,30,.22)}.sl-stage{align-items:center;padding:1rem 0}
 .sl-ghost{font-size:clamp(8rem,20vw,18rem)}
-.sl-thumbs img{object-fit:cover;object-position:center 15%;border-radius:10px;height:130px}
+.sl-thumbs img{object-fit:cover;object-position:center 0%;border-radius:10px;height:130px}
 .stack{position:relative}
 .stack>.pan{position:sticky;top:0;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -18px 40px rgba(63,28,46,.10);padding-bottom:1px}
 .stack>.pan.pan-cream{background:var(--cream)}.stack>.pan.p-hero{border-radius:0;box-shadow:none}
@@ -384,3 +384,15 @@ table.sg{width:100%;border-collapse:collapse;margin:1rem 0}table.sg th,table.sg 
 .stack>.pan.over{border-radius:32px 32px 0 0;box-shadow:0 -18px 40px rgba(63,28,46,.12);z-index:2}
 .stack>.pan.p-hero{border-radius:0}
 @media(max-width:1000px){.stack>.pan.stk{position:relative}.stack>.pan.over{border-radius:24px 24px 0 0}}
+
+/* faces always visible: anchor photos to the top */
+.card .ph img,.gal .main img,.about img.p,.ab img.p,.hb-i img,.hero img,.cats img,.promo img,.sl-thumbs img{object-position:center 0%!important}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.01em}
+.hb-t h1{font-size:clamp(2.8rem,5.4vw,5rem);line-height:1.04}.hb-t h1 em{font-weight:400}
+.pb-in h1{font-size:clamp(2.2rem,4vw,3.4rem)}.sh h2,.sl-head h2,.ab h2,.promo h2,.pf h2{font-weight:400}
+.card h3{font-size:1.2rem;font-weight:400}.card .pr,.info .price,.sl-p-top .pr{font-family:var(--sans);font-weight:500;letter-spacing:.02em}
+.mainnav a,.btn,.eyebrow,.lbl,.trust b{font-family:var(--sans)}
+
+h1,h2,h3,h4{font-weight:500;font-variation-settings:"opsz" 20;font-optical-sizing:none}
+.hb-t h1 em{font-weight:400}
+.hb-t h1{font-size:clamp(2.4rem,4.4vw,4.2rem)!important}.hb-t h1 em{white-space:nowrap}
