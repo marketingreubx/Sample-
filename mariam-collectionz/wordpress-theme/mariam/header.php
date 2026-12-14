@@ -11,8 +11,9 @@
 <div class="ann">Free delivery over ₦300,000 &nbsp;·&nbsp; Call or text <?php echo MC_PHONE; ?></div>
 <header id="hd"><div class="wrap"><div class="nav1">
   <div class="l"><button class="ic burger" id="burger" aria-label="Menu"><?php echo mc_icon('menu'); ?></button><a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Mariam Collectionz"><img src="<?php echo esc_url(mc_img('logo.png')); ?>" alt="Mariam Collectionz"></a></div>
-  <nav class="mainnav" aria-label="Main"><a href="<?php echo esc_url($shop); ?>">New In</a><?php foreach ($cats as $s => $l) : $u = get_term_link($s, 'product_cat'); if (is_wp_error($u)) continue; ?><a class="<?php echo is_product_category($s) ? 'on' : ''; ?>" href="<?php echo esc_url($u); ?>"><?php echo $l; ?></a><?php endforeach; ?><a href="<?php echo esc_url(home_url('/shop-the-looks/')); ?>">Shop the Looks</a><a href="<?php echo esc_url(home_url('/about/')); ?>">About</a><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></nav>
+  
   <div class="r">
+  <nav class="mainnav" aria-label="Main"><a href="<?php echo esc_url(home_url('/')); ?>" class="<?php echo is_front_page() ? 'on' : ''; ?>">Home</a><a href="<?php echo esc_url($shop); ?>" class="<?php echo is_shop() ? 'on' : ''; ?>">Shop</a><div class="dd"><a href="#" class="ddb <?php echo is_product_category() ? 'on' : ''; ?>" aria-haspopup="true">Category <i>▾</i></a><div class="ddm"><?php foreach ($cats as $s => $l) : $u = get_term_link($s, 'product_cat'); if (is_wp_error($u)) continue; ?><a href="<?php echo esc_url($u); ?>"><?php echo $l; ?></a><?php endforeach; ?></div></div><a href="<?php echo esc_url(home_url('/about/')); ?>" class="<?php echo is_page('about') ? 'on' : ''; ?>">About</a><a href="<?php echo esc_url(home_url('/contact/')); ?>" class="<?php echo is_page('contact') ? 'on' : ''; ?>">Contact</a></nav>
     <button class="ic" id="sbtn" aria-label="Search"><?php echo mc_icon('search'); ?></button>
     <a class="ic" href="<?php echo esc_url(wc_get_account_endpoint_url('wishlist')); ?>" aria-label="Wishlist"><?php echo mc_icon('heart'); ?><b data-wn data-n="<?php echo count(mc_wishlist()); ?>"><?php echo count(mc_wishlist()); ?></b></a>
     <a class="ic" href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>" aria-label="Account"><?php echo mc_icon('user'); ?></a>
@@ -24,8 +25,8 @@
 </header>
 <div class="ov" id="ov"></div>
 <aside class="drawer left" id="mdrawer"><div class="dhead"><h3>Menu</h3><button class="x" data-close>&times;</button></div><div class="dbody mnav">
-  <a href="<?php echo esc_url($shop); ?>">New In</a>
-  <?php foreach ($cats as $s => $l) : $u = get_term_link($s, 'product_cat'); if (!is_wp_error($u)) echo '<a href="' . esc_url($u) . '">' . $l . '</a>'; endforeach; ?>
-  <a href="<?php echo esc_url(home_url('/shop-the-looks/')); ?>">Shop the Looks</a><a href="<?php echo esc_url(home_url('/about/')); ?>">About</a><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
+  <a href="<?php echo esc_url(home_url('/')); ?>">Home</a><a href="<?php echo esc_url($shop); ?>">Shop</a>
+  <div class="mcat"><span>Category</span><?php foreach ($cats as $s => $l) : $u = get_term_link($s, 'product_cat'); if (!is_wp_error($u)) echo '<a href="' . esc_url($u) . '">' . $l . '</a>'; endforeach; ?></div>
+  <a href="<?php echo esc_url(home_url('/about/')); ?>">About</a><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
   <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>">My Account</a><a href="tel:+234<?php echo ltrim(MC_PHONE, '0'); ?>">Call <?php echo MC_PHONE; ?></a>
 </div></aside>
