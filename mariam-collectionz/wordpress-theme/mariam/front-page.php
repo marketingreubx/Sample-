@@ -1,7 +1,7 @@
 <?php get_header(); $shop = wc_get_page_permalink('shop'); $cat = fn($s) => ($u = get_term_link($s, 'product_cat')) && !is_wp_error($u) ? $u : $shop;
 $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC']); ?>
 <main class="stack">
-<div class="pan p-hero stk" data-z="1"><section class="rw" id="rw" aria-label="Featured looks">
+<div class="pan p-hero" data-z="1"><section class="rw" id="rw" aria-label="Featured looks">
   <div class="rw-ghost" id="rwGhost" aria-hidden="true"></div><div class="rw-floor"></div>
   <div class="rw-row" id="rwRow"></div>
   <div class="rw-text"><small>Ready-to-wear · Est. 2017</small><h1>Hand-woven.<br><em>Hand-finished.</em></h1><p>Luxury aso-oke kaftans, sets and gowns, made in small batches and delivered across Nigeria.</p>
@@ -10,7 +10,7 @@ $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date'
   <div class="rw-nav"><button class="rw-ar" data-d="-1" aria-label="Previous look">←</button><div class="rw-th" id="rwTh"></div><button class="rw-ar" data-d="1" aria-label="Next look">→</button></div>
 </section>
 </div>
-<div class="pan over" data-z="2">
+<div class="pan" data-z="2">
 <?php mc_trust(); ?>
 <section id="new"><div class="wrap"><div class="sh"><h2>New In</h2><a class="ul" href="<?php echo esc_url($shop); ?>">View all</a></div>
 <div class="grid"><?php foreach ($new as $p) echo mc_card($p); ?></div></div></section>
