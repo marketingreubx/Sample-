@@ -53,7 +53,7 @@ document.addEventListener('click',e=>{
 show(3<LOOKS.length?3:0);
 })();
 // stacking sections: each panel sticks until its bottom is visible, the next slides over it
-(()=>{const pans=[...document.querySelectorAll('.stack>.pan')];if(!pans.length)return;
+(()=>{const pans=[...document.querySelectorAll('.stack>.pan.stk')];if(!pans.length)return;
 const hd=document.getElementById('hd');
-const set=()=>{const mob=innerWidth<=1000;pans.forEach((p,i)=>{if(mob||i===pans.length-1){p.style.top='';return}const top=hd?hd.offsetHeight:0;p.style.top=Math.min(top,innerHeight-p.offsetHeight)+'px'})};
+const set=()=>{const mob=innerWidth<=1000;pans.forEach((p,i)=>{if(mob){p.style.removeProperty('top');return}const top=hd?hd.offsetHeight:0;p.style.setProperty('top',Math.min(top,innerHeight-p.offsetHeight)+'px','important')})};
 addEventListener('load',set);addEventListener('resize',set);setTimeout(set,400);setTimeout(set,1500);set()})();

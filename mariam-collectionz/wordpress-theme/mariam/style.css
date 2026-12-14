@@ -377,3 +377,10 @@ table.sg{width:100%;border-collapse:collapse;margin:1rem 0}table.sg th,table.sg 
 .stack>.pan section:first-child{padding-top:clamp(2rem,4vw,3.5rem)}
 @media(max-width:1000px){.stack>.pan{position:relative}.sl-fig{height:500px}}
 @media(prefers-reduced-motion:reduce){.stack>.pan{position:relative}}
+
+/* stacking only where it adds meaning: hero -> New In, Looks -> How it works */
+.stack>.pan{position:relative;border-radius:0;box-shadow:none;top:auto}
+.stack>.pan.stk{position:sticky}
+.stack>.pan.over{border-radius:32px 32px 0 0;box-shadow:0 -18px 40px rgba(63,28,46,.12);z-index:2}
+.stack>.pan.p-hero{border-radius:0}
+@media(max-width:1000px){.stack>.pan.stk{position:relative}.stack>.pan.over{border-radius:24px 24px 0 0}}

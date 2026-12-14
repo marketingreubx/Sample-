@@ -1,7 +1,7 @@
 <?php get_header(); $shop = wc_get_page_permalink('shop'); $cat = fn($s) => ($u = get_term_link($s, 'product_cat')) && !is_wp_error($u) ? $u : $shop;
 $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC']); ?>
 <main class="stack">
-<div class="pan p-hero" data-z="1"><div class="wrap"><div class="hbanner">
+<div class="pan p-hero stk" data-z="1"><div class="wrap"><div class="hbanner">
   <div class="hb-t"><small>Ready-to-wear · Est. 2017</small><h1>Hand-woven.<br><em>Hand-finished.</em></h1><p>Luxury aso-oke and beaded kaftans, sets and gowns, made in small batches and delivered across Nigeria.</p><div class="hb-b"><a class="btn gold" href="<?php echo esc_url($shop); ?>">Shop new in</a><a class="btn ghostw" href="<?php echo esc_url(home_url('/shop-the-looks/')); ?>">Shop the looks</a></div></div>
   <div class="hb-i"><img src="<?php echo esc_url(mc_img('leaf-kaftan.jpg')); ?>" alt="Petal kaftan"><img src="<?php echo esc_url(mc_img('striped-set.jpg')); ?>" alt="Kente stripe suit"><img src="<?php echo esc_url(mc_img('gown.jpg')); ?>" alt="Lace gown"></div>
 </div></div>
@@ -10,7 +10,7 @@ $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date'
   <a href="<?php echo esc_url($cat('sets')); ?>"><img src="<?php echo esc_url(mc_img('blue-overall.jpg')); ?>" alt="Sets"><div class="cap"><small>New season</small><b>Sets &amp; Suiting</b><span>Shop sets</span></div></a>
 </div></div>
 </div>
-<div class="pan" data-z="2">
+<div class="pan over" data-z="2">
 <?php mc_trust(); ?>
 <section id="new"><div class="wrap"><div class="sh"><h2>New In</h2><a class="ul" href="<?php echo esc_url($shop); ?>">View all</a></div>
 <div class="grid"><?php foreach ($new as $p) echo mc_card($p); ?></div></div></section>
@@ -23,10 +23,10 @@ $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date'
 </div></div></section>
 <?php mc_promo('Made to order, made for you','Custom fittings and occasion wear. Call or text '.MC_PHONE.' to book yours.','Call now','tel:+234'.ltrim(MC_PHONE,'0'),'gown-close.jpg'); ?>
 </div>
-<div class="pan pan-cream" data-z="4">
+<div class="pan pan-cream stk" data-z="4">
 <?php mc_looks_section(); ?>
 </div>
-<div class="pan" data-z="5">
+<div class="pan over" data-z="5">
 <?php /* how it works */ ?>
 <section class="how"><div class="wrap"><div class="sh"><h2>How ordering works</h2></div><div class="steps">
  <div><i>1</i><b>Choose your piece</b><span>Browse the collection or shop the looks. Pick your size.</span></div>
