@@ -30,6 +30,7 @@ add_action('wp_enqueue_scripts', function () {
         'looks' => (is_front_page() || is_page('shop-the-looks')) ? mc_looks() : [],
         'cur'   => '₦',
         'size'  => home_url('/size-guide/'),
+        'looksUrl' => home_url('/shop-the-looks/'),
     ]);
 });
 add_filter('woocommerce_enqueue_styles', '__return_empty_array');
@@ -62,7 +63,7 @@ add_action('wp_ajax_nopriv_mc_subscribe', 'mc_subscribe');
 
 /* page banner */
 function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', $pos = 'center 18%') {
-    echo '<div class="wrap"><div class="pbanner"><img src="' . esc_url(mc_img($img)) . '" alt="" style="object-position:center ' . mc_face_pos($img) . '%"><div class="pb-in">' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div></div></div>';
+    echo '<div class="pbanner"><img src="' . esc_url(mc_img($img)) . '" alt="" style="object-position:center ' . mc_face_pos($img) . '%"><div class="pb-in"><div class="pb-t">' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div></div></div>';
 }
 function mc_page_banner() {
     if (is_front_page()) return;

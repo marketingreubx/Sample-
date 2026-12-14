@@ -1,14 +1,14 @@
 <?php get_header(); $shop = wc_get_page_permalink('shop'); $cat = fn($s) => ($u = get_term_link($s, 'product_cat')) && !is_wp_error($u) ? $u : $shop;
 $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC']); ?>
 <main class="stack">
-<div class="pan p-hero stk" data-z="1"><div class="wrap"><div class="hbanner">
-  <div class="hb-t"><small>Ready-to-wear · Est. 2017</small><h1>Hand-woven.<br><em>Hand-finished.</em></h1><p>Luxury aso-oke and beaded kaftans, sets and gowns, made in small batches and delivered across Nigeria.</p><div class="hb-b"><a class="btn gold" href="<?php echo esc_url($shop); ?>">Shop new in</a><a class="btn ghostw" href="<?php echo esc_url(home_url('/shop-the-looks/')); ?>">Shop the looks</a></div></div>
-  <div class="hb-i"><img src="<?php echo esc_url(mc_img('leaf-kaftan.jpg')); ?>" alt="Petal kaftan"><img src="<?php echo esc_url(mc_img('striped-set.jpg')); ?>" alt="Kente stripe suit"><img src="<?php echo esc_url(mc_img('gown.jpg')); ?>" alt="Lace gown"></div>
-</div></div>
-<div class="wrap"><div class="hero">
-  <a href="<?php echo esc_url($cat('kaftans')); ?>"><img src="<?php echo esc_url(mc_img('leaf-kaftan-2.jpg')); ?>" alt="The kaftan edit"><div class="cap"><small>New season</small><b>The Kaftan Edit</b><span>Shop kaftans</span></div></a>
-  <a href="<?php echo esc_url($cat('sets')); ?>"><img src="<?php echo esc_url(mc_img('blue-overall.jpg')); ?>" alt="Sets"><div class="cap"><small>New season</small><b>Sets &amp; Suiting</b><span>Shop sets</span></div></a>
-</div></div>
+<div class="pan p-hero stk" data-z="1"><section class="rw" id="rw" aria-label="Featured looks">
+  <div class="rw-ghost" id="rwGhost" aria-hidden="true"></div><div class="rw-floor"></div>
+  <div class="rw-row" id="rwRow"></div>
+  <div class="rw-text"><small>Ready-to-wear · Est. 2017</small><h1>Hand-woven.<br><em>Hand-finished.</em></h1><p>Luxury aso-oke kaftans, sets and gowns, made in small batches and delivered across Nigeria.</p>
+    <div class="rw-b"><a class="btn gold" href="<?php echo esc_url($shop); ?>">Shop new in</a></div>
+    <div class="rw-look" id="rwLook"></div></div>
+  <div class="rw-nav"><button class="rw-ar" data-d="-1" aria-label="Previous look">←</button><div class="rw-th" id="rwTh"></div><button class="rw-ar" data-d="1" aria-label="Next look">→</button></div>
+</section>
 </div>
 <div class="pan over" data-z="2">
 <?php mc_trust(); ?>
