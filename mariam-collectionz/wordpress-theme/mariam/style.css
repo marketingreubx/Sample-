@@ -319,3 +319,4 @@ body.mc:not(.admin-bar){padding-top:0!important}
 .pbanner img{left:auto;right:0;width:46%;opacity:1;object-position:center 22%!important}
 .pbanner::after{background:linear-gradient(90deg,var(--plum-d) 0,var(--plum-d) 52%,rgba(63,28,46,.0) 78%)}
 @media(max-width:700px){.pbanner img{width:100%;opacity:.35}.pbanner::after{background:linear-gradient(90deg,rgba(63,28,46,.9),rgba(63,28,46,.4))}}
+.woocommerce-result-count{color:var(--grey);font-size:.85rem}.shopbar{justify-content:space-between}
