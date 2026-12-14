@@ -1,0 +1,24 @@
+<?php get_header(); $shop = wc_get_page_permalink('shop'); $cat = fn($s) => ($u = get_term_link($s, 'product_cat')) && !is_wp_error($u) ? $u : $shop;
+$new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC']); ?>
+<main>
+<div class="wrap"><div class="hero">
+  <a href="<?php echo esc_url($cat('kaftans')); ?>"><img src="<?php echo esc_url(mc_img('leaf-kaftan-2.jpg')); ?>" alt="The kaftan edit"><div class="cap"><small>New season</small><b>The Kaftan Edit</b><span>Shop kaftans</span></div></a>
+  <a href="<?php echo esc_url($cat('sets')); ?>"><img src="<?php echo esc_url(mc_img('striped-set.jpg')); ?>" alt="Stripe sets"><div class="cap"><small>New season</small><b>Stripe Sets &amp; Suiting</b><span>Shop sets</span></div></a>
+</div></div>
+<section id="new"><div class="wrap"><div class="sh"><h2>New In</h2><a class="ul" href="<?php echo esc_url($shop); ?>">View all</a></div>
+<div class="grid"><?php foreach ($new as $p) echo mc_card($p); ?></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Shop by category</h2></div><div class="cats">
+  <a href="<?php echo esc_url($cat('kaftans')); ?>"><div class="im"><img loading="lazy" src="<?php echo esc_url(mc_img('leaf-kaftan.jpg')); ?>" alt=""></div><span>Kaftans →</span></a>
+  <a href="<?php echo esc_url($cat('sets')); ?>"><div class="im"><img loading="lazy" src="<?php echo esc_url(mc_img('blue-overall.jpg')); ?>" alt=""></div><span>Sets →</span></a>
+  <a href="<?php echo esc_url($cat('occasion')); ?>"><div class="im"><img loading="lazy" src="<?php echo esc_url(mc_img('gown.jpg')); ?>" alt=""></div><span>Occasion →</span></a>
+</div></div></section>
+<section class="run" id="looks"><div class="wrap"><div class="sh"><h2>Shop the Looks</h2><span class="eyebrow">Tap a look to shop it</span></div></div>
+  <div class="stage" id="stage"><div class="ghost" id="ghost"></div><div class="floor"></div><div class="rrow" id="row"></div>
+  <div class="scap">Nine looks. One floor.<small>Each piece is hand-finished. Tap a look to zoom in and shop it.</small></div>
+  <div class="thumbs" id="thumbs"></div><div class="zoom" id="zoom"><div class="zi" id="zi"><img id="zimg" alt=""></div></div><aside class="panel" id="rpanel"></aside></div></section>
+<section class="about" id="about"><div class="wrap ab"><img class="p" loading="lazy" src="<?php echo esc_url(mc_img('agbada-2.jpg')); ?>" alt="Hand-beaded kaftan">
+  <div class="rv"><span class="eyebrow">Our story</span><h2>Made by hand, since 2017</h2><p>Mariam Collectionz is a women’s ready-to-wear label built on hand-woven aso-oke and strip-woven cloth.</p><p>Each piece is cut in small batches and finished by hand, with beading, appliqué and fringe, so no two are exactly alike. We make clothes that are generous in shape, easy to wear, and made to last.</p><a class="btn" href="<?php echo esc_url($shop); ?>">Shop now</a></div></div></section>
+<section style="padding-bottom:0"><div class="wrap"><div class="svc"><div><b>Free delivery</b><span>On orders over ₦300,000</span></div><div><b>Custom &amp; occasion wear</b><span>Call <?php echo MC_PHONE; ?> to book</span></div><div><b>Hand-finished</b><span>Small batches, made with care</span></div></div></div></section>
+<section><div class="wrap"><div class="news"><h2>Join our list</h2><p>New drops and private sales, straight to your inbox.</p><form id="nl"><input type="email" required placeholder="Email address" aria-label="Email"><button>Subscribe</button></form><div class="ok" id="ok"></div></div></div></section>
+</main>
+<?php get_footer(); ?>

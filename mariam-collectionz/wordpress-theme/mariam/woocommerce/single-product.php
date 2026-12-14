@@ -1,0 +1,20 @@
+<?php defined('ABSPATH') || exit; get_header(); while (have_posts()) : the_post(); global $product; $product = wc_get_product(get_the_ID()); $id = $product->get_id();
+$ids = array_values(array_filter(array_merge([$product->get_image_id()], $product->get_gallery_image_ids()))); $on = in_array($id, mc_wishlist(), true); $sub = get_post_meta($id, '_mc_subtitle', true); ?>
+<main class="wrap"><?php woocommerce_breadcrumb(); ?>
+<div class="pd"><div class="gal"><div class="main"><?php echo $ids ? wp_get_attachment_image($ids[0], 'large', false, ['id' => 'mainimg']) : ''; ?></div>
+<?php if (count($ids) > 1) : ?><div class="th"><?php foreach ($ids as $i => $a) echo '<button type="button" class="' . ($i ? '' : 'on') . '" data-full="' . esc_url(wp_get_attachment_image_url($a, 'large')) . '">' . wp_get_attachment_image($a, 'thumbnail') . '</button>'; ?></div><?php endif; ?></div>
+<div class="info"><span class="eyebrow"><?php echo esc_html($sub); ?></span><h1><?php the_title(); ?></h1>
+<?php if ($product->get_average_rating()) echo '<div class="meta"><span class="stars">' . str_repeat('★', round($product->get_average_rating())) . '</span> ' . esc_html($product->get_average_rating()) . ' (' . $product->get_review_count() . ')</div>'; ?>
+<div class="price"><?php echo $product->get_price_html(); ?></div>
+<div class="note">Free delivery over ₦300,000 · Lagos ₦3,500 · Nationwide ₦6,000</div>
+<?php if ($product->is_in_stock()) : ?>
+<form class="cart" method="post" enctype="multipart/form-data"><?php do_action('woocommerce_before_add_to_cart_button'); ?><div class="err" id="sizeerr"></div>
+<div class="buyrow"><button type="submit" name="add-to-cart" value="<?php echo $id; ?>" class="single_add_to_cart_button">Add to bag</button><button type="button" class="heartbtn heart <?php echo $on ? 'on' : ''; ?>" data-heart="<?php echo $id; ?>" aria-label="Wishlist"><?php echo mc_icon('heart'); ?></button></div>
+<input type="hidden" name="quantity" value="1"></form>
+<?php else : ?><p class="empty">Sold out. Call <a class="ul" href="tel:+234<?php echo ltrim(MC_PHONE, '0'); ?>"><?php echo MC_PHONE; ?></a> to be notified.</p><?php endif; ?>
+<?php if ($d = $product->get_description()) : ?><details class="acc" open><summary>Description</summary><div class="in"><?php echo wp_kses_post(wpautop($d)); ?></div></details><?php endif; ?>
+<details class="acc"><summary>Shipping &amp; returns</summary><div class="in"><div class="ship4"><div><small>Lagos</small><b>1–3 days · ₦3,500</b></div><div><small>Nationwide</small><b>3–7 days · ₦6,000</b></div><div><small>Free delivery</small><b>Orders over ₦300,000</b></div><div><small>Questions</small><b><?php echo MC_PHONE; ?></b></div></div></div></details>
+</div></div>
+<?php if (comments_open()) : ?><section id="reviews" style="padding-top:1rem"><?php comments_template(); ?></section><?php endif; ?>
+<?php $rel = array_filter(array_map('wc_get_product', wc_get_related_products($id, 4))); if ($rel) : ?><section style="padding-top:0"><div class="sh"><h2>You might also like</h2></div><div class="grid"><?php foreach ($rel as $r) echo mc_card($r); ?></div></section><?php endif; ?>
+</main><?php endwhile; get_footer(); ?>
