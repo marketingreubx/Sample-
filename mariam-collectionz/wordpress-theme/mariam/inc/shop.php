@@ -69,13 +69,14 @@ function mc_looks() {
         ['cocoa-kaftan','stripe-kaftan','cocoa','#e1d0c3','Cocoa Stripe Kaftan',[[.2,.45,'Beaded patch pockets'],[.5,.71,'Embellished hem band'],[.5,.93,'Fringed edge']]],
         ['lace-gown','gown','lace','#c8d8ec','Lace Corset Gown',[[.5,.27,'Pearl-beaded corset bodice'],[.18,.33,'French lace sleeves'],[.5,.72,'Pleated satin skirt']]],
     ];
+    $bb = ['leaf-kaftan' => [.216,.195,.574,.75], 'striped-set' => [.188,.092,.633,.85], 'blue-overall' => [.199,.1,.599,.889], 'pink-fringe' => [.132,.08,.669,.909], 'gold-kaftan' => [.221,.03,.591,.969], 'agbada' => [.196,.084,.667,.909], 'hijab-set' => [.188,.123,.611,.809], 'stripe-kaftan' => [.216,.08,.574,.909], 'gown' => [.256,.059,.459,.909]];
     $out = [];
     foreach ($L as [$slug, $img, $word, $bg, $tag, $hs]) {
-        $post = get_page_by_path($slug, OBJECT, 'product'); if (!$post) continue;
+        $post = get_page_by_path($slug, OBJECT, 'product'); if (!$post) continue; [$bx, $by, $bw, $bh] = $bb[$img]; $hs = array_map(fn($h) => [round($bx + $h[0] * $bw, 3), round($by + $h[1] * $bh, 3), $h[2]], $hs);
         $p = wc_get_product($post->ID); if (!$p) continue;
         $out[] = ['id' => $p->get_id(), 'name' => $p->get_name(), 'sub' => get_post_meta($p->get_id(), '_mc_subtitle', true), 'price' => wp_strip_all_tags(wc_price($p->get_price())),
             'in' => $p->is_in_stock(), 'sizes' => mc_sizes($p->get_id()), 'thumb' => get_the_post_thumbnail_url($p->get_id(), 'medium_large'), 'url' => get_permalink($p->get_id()),
-            'img' => mc_img('cut-' . $img . '.webp'), 'word' => $word, 'bg' => $bg, 'tag' => $tag, 'hs' => $hs];
+            'img' => mc_img($img . '.jpg'), 'word' => $word, 'bg' => $bg, 'tag' => $tag, 'hs' => $hs];
     }
     return $out;
 }
