@@ -44,7 +44,7 @@
 .dl button.on{color:#fff}.dl button.on i{background:#fff;color:#141012}
 .pfoot{border-top:1px solid #2c272b;padding-top:1.1rem}
 .perr{color:#ff9a92;font-size:.82rem;min-height:1.2rem}
-.pbtn{width:100%;padding:1.05rem;border:0;background:#c9d4ff;color:#141012;font:500 .78rem var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:flex;justify-content:space-between}
+.pbtn{width:100%;padding:1.05rem;border:0;background:#f0e3d6;color:#141012;font:500 .78rem var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:flex;justify-content:space-between}
 .pbtn:hover{background:#fff}
 .stage.detail .zoom{opacity:1;pointer-events:auto}.stage.detail .panel{transform:none}
 .stage.detail .rrow,.stage.detail .scap{opacity:0;pointer-events:none}

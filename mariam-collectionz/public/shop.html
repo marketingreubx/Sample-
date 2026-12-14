@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop — Mariam Collectionz</title><meta name="theme-color" content="#612f46"><link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css"></head>
+<body data-page="shop"><div id="hdr"></div><main><div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> · <span id="crumb">New In</span></div>
+<h1 class="page-h" id="ph">New In</h1>
+<div class="shopbar"><div style="display:flex;gap:.5rem;flex-wrap:wrap" id="cf"><a class="pill" data-c="all">All</a><a class="pill" data-c="kaftans">Kaftans</a><a class="pill" data-c="sets">Sets</a><a class="pill" data-c="occasion">Occasion</a></div>
+<div style="display:flex;gap:1rem;align-items:center"><span id="cnt" style="color:var(--grey);font-size:.85rem"></span><select id="sort"><option value="new">Newest</option><option value="lh">Price: low to high</option><option value="hl">Price: high to low</option><option value="rt">Top rated</option></select></div></div>
+<div class="grid" id="grid"></div></div></main><div id="ftr"></div>
+<script src="app.js"></script><script>
+const P=new URLSearchParams(location.search);let c=P.get("c")||"all",q=(P.get("q")||"").toLowerCase();
+const names={all:"New In",kaftans:"Kaftans",sets:"Sets",occasion:"Occasion"};
+function draw(){let l=products.filter(p=>(c==="all"||p.category===c)&&(!q||(p.name+" "+p.subtitle+" "+p.description+" "+p.category).toLowerCase().includes(q)));
+ const s=$("#sort").value;if(s==="lh")l.sort((a,b)=>a.price-b.price);if(s==="hl")l.sort((a,b)=>b.price-a.price);if(s==="rt")l.sort((a,b)=>(b.rating?.avg||0)-(a.rating?.avg||0));
+ $("#grid").innerHTML=l.map(cardHTML).join("")||`<div class="empty" style="grid-column:1/-1">No pieces found${q?` for “${esc(q)}”`:""}. <a class="ul" href="shop.html">View all</a></div>`;
+ $("#cnt").textContent=l.length+" pieces";$("#ph").textContent=q?`Results for “${q}”`:names[c]||"New In";$("#crumb").textContent=q?"Search":names[c]||"New In";
+ $$("#cf .pill").forEach(a=>a.classList.toggle("on",a.dataset.c===c&&!q))}
+$$("#cf .pill").forEach(a=>a.onclick=()=>{c=a.dataset.c;history.replaceState(null,"",c==="all"?"shop.html":"shop.html?c="+c);q="";draw()});
+$("#sort").onchange=draw;document.addEventListener("products",draw);if(products.length)draw();
+if(q)$(".sbox input").value=P.get("q");
+</script></body></html>

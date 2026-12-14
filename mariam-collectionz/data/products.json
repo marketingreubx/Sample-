@@ -18,7 +18,7 @@
    "2XL",
    "3XL"
   ],
-  "stock": 10,
+  "stock": 8,
   "badge": "New",
   "active": true
  },
@@ -26,8 +26,8 @@
   "id": "petal-kaftan",
   "name": "The Petal Kaftan",
   "category": "kaftans",
-  "subtitle": "Appliqu\u00e9 leaf collar",
-  "description": "Relaxed floor-length kaftan in patchworked aso-oke stripes with hand-appliqu\u00e9d lilac petal collar and sleeves.",
+  "subtitle": "Appliqué leaf collar",
+  "description": "Relaxed floor-length kaftan in patchworked aso-oke stripes with hand-appliquéd lilac petal collar and sleeves.",
   "price": 120000,
   "images": [
    "img/leaf-kaftan.jpg",

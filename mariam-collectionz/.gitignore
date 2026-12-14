@@ -1,3 +1,7 @@
 node_modules
 .env
 data/orders.json
+data/users.json
+data/staff.json
+data/reviews.json
+public/uploads
