@@ -17,7 +17,7 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('mc-fonts', 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap', [], null);
+    wp_enqueue_style('mc-fonts', 'https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap', [], null);
     wp_enqueue_style('mc-style', get_stylesheet_uri(), ['mc-fonts'], MC_VER . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
     wp_enqueue_script('mc-js', get_template_directory_uri() . '/mariam.js', [], MC_VER . '.' . filemtime(get_stylesheet_directory() . '/mariam.js'), true);
     wp_localize_script('mc-js', 'MC', [
@@ -62,8 +62,11 @@ add_action('wp_ajax_mc_subscribe', 'mc_subscribe');
 add_action('wp_ajax_nopriv_mc_subscribe', 'mc_subscribe');
 
 /* page banner */
-function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', $pos = 'center 18%') {
-    echo '<div class="pbanner"><img src="' . esc_url(mc_img($img)) . '" alt="" style="object-position:center ' . mc_face_pos($img) . '%"><div class="pb-in"><div class="pb-t">' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div></div></div>';
+function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', $pos = '') {
+    $L = [['leaf-kaftan','#d6c8ee','petal'],['striped-set','#ecc9b8','stripe'],['blue-overall','#c5d5f2','indigo'],['pink-fringe','#f2cdd7','rose'],['gold-kaftan','#ecdcae','gilded'],['agbada','#c4d6e4','spiral'],['hijab-set','#f5dcc0','sunrise'],['stripe-kaftan','#e1d0c3','cocoa'],['gown','#c8d8ec','lace']];
+    $k = preg_replace('/(-2|-close)?\.jpg$/', '', $img); $i = 0; foreach ($L as $n => $x) if ($x[0] === $k) $i = $n;
+    $m = $L[$i]; $a = $L[($i + 8) % 9][0]; $c = $L[($i + 1) % 9][0];
+    echo '<section class="pb2" style="--bg:' . $m[1] . '"><div class="pb2-ghost">' . $m[2] . '</div><div class="pb2-floor"></div><div class="pb2-in"><nav class="pb2-cr"><a href="' . esc_url(home_url('/')) . '">Home</a><span>/</span>' . esc_html($title) . '</nav>' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div><div class="pb2-m"><img class="s" src="' . esc_url(mc_img('hero-' . $a . '.webp')) . '" alt=""><img class="c" src="' . esc_url(mc_img('hero-' . $k . '.webp')) . '" alt=""><img class="s" src="' . esc_url(mc_img('hero-' . $c . '.webp')) . '" alt=""></div></section>';
 }
 function mc_page_banner() {
     if (is_front_page()) return;

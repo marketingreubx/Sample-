@@ -4,7 +4,7 @@ Description: Luxury ready-to-wear storefront for Mariam Collectionz (WooCommerce
 Version: 1.0.0
 Text Domain: mariam
 */
-:root{--ink:#1c1318;--plum:#612f46;--plum-d:#3f1c2e;--plum-l:#8a4d68;--cream:#faf6f1;--sand:#f3ede7;--line:#e8e0d9;--grey:#7d7378;--gold:#c9a232;--gold-d:#9a7b1c;--ivory:#fff;--serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--r:20px}
+:root{--ink:#1c1318;--plum:#612f46;--plum-d:#3f1c2e;--plum-l:#8a4d68;--cream:#faf6f1;--sand:#f3ede7;--line:#e8e0d9;--grey:#7d7378;--gold:#c9a232;--gold-d:#9a7b1c;--ivory:#fff;--serif:'Libre Caslon Display','Libre Caslon Text',Georgia,serif;--sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:150px}
 body{font-family:var(--sans);font-weight:400;font-size:15px;color:#3a2f35;background:#fff;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none}button{font-family:inherit}
@@ -447,3 +447,25 @@ h1,h2,h3,h4{font-weight:500;font-variation-settings:"opsz" 20;font-optical-sizin
  .rw-row{position:relative;left:auto;bottom:auto;height:min(105vw,520px);margin-top:1.2rem}.rw-ghost{left:0;top:20%;font-size:clamp(7rem,32vw,13rem)}.rw-nav{left:50%;bottom:1rem}.rw-look{max-width:none}}
 .rw::before{content:"";position:absolute;inset:0 auto 0 0;width:46%;z-index:6;pointer-events:none;background:linear-gradient(90deg,var(--bg,#d6c8ee) 62%,transparent)}
 @media(max-width:1000px){.rw::before{display:none}}
+
+/* v5 fonts */
+h1,h2,h3,h4,.cats span,.steps b,.acc summary,.rw-look b,.mnav a,.li h4,.pitem b{font-weight:400!important;font-variation-settings:normal}
+h1 em,h2 em,.rw-text h1 em{font-family:'Libre Caslon Text',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1,h2{letter-spacing:-.005em;line-height:1.06}
+body{font-size:15.5px}
+/* v5 banners */
+.pbanner{display:none}
+.pb2{position:relative;overflow:hidden;background:var(--bg);height:clamp(380px,36vw,520px);isolation:isolate}
+.pb2-ghost{position:absolute;right:-2%;top:2%;font:italic 400 clamp(9rem,21vw,20rem)/1 'Libre Caslon Text',serif;color:rgba(255,255,255,.5);text-transform:lowercase;white-space:nowrap;pointer-events:none;z-index:-1}
+.pb2-floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.55));z-index:-1}
+.pb2-in{position:absolute;top:50%;transform:translateY(-50%);left:max(3.5%,calc((100vw - 1320px)/2));width:min(540px,46%);z-index:3}
+.pb2-cr{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,19,24,.55);margin-bottom:1.6rem}.pb2-cr a:hover{color:var(--plum)}.pb2-cr span{margin:0 .6rem}
+.pb2-in small{display:block;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--plum);margin-bottom:.7rem;font-weight:500}
+.pb2-in h1{font-size:clamp(2.6rem,5vw,4.6rem);color:var(--ink)}
+.pb2-in p{margin-top:1rem;color:#4a3d44;max-width:30rem;font-size:1rem}
+.pb2-m{position:absolute;right:max(3%,calc((100vw - 1320px)/2));bottom:5%;height:90%;display:flex;align-items:flex-end;z-index:2}
+.pb2-m img{height:100%;width:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 22px rgba(28,19,24,.12))}
+.pb2-m img.s{height:84%;opacity:.88;filter:blur(.6px) drop-shadow(0 14px 18px rgba(28,19,24,.1))}
+.pb2-m img.s:first-child{margin-right:-7%}.pb2-m img.s:last-child{margin-left:-7%}.pb2-m img.c{position:relative;z-index:2}
+@media(max-width:800px){.pb2{height:auto;padding:2.2rem 0 0}.pb2-in{position:relative;top:auto;transform:none;left:auto;width:auto;padding:0 6%}
+ .pb2-cr{margin-bottom:1rem}.pb2-m{position:relative;right:auto;bottom:auto;height:340px;justify-content:center;margin-top:1.2rem;padding-bottom:1rem}.pb2-ghost{top:auto;bottom:18%;right:-6%;font-size:9rem}}
