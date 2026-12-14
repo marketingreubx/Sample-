@@ -396,3 +396,12 @@ h1,h2,h3,h4{font-weight:400;letter-spacing:-.01em}
 h1,h2,h3,h4{font-weight:500;font-variation-settings:"opsz" 20;font-optical-sizing:none}
 .hb-t h1 em{font-weight:400}
 .hb-t h1{font-size:clamp(2.4rem,4.4vw,4.2rem)!important}.hb-t h1 em{white-space:nowrap}
+
+/* single-row header: logo | menu | icons */
+.nav1{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;height:88px}
+.nav1 .l{display:flex;align-items:center}.nav1 .brand img{height:64px}
+.nav1 .mainnav{padding:0;justify-content:center;gap:clamp(1.2rem,2.4vw,2.6rem)}
+.nav1 .r{display:flex;gap:.2rem;justify-content:flex-end}
+.sbar{display:none;border-top:1px solid var(--line);background:#fff;padding:.8rem 0}.sbar.on{display:block}
+.sbar .wrap{display:flex;gap:.6rem}.sbar input{flex:1;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 1.2rem;font:400 .95rem var(--sans);outline:0}.sbar input:focus{border-color:var(--plum)}
+@media(max-width:1100px){.nav1{grid-template-columns:auto 1fr auto;gap:.5rem;height:68px}.nav1 .mainnav{display:none}.nav1 .brand img{height:50px}.nav1 .l{gap:.4rem}.burger{display:grid}}

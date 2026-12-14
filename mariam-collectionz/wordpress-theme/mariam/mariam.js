@@ -57,3 +57,4 @@ show(3<LOOKS.length?3:0);
 const hd=document.getElementById('hd');
 const set=()=>{const mob=innerWidth<=1000;pans.forEach((p,i)=>{if(mob){p.style.removeProperty('top');return}const top=hd?hd.offsetHeight:0;p.style.setProperty('top',Math.min(top,innerHeight-p.offsetHeight)+'px','important')})};
 addEventListener('load',set);addEventListener('resize',set);setTimeout(set,400);setTimeout(set,1500);set()})();
+document.getElementById('sbtn')?.addEventListener('click',()=>{const s=document.getElementById('sbar');s.classList.toggle('on');if(s.classList.contains('on'))s.querySelector('input').focus()});
