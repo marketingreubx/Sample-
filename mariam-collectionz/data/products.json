@@ -1,0 +1,192 @@
+[
+ {
+  "id": "striped-set",
+  "name": "The Kente Stripe Suit",
+  "category": "sets",
+  "subtitle": "Blazer & trouser",
+  "description": "Hand-loomed striped blazer with scalloped lapel, beaded trim and matching wide-leg trouser with cargo pocket.",
+  "price": 185000,
+  "images": [
+   "img/striped-set.jpg",
+   "img/stripe-kaftan.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "New",
+  "active": true
+ },
+ {
+  "id": "petal-kaftan",
+  "name": "The Petal Kaftan",
+  "category": "kaftans",
+  "subtitle": "Appliqu\u00e9 leaf collar",
+  "description": "Relaxed floor-length kaftan in patchworked aso-oke stripes with hand-appliqu\u00e9d lilac petal collar and sleeves.",
+  "price": 120000,
+  "images": [
+   "img/leaf-kaftan.jpg",
+   "img/leaf-kaftan-2.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "Signature",
+  "active": true
+ },
+ {
+  "id": "indigo-set",
+  "name": "The Indigo Strap Set",
+  "category": "sets",
+  "subtitle": "Cross-strap top & fringe trouser",
+  "description": "Indigo and gold striped high-waist trouser with cross straps, woven embroidery panels and fringe detail.",
+  "price": 135000,
+  "images": [
+   "img/blue-overall.jpg",
+   "img/blue-overall-2.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "",
+  "active": true
+ },
+ {
+  "id": "rose-tunic",
+  "name": "The Rose Fringe Tunic",
+  "category": "kaftans",
+  "subtitle": "Embroidered panel dress",
+  "description": "Rose-pink woven tunic dress with a floral beaded centre panel, striped sleeves and a fringed hem.",
+  "price": 98000,
+  "images": [
+   "img/pink-fringe.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "",
+  "active": true
+ },
+ {
+  "id": "gilded-kaftan",
+  "name": "The Gilded Kaftan",
+  "category": "kaftans",
+  "subtitle": "Beaded half-and-half",
+  "description": "Half woven plaid, half hand-beaded gold with oversized patch pockets.",
+  "price": 145000,
+  "images": [
+   "img/gold-kaftan.jpg",
+   "img/gold-kaftan-2.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "Bestseller",
+  "active": true
+ },
+ {
+  "id": "spiral-kaftan",
+  "name": "The Spiral Kaftan",
+  "category": "kaftans",
+  "subtitle": "Beaded pockets, fringe hem",
+  "description": "Indigo aso-oke kaftan with hand-beaded spiral panel, matching pockets and fringed hem.",
+  "price": 150000,
+  "images": [
+   "img/agbada.jpg",
+   "img/agbada-2.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "",
+  "active": true
+ },
+ {
+  "id": "sunrise-set",
+  "name": "The Sunrise Set",
+  "category": "sets",
+  "subtitle": "Corset top, wide-leg & shawl",
+  "description": "Multicolour woven corset top, wide-leg trouser and statement shawl.",
+  "price": 175000,
+  "images": [
+   "img/hijab-set.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "New",
+  "active": true
+ },
+ {
+  "id": "lace-gown",
+  "name": "The Lace Corset Gown",
+  "category": "occasion",
+  "subtitle": "Pleated satin skirt",
+  "description": "Blue lace corset bodice with pearl beading and a fully pleated satin skirt with front slit.",
+  "price": 260000,
+  "images": [
+   "img/gown.jpg",
+   "img/gown-close.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "Evening",
+  "active": true
+ }
+]
