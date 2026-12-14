@@ -7,7 +7,8 @@ require_once get_template_directory() . '/inc/account.php';
 require_once get_template_directory() . '/inc/staff.php';
 
 add_action('after_setup_theme', function () {
-    add_theme_support('title-tag');
+    add_theme_support('title-tag'); add_image_size('mc-card', 900, 1260, false); add_image_size('mc-big', 1400, 2000, false);
+    add_filter('jpeg_quality', fn() => 90); add_filter('big_image_size_threshold', '__return_false');
     add_theme_support('post-thumbnails');
     add_theme_support('html5', ['search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script']);
     add_theme_support('woocommerce');
@@ -57,3 +58,21 @@ function mc_subscribe() {
 }
 add_action('wp_ajax_mc_subscribe', 'mc_subscribe');
 add_action('wp_ajax_nopriv_mc_subscribe', 'mc_subscribe');
+
+/* page banner */
+function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', $pos = 'center 18%') {
+    echo '<div class="wrap"><div class="pbanner"><img src="' . esc_url(mc_img($img)) . '" alt="" style="object-position:' . esc_attr($pos) . '"><div class="pb-in">' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div></div></div>';
+}
+function mc_page_banner() {
+    if (is_front_page()) return;
+    if (is_shop()) mc_banner('New In', 'The collection', 'striped-set.jpg', 'Hand-woven aso-oke, finished by hand in small batches.', 'center 30%');
+    elseif (is_product_category()) { $t = get_queried_object(); $m = ['kaftans' => ['leaf-kaftan-2.jpg', 'Floor-length, hand-appliquéd and beaded.', 'center 40%'], 'sets' => ['blue-overall.jpg', 'Tailored sets in strip-woven cloth.', 'center 35%'], 'occasion' => ['gown.jpg', 'Lace, pearl and pleated satin for the big day.', 'center 30%']][$t->slug] ?? ['leaf-kaftan.jpg', '']; mc_banner($t->name, 'Shop', $m[0], $m[1], $m[2] ?? 'center 30%'); }
+    elseif (is_search()) mc_banner('Search', 'Results', 'gold-kaftan.jpg', get_search_query());
+    elseif (is_account_page()) mc_banner(is_user_logged_in() ? 'My Account' : 'Sign in', 'Your account', 'pink-fringe.jpg', 'Track orders, save pieces you love, manage your details.', 'center 40%');
+    elseif (is_cart()) mc_banner('Your Bag', 'Review', 'agbada.jpg', '', 'center 35%');
+    elseif (is_checkout()) mc_banner('Checkout', 'Almost yours', 'hijab-set.jpg', 'Secure checkout. Delivery across Nigeria.', 'center 35%');
+    elseif (is_page()) mc_banner(get_the_title(), 'Mariam Collectionz', 'agbada-2.jpg');
+}
+function mc_promo($title, $text, $btn, $url, $img) {
+    echo '<div class="wrap"><div class="promo"><div><small>Mariam Collectionz</small><h2>' . esc_html($title) . '</h2><p>' . esc_html($text) . '</p><a class="btn gold" href="' . esc_url($url) . '">' . esc_html($btn) . '</a></div><img loading="lazy" src="' . esc_url(mc_img($img)) . '" alt=""></div></div>';
+}

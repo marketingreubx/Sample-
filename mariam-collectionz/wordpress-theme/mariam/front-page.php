@@ -1,9 +1,13 @@
 <?php get_header(); $shop = wc_get_page_permalink('shop'); $cat = fn($s) => ($u = get_term_link($s, 'product_cat')) && !is_wp_error($u) ? $u : $shop;
 $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC']); ?>
 <main>
+<div class="wrap"><div class="hbanner">
+  <div class="hb-t"><small>Ready-to-wear · Est. 2017</small><h1>Hand-woven.<br><em>Hand-finished.</em></h1><p>Luxury aso-oke and beaded kaftans, sets and gowns, made in small batches and delivered across Nigeria.</p><div class="hb-b"><a class="btn gold" href="<?php echo esc_url($shop); ?>">Shop new in</a><a class="btn ghostw" href="#looks">Shop the looks</a></div></div>
+  <div class="hb-i"><img src="<?php echo esc_url(mc_img('leaf-kaftan.jpg')); ?>" alt="Petal kaftan"><img src="<?php echo esc_url(mc_img('striped-set.jpg')); ?>" alt="Kente stripe suit"><img src="<?php echo esc_url(mc_img('gown.jpg')); ?>" alt="Lace gown"></div>
+</div></div>
 <div class="wrap"><div class="hero">
   <a href="<?php echo esc_url($cat('kaftans')); ?>"><img src="<?php echo esc_url(mc_img('leaf-kaftan-2.jpg')); ?>" alt="The kaftan edit"><div class="cap"><small>New season</small><b>The Kaftan Edit</b><span>Shop kaftans</span></div></a>
-  <a href="<?php echo esc_url($cat('sets')); ?>"><img src="<?php echo esc_url(mc_img('striped-set.jpg')); ?>" alt="Stripe sets"><div class="cap"><small>New season</small><b>Stripe Sets &amp; Suiting</b><span>Shop sets</span></div></a>
+  <a href="<?php echo esc_url($cat('sets')); ?>"><img src="<?php echo esc_url(mc_img('blue-overall.jpg')); ?>" alt="Sets"><div class="cap"><small>New season</small><b>Sets &amp; Suiting</b><span>Shop sets</span></div></a>
 </div></div>
 <section id="new"><div class="wrap"><div class="sh"><h2>New In</h2><a class="ul" href="<?php echo esc_url($shop); ?>">View all</a></div>
 <div class="grid"><?php foreach ($new as $p) echo mc_card($p); ?></div></div></section>
@@ -12,6 +16,7 @@ $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date'
   <a href="<?php echo esc_url($cat('sets')); ?>"><div class="im"><img loading="lazy" src="<?php echo esc_url(mc_img('blue-overall.jpg')); ?>" alt=""></div><span>Sets →</span></a>
   <a href="<?php echo esc_url($cat('occasion')); ?>"><div class="im"><img loading="lazy" src="<?php echo esc_url(mc_img('gown.jpg')); ?>" alt=""></div><span>Occasion →</span></a>
 </div></div></section>
+<?php mc_promo('Made to order, made for you','Custom fittings and occasion wear. Call or text '.MC_PHONE.' to book yours.','Call now','tel:+234'.ltrim(MC_PHONE,'0'),'gown-close.jpg'); ?>
 <section class="run" id="looks"><div class="wrap"><div class="sh"><h2>Shop the Looks</h2><span class="eyebrow">Tap a look to shop it</span></div></div>
   <div class="stage" id="stage"><div class="ghost" id="ghost"></div><div class="floor"></div><div class="rrow" id="row"></div>
   <div class="scap">Nine looks. One floor.<small>Each piece is hand-finished. Tap a look to zoom in and shop it.</small></div>

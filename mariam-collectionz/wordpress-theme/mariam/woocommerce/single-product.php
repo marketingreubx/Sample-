@@ -1,8 +1,8 @@
 <?php defined('ABSPATH') || exit; get_header(); while (have_posts()) : the_post(); global $product; $product = wc_get_product(get_the_ID()); $id = $product->get_id();
 $ids = array_values(array_filter(array_merge([$product->get_image_id()], $product->get_gallery_image_ids()))); $on = in_array($id, mc_wishlist(), true); $sub = get_post_meta($id, '_mc_subtitle', true); ?>
 <main class="wrap"><?php woocommerce_breadcrumb(); ?>
-<div class="pd"><div class="gal"><div class="main"><?php echo $ids ? wp_get_attachment_image($ids[0], 'large', false, ['id' => 'mainimg']) : ''; ?></div>
-<?php if (count($ids) > 1) : ?><div class="th"><?php foreach ($ids as $i => $a) echo '<button type="button" class="' . ($i ? '' : 'on') . '" data-full="' . esc_url(wp_get_attachment_image_url($a, 'large')) . '">' . wp_get_attachment_image($a, 'thumbnail') . '</button>'; ?></div><?php endif; ?></div>
+<div class="pd"><div class="gal"><div class="main"><?php echo $ids ? wp_get_attachment_image($ids[0], 'mc-big', false, ['id' => 'mainimg']) : ''; ?></div>
+<?php if (count($ids) > 1) : ?><div class="th"><?php foreach ($ids as $i => $a) echo '<button type="button" class="' . ($i ? '' : 'on') . '" data-full="' . esc_url(wp_get_attachment_image_url($a, 'mc-big')) . '">' . wp_get_attachment_image($a, 'thumbnail') . '</button>'; ?></div><?php endif; ?></div>
 <div class="info"><span class="eyebrow"><?php echo esc_html($sub); ?></span><h1><?php the_title(); ?></h1>
 <?php if ($product->get_average_rating()) echo '<div class="meta"><span class="stars">' . str_repeat('★', round($product->get_average_rating())) . '</span> ' . esc_html($product->get_average_rating()) . ' (' . $product->get_review_count() . ')</div>'; ?>
 <div class="price"><?php echo $product->get_price_html(); ?></div>

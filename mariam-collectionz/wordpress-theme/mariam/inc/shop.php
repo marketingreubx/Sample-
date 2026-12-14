@@ -74,7 +74,7 @@ function mc_looks() {
         $post = get_page_by_path($slug, OBJECT, 'product'); if (!$post) continue;
         $p = wc_get_product($post->ID); if (!$p) continue;
         $out[] = ['id' => $p->get_id(), 'name' => $p->get_name(), 'sub' => get_post_meta($p->get_id(), '_mc_subtitle', true), 'price' => wp_strip_all_tags(wc_price($p->get_price())),
-            'in' => $p->is_in_stock(), 'sizes' => mc_sizes($p->get_id()), 'thumb' => get_the_post_thumbnail_url($p->get_id(), 'medium'), 'url' => get_permalink($p->get_id()),
+            'in' => $p->is_in_stock(), 'sizes' => mc_sizes($p->get_id()), 'thumb' => get_the_post_thumbnail_url($p->get_id(), 'medium_large'), 'url' => get_permalink($p->get_id()),
             'img' => mc_img('cut-' . $img . '.webp'), 'word' => $word, 'bg' => $bg, 'tag' => $tag, 'hs' => $hs];
     }
     return $out;
@@ -84,13 +84,13 @@ function mc_looks() {
 function mc_card($p) {
     $id = $p->get_id(); $on = in_array($id, mc_wishlist(), true);
     $imgs = array_filter(array_merge([get_post_thumbnail_id($id)], $p->get_gallery_image_ids()));
-    $b = isset($imgs[1]) ? wp_get_attachment_image($imgs[1], 'woocommerce_thumbnail', false, ['class' => 'b', 'loading' => 'lazy']) : '';
+    $b = isset($imgs[1]) ? wp_get_attachment_image($imgs[1], 'mc-card', false, ['class' => 'b', 'loading' => 'lazy']) : '';
     $badge = $p->is_on_sale() ? 'Sale' : (get_post_meta($id, '_mc_badge', true));
     $avg = $p->get_average_rating(); $sub = get_post_meta($id, '_mc_subtitle', true);
     ob_start(); ?>
     <article class="card"><div class="ph"><a href="<?php echo esc_url(get_permalink($id)); ?>" aria-label="<?php echo esc_attr($p->get_name()); ?>" style="position:absolute;inset:0;z-index:1"></a>
     <?php if (!$p->is_in_stock()) echo '<div class="sold">Sold out</div>'; elseif ($badge) echo '<span class="badge">' . esc_html($badge) . '</span>'; ?>
-    <?php echo wp_get_attachment_image($imgs ? reset($imgs) : 0, 'woocommerce_thumbnail', false, ['loading' => 'lazy']) ?: '<img src="' . esc_url(wc_placeholder_img_src()) . '" alt="">'; echo $b; ?>
+    <?php echo wp_get_attachment_image($imgs ? reset($imgs) : 0, 'mc-card', false, ['loading' => 'lazy', 'sizes' => '(max-width:700px) 50vw, 25vw']) ?: '<img src="' . esc_url(wc_placeholder_img_src()) . '" alt="">'; echo $b; ?>
     <button class="heart <?php echo $on ? 'on' : ''; ?>" data-heart="<?php echo $id; ?>" aria-label="Wishlist"><?php echo mc_icon('heart'); ?></button>
     <?php if ($p->is_in_stock()) : ?><a class="quick" href="<?php echo esc_url(get_permalink($id)); ?>" style="z-index:3">Choose size</a><?php endif; ?></div>
     <h3><a href="<?php echo esc_url(get_permalink($id)); ?>"><?php echo esc_html($p->get_name()); ?></a></h3>
