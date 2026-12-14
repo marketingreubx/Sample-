@@ -56,7 +56,7 @@ function authForm(el,ok){
   $('#af',el).onsubmit=async e=>{e.preventDefault();const b=$('.btn',el);b.disabled=true;try{const r=await api('/api/auth/'+mode,{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});localStorage.mc_tok=r.token;setMe(r.user);ok&&ok(r.user)}catch(x){$('#aerr',el).textContent=x.message;b.disabled=false}}};
   draw();
 }
-function openAuth(after){openModal('<div style="padding:2.4rem"><h2 style="font-size:1.7rem;margin-bottom:1.2rem">Welcome</h2><div id="am"></div></div>');authForm($('#am'),u=>{closeAll();toast('Welcome, '+u.name.split(' ')[0]);after&&after()})}
+function openAuth(after){openModal('<div style="padding:2.4rem"><h2 style="font-size:2.3rem;margin-bottom:1.2rem">Welcome</h2><div id="am"></div></div>');authForm($('#am'),u=>{closeAll();toast('Welcome, '+u.name.split(' ')[0]);after&&after()})}
 async function toggleWish(id){if(!me)return openAuth(()=>toggleWish(id));const r=await api('/api/me/wishlist/'+id,{method:'POST'});me.wishlist=r.wishlist;setMe(me);toast(r.wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist')}
 document.addEventListener('click',e=>{const h=e.target.closest('[data-heart]');if(h){e.preventDefault();e.stopPropagation();toggleWish(h.dataset.heart)}});
 
