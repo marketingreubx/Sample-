@@ -7,8 +7,7 @@
   "description": "Hand-loomed striped blazer with scalloped lapel, beaded trim and matching wide-leg trouser with cargo pocket.",
   "price": 185000,
   "images": [
-   "img/striped-set.jpg",
-   "img/stripe-kaftan.jpg"
+   "img/striped-set.jpg"
   ],
   "sizes": [
    "XS",
@@ -187,6 +186,29 @@
   ],
   "stock": 10,
   "badge": "Evening",
+  "active": true
+ },
+ {
+  "id": "cocoa-kaftan",
+  "name": "The Cocoa Stripe Kaftan",
+  "category": "kaftans",
+  "subtitle": "Beaded pockets, fringed hem",
+  "description": "Floor-length kaftan in fine cocoa and sand aso-oke stripes, with beaded patch pockets, a hand-embellished hem band and fringed edges. Worn with a sculpted gele.",
+  "price": 135000,
+  "images": [
+   "img/stripe-kaftan.jpg"
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL"
+  ],
+  "stock": 10,
+  "badge": "",
   "active": true
  }
 ]

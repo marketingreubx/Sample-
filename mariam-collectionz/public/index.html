@@ -9,13 +9,13 @@
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css"><link rel="stylesheet" href="runway.css">
 </head>
 <body>
 <div class="ann">Free delivery over ₦300,000 &nbsp;·&nbsp; Call 09048312109</div>
 <header id="hd"><div class="wrap nav">
   <nav class="menu" id="menu"><ul>
-    <li><a class="l" href="#shop" data-go="all">New In</a></li><li><a class="l" href="#shop" data-go="kaftans">Kaftans</a></li><li><a class="l" href="#shop" data-go="sets">Sets</a></li><li><a class="l" href="#shop" data-go="occasion">Occasion</a></li><li><a class="l" href="#about">Our Story</a></li><li><a class="l" href="#gallery">Gallery</a></li>
+    <li><a class="l" href="#shop" data-go="all">New In</a></li><li><a class="l" href="#shop" data-go="kaftans">Kaftans</a></li><li><a class="l" href="#shop" data-go="sets">Sets</a></li><li><a class="l" href="#shop" data-go="occasion">Occasion</a></li><li><a class="l" href="#about">Our Story</a></li><li><a class="l" href="#looks">Shop the Looks</a></li>
   </ul></nav>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   <a class="brand" href="#top" aria-label="Mariam Collectionz"><img src="img/logo.png" alt="Mariam Collectionz"></a>
@@ -50,13 +50,17 @@
     <a class="btn" href="#shop">Shop now</a></div>
 </div></section>
 
-<section id="gallery"><div class="wrap">
-  <div class="sh"><h2>Gallery</h2><a class="ul" href="#">@mariamcollectionz</a></div>
-  <div class="gal">
-    <a href="#shop"><img loading="lazy" src="img/stripe-kaftan.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/agbada.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/gold-kaftan-2.jpg" alt=""></a>
-    <a href="#shop"><img loading="lazy" src="img/hijab-set.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/blue-overall-2.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/gown-close.jpg" alt=""></a>
+<section class="run" id="looks">
+  <div class="wrap"><div class="sh"><h2>Shop the Looks</h2><span class="eyebrow">Tap a look to shop it</span></div></div>
+  <div class="stage" id="stage">
+    <div class="ghost" id="ghost"></div><div class="floor"></div>
+    <div class="rrow" id="row"></div>
+    <div class="scap">Nine looks. One floor.<small>Each piece is hand-finished. Tap a look to zoom in and shop it.</small></div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="zoom" id="zoom"><div class="zi" id="zi"><img id="zimg" alt=""></div></div>
+    <aside class="panel" id="rpanel"></aside>
   </div>
-</div></section>
+</section>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="svc"><div><b>Free delivery</b><span>On orders over ₦300,000</span></div><div><b>Custom &amp; occasion wear</b><span>Call 09048312109 to book</span></div><div><b>Hand-finished</b><span>Small batches, made with care</span></div></div>
@@ -72,11 +76,12 @@
   <div class="fg">
     <div><img src="img/logo-white.png" alt="Mariam Collectionz"><p style="font-size:.9rem;max-width:22rem">Luxury ready-to-wear for women. Est. 2017.</p></div>
     <div><h4>Shop</h4><ul><li><a href="#shop" data-go="all">New In</a></li><li><a href="#shop" data-go="kaftans">Kaftans</a></li><li><a href="#shop" data-go="sets">Sets</a></li><li><a href="#shop" data-go="occasion">Occasion</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="#" data-info="ship">Shipping &amp; returns</a></li><li><a href="#about">Our story</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#" data-info="ship">Shipping &amp; returns</a></li><li><a href="#about">Our story</a></li><li><a href="#looks">Shop the Looks</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="tel:+2349048312109">09048312109</a></li><li><a href="mailto:hello@mariamcollectionz.com">hello@mariamcollectionz.com</a></li><li><a href="#">Instagram</a></li></ul></div>
   </div>
   <div class="copy"><span>© 2026 Mariam Collectionz</span><span>All rights reserved</span></div>
 </div></footer>
 <div id="ui"></div>
 <script src="shop.js"></script>
+<script src="runway.js"></script>
 </body></html>
