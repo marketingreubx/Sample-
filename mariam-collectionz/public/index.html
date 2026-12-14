@@ -5,132 +5,78 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mariam Collectionz — Luxury Ready-to-Wear, Woven in Heritage</title>
 <meta name="description" content="Mariam Collectionz is a luxury ready-to-wear women's label, est. 2017. Hand-woven textiles, sculpted silhouettes, delivered across Nigeria.">
-<meta name="theme-color" content="#2b1020">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css">
 </head>
 <body>
-<div class="loader" id="loader"><img src="img/logo-white.png" alt=""></div>
-<div class="ann">Free delivery over <b>₦300,000</b> · Call or text <b>09048312109</b></div>
+<div class="ann">Free delivery over ₦300,000 &nbsp;·&nbsp; Call 09048312109</div>
 <header id="hd"><div class="wrap nav">
   <nav class="menu" id="menu"><ul>
-    <li><a class="l" href="#shop">Shop</a></li><li><a class="l" href="#collections">Collections</a></li><li><a class="l" href="#craft">The Craft</a></li><li><a class="l" href="#lookbook">Lookbook</a></li><li><a class="l" href="#bespoke">Bespoke</a></li>
+    <li><a class="l" href="#shop" data-go="all">New In</a></li><li><a class="l" href="#shop" data-go="kaftans">Kaftans</a></li><li><a class="l" href="#shop" data-go="sets">Sets</a></li><li><a class="l" href="#shop" data-go="occasion">Occasion</a></li><li><a class="l" href="#about">Our Story</a></li><li><a class="l" href="#gallery">Gallery</a></li>
   </ul></nav>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <a class="brand" href="#top" aria-label="Mariam Collectionz"><img class="w" src="img/logo-white.png" alt=""><img class="c" src="img/logo.png" alt="Mariam Collectionz"></a>
-  <ul class="r"><li class="dk"><a class="l" href="tel:+2349048312109">09048312109</a></li><li><button class="bag" id="bag"><span>Bag</span><i id="count">0</i></button></li></ul>
+  <a class="brand" href="#top" aria-label="Mariam Collectionz"><img src="img/logo.png" alt="Mariam Collectionz"></a>
+  <ul class="r"><li class="dk"><a class="l" href="tel:+2349048312109">Call us</a></li><li><button class="bag" id="bag" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 016 0v2"/></svg><i id="count">0</i></button></li></ul>
 </div></header>
 
 <main id="top">
-<section class="hero" style="padding:0">
-  <div class="tri"><div><img src="img/leaf-kaftan-2.jpg" alt="Petal kaftan"></div><div><img src="img/striped-set.jpg" alt="Kente stripe suit"></div><div><img src="img/blue-overall-2.jpg" alt="Indigo strap set"></div></div>
-  <div class="hero-c"><div class="wrap">
-    <span class="eyebrow">Est. 2017 · Luxury ready-to-wear</span>
-    <h1>Woven in <em class="gt">heritage.</em></h1>
-    <div class="hero-row"><div><p>Hand-loomed stripes, sculpted silhouettes and unmistakable colour for the woman who dresses with intention.</p>
-      <div class="cta"><a class="btn gold" href="#shop">Shop the collection</a><a class="btn light" href="#lookbook">View lookbook</a></div></div></div>
-  </div></div>
-  <div class="scroll">Scroll</div>
-</section>
+<div class="hero">
+  <a href="#shop" data-go="kaftans"><img src="img/leaf-kaftan-2.jpg" alt="The kaftan edit"><div class="cap"><small>New season</small><b>The Kaftan Edit</b><span>Shop kaftans</span></div></a>
+  <a href="#shop" data-go="sets"><img src="img/striped-set.jpg" alt="The suiting edit"><div class="cap"><small>New season</small><b>Stripe Sets &amp; Suiting</b><span>Shop sets</span></div></a>
+</div>
 
-<section class="manifesto">
-  <div class="wrap rv">
-    <span class="eyebrow">The Mariam philosophy</span>
-    <h2>Centuries of weaving, <em class="gt">cut for today.</em></h2>
-    <p>Every Mariam piece begins as hand-woven cloth and ends as something you’ll reach for again and again — generous in shape, exact in finish, unmistakably yours.</p>
-    <a class="link" href="#craft">Our craft</a>
-    <div class="mf-img"><img loading="lazy" src="img/gold-kaftan.jpg" alt=""><img loading="lazy" src="img/pink-fringe.jpg" alt=""><img loading="lazy" src="img/hijab-set.jpg" alt=""></div>
+<section class="shop" id="shop"><div class="wrap">
+  <div class="sh"><h2>New In</h2><div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="kaftans">Kaftans</button><button data-f="sets">Sets</button><button data-f="occasion">Occasion</button></div></div>
+  <div class="grid" id="grid"><p style="grid-column:1/-1;text-align:center;color:#8b8387">Loading…</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Shop by category</h2></div>
+  <div class="cats">
+    <a href="#shop" data-go="kaftans"><div class="im"><img loading="lazy" src="img/leaf-kaftan.jpg" alt=""></div><span>Kaftans <em style="font-style:normal">→</em></span></a>
+    <a href="#shop" data-go="sets"><div class="im"><img loading="lazy" src="img/blue-overall.jpg" alt=""></div><span>Sets <em style="font-style:normal">→</em></span></a>
+    <a href="#shop" data-go="occasion"><div class="im"><img loading="lazy" src="img/gown.jpg" alt=""></div><span>Occasion <em style="font-style:normal">→</em></span></a>
   </div>
-</section>
+</div></section>
 
-<section id="collections" style="padding-top:0">
-  <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">Shop by edit</span><h2>Three ways to <em>wear</em> the weave</h2></div></div>
-    <div class="mos rv">
-      <a href="#shop" data-go="kaftans"><img loading="lazy" src="img/leaf-kaftan.jpg" alt=""><div><h3><small>Effortless</small>The Kaftans</h3><span>→</span></div></a>
-      <a href="#shop" data-go="sets"><img loading="lazy" src="img/blue-overall.jpg" alt=""><div><h3><small>Tailored</small>The Sets</h3><span>→</span></div></a>
-      <a href="#shop" data-go="occasion"><img loading="lazy" src="img/gown.jpg" alt=""><div><h3><small>Evening</small>Occasion</h3><span>→</span></div></a>
-      <a href="#shop" data-go="all" style="grid-column:span 2"><img loading="lazy" src="img/stripe-kaftan.jpg" style="object-position:center 30%" alt=""><div><h3><small>New season</small>Shop everything</h3><span>→</span></div></a>
-    </div>
+<section class="about" id="about"><div class="wrap ab">
+  <img class="p" loading="lazy" src="img/agbada-2.jpg" alt="Hand-beaded kaftan">
+  <div class="rv"><span class="eyebrow">Our story</span><h2>Made by hand, since 2017</h2>
+    <p>Mariam Collectionz is a women’s ready-to-wear label built on hand-woven aso-oke and strip-woven cloth.</p>
+    <p>Each piece is cut in small batches and finished by hand, with beading, appliqué and fringe, so no two are exactly alike. We make clothes that are generous in shape, easy to wear, and made to last.</p>
+    <a class="btn" href="#shop">Shop now</a></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="sh"><h2>Gallery</h2><a class="ul" href="#">@mariamcollectionz</a></div>
+  <div class="gal">
+    <a href="#shop"><img loading="lazy" src="img/stripe-kaftan.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/agbada.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/gold-kaftan-2.jpg" alt=""></a>
+    <a href="#shop"><img loading="lazy" src="img/hijab-set.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/blue-overall-2.jpg" alt=""></a><a href="#shop"><img loading="lazy" src="img/gown-close.jpg" alt=""></a>
   </div>
-</section>
+</div></section>
 
-<section class="shop" id="shop">
-  <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow">Ready-to-wear</span><h2>The <em>new</em> edit</h2></div>
-      <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="kaftans">Kaftans</button><button data-f="sets">Sets</button><button data-f="occasion">Occasion</button></div></div>
-    <div class="grid" id="grid"><p style="grid-column:1/-1;text-align:center;color:#8a7380">Loading collection…</p></div>
-  </div>
-</section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="svc"><div><b>Free delivery</b><span>On orders over ₦300,000</span></div><div><b>Custom &amp; occasion wear</b><span>Call 09048312109 to book</span></div><div><b>Hand-finished</b><span>Small batches, made with care</span></div></div>
+</div></section>
 
-<div class="bigmq" aria-hidden="true"><div>
-  <span>Hand-woven</span><span>Made to be worn</span><span>Est. 2017</span><span>Heritage reimagined</span>
-  <span>Hand-woven</span><span>Made to be worn</span><span>Est. 2017</span><span>Heritage reimagined</span>
-</div></div>
-
-<section class="craft" id="craft">
-  <div class="wrap craft-g">
-    <div class="sticky rv"><img loading="lazy" src="img/agbada-2.jpg" alt="Hand-beaded spiral kaftan"></div>
-    <div>
-      <span class="eyebrow">The craft</span><h2 style="margin-top:.8rem">Luxury, <em class="gt">by hand</em></h2>
-      <div class="stats"><div><b>2017</b><small>Founded</small></div><div><b>100%</b><small>Hand-finished</small></div><div><b>Small</b><small>Batch only</small></div></div>
-      <div class="steps">
-        <div class="step rv"><b>01</b><div><h3>Heritage cloth</h3><p>Aso-oke and strip-woven textiles from master weavers, chosen stripe by stripe.</p></div></div>
-        <div class="step rv"><b>02</b><div><h3>Sculpted fit</h3><p>Relaxed volume, defined waists and tailoring that moves with you — in sizes made to flatter.</p></div></div>
-        <div class="step rv"><b>03</b><div><h3>Hand finishing</h3><p>Beading, appliqué and fringe applied by hand. No two pieces are exactly alike.</p></div></div>
-        <div class="step rv"><b>04</b><div><h3>Small batch</h3><p>Limited runs keep every piece special, and every stage of making unhurried.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="lookbook" style="padding-bottom:3rem">
-  <div class="wrap lb-head rv"><div><span class="eyebrow">The lookbook</span><h2 style="margin-top:.8rem">Street, <em>styled</em></h2></div><div class="arrows"><button id="lp" aria-label="Previous">←</button><button id="ln" aria-label="Next">→</button></div></div>
-  <div class="look" id="look">
-    <figure><img loading="lazy" src="img/stripe-kaftan.jpg" alt=""><figcaption>Aso-Oke Stripe<small>01</small></figcaption></figure>
-    <figure><img loading="lazy" src="img/agbada.jpg" alt=""><figcaption>Spiral Beadwork<small>02</small></figcaption></figure>
-    <figure><img loading="lazy" src="img/leaf-kaftan.jpg" alt=""><figcaption>Petal Collar<small>03</small></figcaption></figure>
-    <figure><img loading="lazy" src="img/gold-kaftan-2.jpg" alt=""><figcaption>Gilded Hour<small>04</small></figcaption></figure>
-    <figure><img loading="lazy" src="img/hijab-set.jpg" alt=""><figcaption>Sunrise Layers<small>05</small></figcaption></figure>
-    <figure><img loading="lazy" src="img/blue-overall.jpg" alt=""><figcaption>Indigo Hour<small>06</small></figcaption></figure>
-  </div>
-</section>
-
-<section class="bespoke" id="bespoke">
-  <div class="wrap rv"><span class="eyebrow">Made for you</span><h2>Bespoke &amp; <em class="gt">special occasions</em></h2>
-    <p>Wedding guest, bridal party or red-carpet evening. Book a private consultation and we’ll design a one-of-one piece around you.</p>
-    <div class="cta"><a class="btn gold" href="tel:+2349048312109">Call 09048312109</a><a class="btn light" href="mailto:hello@mariamcollectionz.com?subject=Bespoke%20consultation">Email us</a></div></div>
-</section>
-
-<section style="padding-bottom:0">
-  <div class="wrap"><div class="head rv" style="justify-content:center;text-align:center"><div><span class="eyebrow">@mariamcollectionz</span><h2>Follow the <em>journey</em></h2></div></div>
-  <div class="insta rv"><a href="#"><img loading="lazy" src="img/leaf-kaftan.jpg" alt=""></a><a href="#"><img loading="lazy" src="img/gown-close.jpg" alt=""></a><a href="#"><img loading="lazy" src="img/blue-overall-2.jpg" alt=""></a><a href="#"><img loading="lazy" src="img/agbada.jpg" alt=""></a><a href="#"><img loading="lazy" src="img/stripe-kaftan.jpg" alt=""></a><a href="#"><img loading="lazy" src="img/gold-kaftan-2.jpg" alt=""></a></div></div>
-</section>
-
-<section class="news" style="margin-top:clamp(5rem,10vw,9.5rem)">
-  <div class="wrap rv"><span class="eyebrow">The inner circle</span><h2 style="margin-top:.8rem">First to the <em>new drop</em></h2>
-    <p style="max-width:30rem;margin:1rem auto 0;color:#5b4650">Early access, private sales and styling notes. No noise, only beautiful things.</p>
-    <form id="nl"><input type="email" required placeholder="Your email address" aria-label="Email"><button>Subscribe</button></form><div class="ok" id="ok"></div></div>
-</section>
+<section class="news" style="padding-top:0"><div class="wrap">
+  <h2>Join our list</h2><p>New drops and private sales, straight to your inbox.</p>
+  <form id="nl"><input type="email" required placeholder="Email address" aria-label="Email"><button>Subscribe</button></form><div class="ok" id="ok"></div>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap"><div class="fg">
-    <div><img src="img/logo-white.png" alt="Mariam Collectionz"><p style="font-size:.92rem;max-width:22rem">Luxury ready-to-wear for women. Woven in heritage, made to be worn everywhere. Est. 2017.</p></div>
-    <div><h4>Shop</h4><ul><li><a href="#shop">New arrivals</a></li><li><a href="#collections">Collections</a></li><li><a href="#lookbook">Lookbook</a></li></ul></div>
-    <div><h4>Maison</h4><ul><li><a href="#craft">The craft</a></li><li><a href="#bespoke">Bespoke</a></li><li><a href="#" data-info="ship">Shipping &amp; returns</a></li></ul></div>
+<footer><div class="wrap">
+  <div class="fg">
+    <div><img src="img/logo-white.png" alt="Mariam Collectionz"><p style="font-size:.9rem;max-width:22rem">Luxury ready-to-wear for women. Est. 2017.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="#shop" data-go="all">New In</a></li><li><a href="#shop" data-go="kaftans">Kaftans</a></li><li><a href="#shop" data-go="sets">Sets</a></li><li><a href="#shop" data-go="occasion">Occasion</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#" data-info="ship">Shipping &amp; returns</a></li><li><a href="#about">Our story</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="tel:+2349048312109">09048312109</a></li><li><a href="mailto:hello@mariamcollectionz.com">hello@mariamcollectionz.com</a></li><li><a href="#">Instagram</a></li></ul></div>
   </div>
-  <div class="copy"><span>© 2026 Mariam Collectionz. All rights reserved.</span><span>Est. 2017</span></div></div>
-  <div class="giant" aria-hidden="true">MARIAM</div>
-</footer>
+  <div class="copy"><span>© 2026 Mariam Collectionz</span><span>All rights reserved</span></div>
+</div></footer>
 <div id="ui"></div>
-<script>
-const hd=document.getElementById('hd'),on=()=>hd.classList.toggle('solid',scrollY>60);on();addEventListener('scroll',on,{passive:true});
-addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('off'),500));
-const lk=document.getElementById('look');lp.onclick=()=>lk.scrollBy({left:-lk.clientWidth*.6,behavior:'smooth'});ln.onclick=()=>lk.scrollBy({left:lk.clientWidth*.6,behavior:'smooth'});
-</script>
 <script src="shop.js"></script>
 </body></html>

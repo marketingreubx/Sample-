@@ -39,7 +39,7 @@ function openProduct(id){
   <p>${p.description}</p><span class="lbl">Select size</span><div class="sizes" id="sizes">${p.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div>
   <div class="err" id="perr"></div>
   <button class="btn" id="padd" style="width:100%;justify-content:center">Add to bag</button>
-  <p style="font-size:.8rem;margin-top:1rem;color:#7b6570">${p.stock<=3&&p.stock>0?'Only '+p.stock+' left · ':''}Hand-finished · Made in small batches · Questions? Call 09048312109</p>
+  <p style="font-size:.8rem;margin-top:1rem;color:#7b6570">${p.stock<=3&&p.stock>0?'Only '+p.stock+' left · ':''}Hand-finished · Small batches · Questions? Call 09048312109</p>
   ${p.images.length>1?`<div style="display:flex;gap:.5rem;margin-top:1rem">${p.images.map((s,i)=>`<img data-th="${i}" src="${s}" style="width:60px;height:80px;object-fit:cover;cursor:pointer;opacity:${i?.6:1}">`).join('')}</div>`:''}</div></div>`);
   $$('#sizes button').forEach(b=>b.onclick=()=>{size=b.dataset.s;$$('#sizes button').forEach(x=>x.classList.toggle('on',x===b));$('#perr').textContent=''});
   $$('[data-th]').forEach(t=>t.onclick=()=>{$('#pimg').src=p.images[t.dataset.th];$$('[data-th]').forEach(x=>x.style.opacity=x===t?1:.6)});
