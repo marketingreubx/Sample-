@@ -20,46 +20,35 @@ $('form.cart')?.addEventListener('submit',e=>{if(!$('input[name=mc_size]:checked
 // newsletter
 $('#nl')?.addEventListener('submit',e=>{e.preventDefault();post('mc_subscribe',{email:$('input',e.target).value}).then(r=>{$('#ok').textContent=r.data;if(r.success)e.target.reset()})});
 
+// contact form
+$('#ctForm')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);post('mc_contact',Object.fromEntries(f)).then(r=>{const m=$('#ctErr');m.style.color=r.success?'#2f6b2a':'';m.textContent=r.data;if(r.success)e.target.reset()})});
 // reveal
 const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15}):null;
 $$('.rv').forEach(r=>io?io.observe(r):r.classList.add('in'));
 
 // Shop the Looks
-const stage=$('#stage');if(!stage||!MC.looks||!MC.looks.length)return;
-const LOOKS=MC.looks;
-let cur=Math.min(3,LOOKS.length-1),detail=false,size='',hsOn=-1;
-const row=$('#row'),zoom=$('#zoom'),zi=$('#zi'),zimg=$('#zimg'),panel=$('#rpanel');
-row.innerHTML=LOOKS.map((l,i)=>`<figure data-i="${i}"><img src="${l.img}" alt="${l.tag}" loading="lazy"><span class="tag">${l.tag}</span></figure>`).join('');
-$('#thumbs').innerHTML='<button class="ar" data-d="-1" aria-label="Previous">←</button>'+LOOKS.map((l,i)=>`<button data-t="${i}" aria-label="${l.tag}"><img src="${l.img}" alt=""></button>`).join('')+'<button class="ar" data-d="1" aria-label="Next">→</button>';
-function center(){const f=row.children[cur];if(!f)return;row.style.transform=`translateX(${stage.clientWidth/2-(f.offsetLeft+f.offsetWidth/2)}px)`}
-function select(i){cur=(i+LOOKS.length)%LOOKS.length;const l=LOOKS[cur];stage.style.setProperty('--bg',l.bg);$('#ghost').textContent=l.word;
-  [...row.children].forEach((f,k)=>{f.classList.toggle('sel',k===cur);f.classList.toggle('near',Math.abs(k-cur)===1)});
-  $$('[data-t]',$('#thumbs')).forEach((b,k)=>b.classList.toggle('on',k===cur));center()}
-function base(){const zw=zoom.clientWidth,zh=zoom.clientHeight,r=zimg.naturalWidth/zimg.naturalHeight||.42,H=zh*1.1,W=H*r;zi.style.width=W+'px';zi.style.height=H+'px';zi._b={zw,zh,W,H};zi.style.transform=`translate(${(zw-W)/2}px,${-zh*.05}px) scale(1)`;zi.style.setProperty('--inv',1)}
-function focus(k){const b=zi._b,l=LOOKS[cur];hsOn=k;$$('.hs',zi).forEach((h,n)=>h.classList.toggle('on',n===k));$$('.dl button',panel).forEach((h,n)=>h.classList.toggle('on',n===k));
-  if(k<0||!b)return base();const s=1.9,[x,y]=l.hs[k];zi.style.transform=`translate(${b.zw/2-x*b.W*s}px,${b.zh*.48-y*b.H*s}px) scale(${s})`;zi.style.setProperty('--inv',1/s)}
-function render(){const l=LOOKS[cur];size='';zimg.onload=base;zimg.src=l.img;if(zimg.complete)base();
-  $$('.hs',zi).forEach(h=>h.remove());
-  l.hs.forEach(([x,y,t],k)=>{const h=document.createElement('button');h.className='hs';h.style.left=x*100+'%';h.style.top=y*100+'%';h.innerHTML=(k+1)+`<span>${t}</span>`;h.onclick=()=>focus(hsOn===k?-1:k);zi.appendChild(h)});
-  panel.innerHTML=`<div class="top"><h3>In this look <small>${l.hs.length} details</small></h3><button class="x" data-x aria-label="Close">&times;</button></div>
-  <div class="body"><div class="pitem"><img src="${l.thumb||''}" alt=""><div><small>${l.sub||''}</small><b>${l.name}</b><div class="pr">${l.price}</div></div></div>
-  <div class="psz">Select size</div><div class="psizes">${l.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div>
-  <div class="dl"><div class="psz">Details</div>${l.hs.map(([,,t],k)=>`<button data-h="${k}"><i>${k+1}</i>${t}</button>`).join('')}<a class="ul" style="margin-top:1rem" href="${l.url}">View full details</a></div></div>
-  <div class="pfoot"><div class="perr" id="perr2"></div><button class="pbtn" data-add><span>${l.in?'Add to bag':'Sold out'}</span><span>${l.price}</span></button></div>`;focus(-1)}
-function open(i){select(i);detail=true;scrollTo({top:stage.getBoundingClientRect().top+scrollY-(innerWidth>1000?84:68),behavior:'smooth'});stage.classList.add('detail');render();requestAnimationFrame(base)}
-function close(){detail=false;stage.classList.remove('detail')}
-stage.addEventListener('click',e=>{
-  const f=e.target.closest('figure[data-i]'),t=e.target.closest('[data-t]'),d=e.target.closest('[data-d]'),h=e.target.closest('[data-h]'),s=e.target.closest('.psizes [data-s]');
-  if(f&&!detail)return open(+f.dataset.i);
-  if(t)return detail?open(+t.dataset.t):select(+t.dataset.t);
-  if(d)return detail?open(cur+ +d.dataset.d):select(cur+ +d.dataset.d);
-  if(e.target.closest('[data-x]'))return close();
-  if(h)return focus(hsOn===+h.dataset.h?-1:+h.dataset.h);
-  if(s){size=s.dataset.s;$$('.psizes button',panel).forEach(b=>b.classList.toggle('on',b===s));$('#perr2').textContent='';return}
-  if(e.target.closest('[data-add]')){const l=LOOKS[cur];if(!l.in)return;if(!size)return $('#perr2').textContent='Please choose a size.';
-    post('mc_add',{id:l.id,size}).then(r=>{if(!r.success)return $('#perr2').textContent=r.data||'Could not add.';$$('.mc-cart-n').forEach(b=>{b.textContent=r.data.count;b.dataset.n=r.data.count});toast('Added to bag');close()})}
+const stage=$('#slStage');if(!stage||!MC.looks||!MC.looks.length)return;
+const LOOKS=MC.looks,fig=$('#slFig'),img=$('#slImg'),panel=$('#slPanel'),th=$('#slThumbs');
+let cur=0,size='',hs=-1;
+th.innerHTML=LOOKS.map((l,i)=>`<button role="tab" data-t="${i}"><img src="${l.img}" alt=""><span>${l.tag}</span></button>`).join('');
+function show(i){cur=(i+LOOKS.length)%LOOKS.length;const l=LOOKS[cur];size='';hs=-1;
+ stage.style.setProperty('--bg',l.bg);$('#slGhost').textContent=l.word;$('#slCount').textContent=`Look ${cur+1} of ${LOOKS.length}`;
+ img.src=l.img;img.alt=l.tag;$$('.sl-dot',fig).forEach(d=>d.remove());
+ l.hs.forEach(([x,y,t],k)=>{const d=document.createElement('button');d.className='sl-dot';d.style.left=x*100+'%';d.style.top=y*100+'%';d.innerHTML=`${k+1}<span>${t}</span>`;d.setAttribute('aria-label',t);d.onclick=()=>pick(hs===k?-1:k);fig.appendChild(d)});
+ $$('[data-t]',th).forEach((b,k)=>{b.classList.toggle('on',k===cur);b.setAttribute('aria-selected',k===cur)});
+ panel.innerHTML=`<div class="sl-p-top"><small>${l.sub||''}</small><h3>${l.name}</h3><div class="pr">${l.price}</div></div>
+ <div class="sl-p-sec"><div class="lbl">Details in this look</div>${l.hs.map(([,,t],k)=>`<button class="sl-d" data-h="${k}"><i>${k+1}</i>${t}</button>`).join('')}</div>
+ <div class="sl-p-sec"><div class="lbl">Select size</div><div class="psizes">${l.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div><a class="ul" href="${MC.size}">Size guide</a></div>
+ <div class="sl-p-foot"><div class="perr" id="slErr"></div><button class="btn block" data-add ${l.in?'':'disabled'}>${l.in?'Add to bag · '+l.price:'Sold out'}</button><a class="btn line block" href="${l.url}">View full details</a></div>`;
+ const t=$(`[data-t="${cur}"]`,th);if(t&&th.scrollTo&&innerWidth<1000)th.scrollTo({left:t.offsetLeft-20,behavior:'smooth'})}
+function pick(k){hs=k;$$('.sl-dot',fig).forEach((d,n)=>d.classList.toggle('on',n===k));$$('.sl-d',panel).forEach((d,n)=>d.classList.toggle('on',n===k))}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.sl'))return;
+ const t=e.target.closest('[data-t]'),d=e.target.closest('.sl-ar'),h=e.target.closest('[data-h]'),s=e.target.closest('.psizes [data-s]');
+ if(t)return show(+t.dataset.t);if(d)return show(cur+ +d.dataset.d);if(h)return pick(hs===+h.dataset.h?-1:+h.dataset.h);
+ if(s){size=s.dataset.s;$$('.psizes button',panel).forEach(b=>b.classList.toggle('on',b===s));$('#slErr').textContent='';return}
+ if(e.target.closest('[data-add]')){const l=LOOKS[cur];if(!l.in)return;if(!size)return $('#slErr').textContent='Please choose a size first.';
+  post('mc_add',{id:l.id,size}).then(r=>{if(!r.success)return $('#slErr').textContent=r.data||'Could not add.';$$('.mc-cart-n').forEach(b=>{b.textContent=r.data.count;b.dataset.n=r.data.count});toast('Added to your bag');$('#slErr').innerHTML='<a class="ul" href="'+r.data.cart+'">View bag &amp; checkout →</a>';$('#slErr').style.color='#2f6b2a'})}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&detail)close()});
-addEventListener('resize',()=>{center();if(detail)base()});$$('img',row).forEach(i=>i.addEventListener('load',center));
-select(cur);
+show(3<LOOKS.length?3:0);
 })();

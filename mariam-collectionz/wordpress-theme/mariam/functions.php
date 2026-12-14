@@ -27,8 +27,9 @@ add_action('wp_enqueue_scripts', function () {
         'cart'  => function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/'),
         'in'    => is_user_logged_in(),
         'wish'  => mc_wishlist(),
-        'looks' => is_front_page() ? mc_looks() : [],
+        'looks' => (is_front_page() || is_page('shop-the-looks')) ? mc_looks() : [],
         'cur'   => '₦',
+        'size'  => home_url('/size-guide/'),
     ]);
 });
 add_filter('woocommerce_enqueue_styles', '__return_empty_array');
@@ -65,14 +66,43 @@ function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', 
 }
 function mc_page_banner() {
     if (is_front_page()) return;
-    if (is_shop()) mc_banner('New In', 'The collection', 'striped-set.jpg', 'Hand-woven aso-oke, finished by hand in small batches.', 'center 30%');
-    elseif (is_product_category()) { $t = get_queried_object(); $m = ['kaftans' => ['leaf-kaftan-2.jpg', 'Floor-length, hand-appliquéd and beaded.', 'center 40%'], 'sets' => ['blue-overall.jpg', 'Tailored sets in strip-woven cloth.', 'center 35%'], 'occasion' => ['gown.jpg', 'Lace, pearl and pleated satin for the big day.', 'center 30%']][$t->slug] ?? ['leaf-kaftan.jpg', '']; mc_banner($t->name, 'Shop', $m[0], $m[1], $m[2] ?? 'center 30%'); }
+    if (is_shop()) mc_banner('New In', 'The collection', 'striped-set.jpg', 'Hand-woven aso-oke, finished by hand in small batches. Every piece ships from Lagos.', 'center 30%');
+    elseif (is_product_category()) { $t = get_queried_object(); $m = ['kaftans' => ['leaf-kaftan-2.jpg', 'Floor-length, generous and easy to wear. Hand-appliquéd, beaded or fringed.', 'center 40%'], 'sets' => ['blue-overall.jpg', 'Tailored two-piece sets in strip-woven cloth. Wear together or split.', 'center 35%'], 'occasion' => ['gown.jpg', 'Lace, pearl and pleated satin for weddings and big days. Made to measure on request.', 'center 30%']][$t->slug] ?? ['leaf-kaftan.jpg', '', 'center 30%']; mc_banner($t->name, 'Shop', $m[0], $m[1], $m[2]); }
     elseif (is_search()) mc_banner('Search', 'Results', 'gold-kaftan.jpg', get_search_query());
-    elseif (is_account_page()) mc_banner(is_user_logged_in() ? 'My Account' : 'Sign in', 'Your account', 'pink-fringe.jpg', 'Track orders, save pieces you love, manage your details.', 'center 40%');
-    elseif (is_cart()) mc_banner('Your Bag', 'Review', 'agbada.jpg', '', 'center 35%');
-    elseif (is_checkout()) mc_banner('Checkout', 'Almost yours', 'hijab-set.jpg', 'Secure checkout. Delivery across Nigeria.', 'center 35%');
-    elseif (is_page()) mc_banner(get_the_title(), 'Mariam Collectionz', 'agbada-2.jpg');
+    elseif (is_account_page()) mc_banner(is_user_logged_in() ? 'My Account' : 'Sign in', 'Your account', 'pink-fringe.jpg', 'Track orders, save pieces you love and manage your details.', 'center 40%');
+    elseif (is_cart()) mc_banner('Your Bag', 'Review your order', 'agbada.jpg', 'Free delivery on orders over ₦300,000.', 'center 35%');
+    elseif (is_checkout()) mc_banner('Checkout', 'Almost yours', 'hijab-set.jpg', 'Pay by card or bank transfer. Delivery across Nigeria.', 'center 35%');
+    elseif (is_page()) { $m = ['about' => ['About Mariam Collectionz', 'Our story', 'agbada-2.jpg', 'A women’s ready-to-wear label built on hand-woven aso-oke, since 2017.'], 'contact' => ['Contact us', 'We’d love to hear from you', 'gown-close.jpg', 'Questions, custom orders, or help choosing a size. Call or send an enquiry.'], 'shop-the-looks' => ['Shop the Looks', 'See it styled', 'leaf-kaftan.jpg', 'Explore each outfit, tap the details, then add it to your bag.'], 'size-guide' => ['Size guide', 'Find your fit', 'blue-overall-2.jpg', 'Measure once, order with confidence.'], 'shipping-returns' => ['Shipping & returns', 'Delivery across Nigeria', 'gold-kaftan-2.jpg', 'Lagos 1–3 days, nationwide 3–7 days. Free over ₦300,000.']][get_post_field('post_name')] ?? [get_the_title(), 'Mariam Collectionz', 'agbada-2.jpg', '']; mc_banner($m[0], $m[1], $m[2], $m[3], 'center 30%'); }
 }
 function mc_promo($title, $text, $btn, $url, $img) {
     echo '<div class="wrap"><div class="promo"><div><small>Mariam Collectionz</small><h2>' . esc_html($title) . '</h2><p>' . esc_html($text) . '</p><a class="btn gold" href="' . esc_url($url) . '">' . esc_html($btn) . '</a></div><img loading="lazy" src="' . esc_url(mc_img($img)) . '" alt=""></div></div>';
 }
+
+/* enquiry form */
+function mc_contact() {
+    check_ajax_referer('mc', 'n');
+    $n = sanitize_text_field($_POST['name'] ?? ''); $e = sanitize_email($_POST['email'] ?? ''); $ph = sanitize_text_field($_POST['phone'] ?? ''); $t = sanitize_text_field($_POST['topic'] ?? ''); $m = sanitize_textarea_field($_POST['message'] ?? '');
+    if (!$n || (!is_email($e) && !$ph) || !$m) wp_send_json_error('Please add your name, a phone or email, and a message.');
+    $l = get_option('mc_enquiries', []); array_unshift($l, ['t' => current_time('mysql'), 'name' => $n, 'email' => $e, 'phone' => $ph, 'topic' => $t, 'msg' => $m]); update_option('mc_enquiries', array_slice($l, 0, 200), false);
+    wp_mail(get_option('admin_email'), 'New enquiry: ' . $t, "Name: $n\nPhone: $ph\nEmail: $e\nTopic: $t\n\n$m", $e ? ['Reply-To: ' . $e] : []);
+    wp_send_json_success('Thank you. We’ll reply within one working day. For anything urgent call ' . MC_PHONE . '.');
+}
+add_action('wp_ajax_mc_contact', 'mc_contact'); add_action('wp_ajax_nopriv_mc_contact', 'mc_contact');
+add_action('wp_head', function () { if (is_front_page()) echo '<meta name="description" content="Mariam Collectionz: luxury ready-to-wear kaftans, sets and gowns in hand-woven aso-oke. Delivered across Nigeria.">' . "\n"; });
+
+/* trust strip */
+function mc_trust() {
+    echo '<div class="wrap"><div class="trust">';
+    foreach ([['Free delivery', 'On orders over ₦300,000'], ['Secure payment', 'Card or bank transfer'], ['Hand-finished', 'Small batches since 2017'], ['Made to measure', 'Call ' . MC_PHONE]] as $x) echo '<div><b>' . $x[0] . '</b><span>' . $x[1] . '</span></div>';
+    echo '</div></div>';
+}
+/* looks section (home + dedicated page) */
+function mc_looks_section($intro = true) { ?>
+<section class="sl" id="looks"><div class="wrap">
+ <?php if ($intro) : ?><div class="sl-head"><span class="eyebrow">See it styled</span><h2>Shop the Looks</h2><p>Pick an outfit below. Tap the numbered dots on the photo to see the details, choose your size, and add it to your bag.</p></div><?php endif; ?>
+ <div class="sl-steps"><span><i>1</i>Pick a look</span><span><i>2</i>Tap the dots</span><span><i>3</i>Choose size &amp; add</span></div>
+ <div class="sl-grid"><div class="sl-stage" id="slStage"><div class="sl-ghost" id="slGhost"></div><button class="sl-ar l" data-d="-1" aria-label="Previous look">←</button><div class="sl-fig" id="slFig"><img id="slImg" alt=""></div><button class="sl-ar r" data-d="1" aria-label="Next look">→</button><div class="sl-count" id="slCount"></div></div>
+ <aside class="sl-panel" id="slPanel"></aside></div>
+ <div class="sl-thumbs" id="slThumbs" role="tablist"></div>
+</div></section>
+<?php }

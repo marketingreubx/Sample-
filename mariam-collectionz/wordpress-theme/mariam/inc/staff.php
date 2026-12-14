@@ -29,5 +29,5 @@ function mc_portal_page() {
     if (!$recent) echo '<tr><td colspan="5">No orders yet.</td></tr>';
     echo '</tbody></table></div><div class="mc-box"><h2>Low stock (2 or fewer)</h2><ul>';
     foreach ($low as $p) printf('<li><a href="%s">%s</a> — %d left</li>', esc_url(get_edit_post_link($p->get_id())), esc_html($p->get_name()), $p->get_stock_quantity());
-    if (!$low) echo '<li>All stocked.</li>'; echo '</ul></div></div>';
+    if (!$low) echo '<li>All stocked.</li>'; echo '</ul></div>'; $en = get_option('mc_enquiries', []); echo '<div class="mc-box"><h2>Customer enquiries</h2><table class="widefat striped"><thead><tr><th>When</th><th>Name</th><th>Contact</th><th>Topic</th><th>Message</th></tr></thead><tbody>'; foreach (array_slice($en, 0, 15) as $q) printf('<tr><td>%s</td><td>%s</td><td>%s<br>%s</td><td>%s</td><td>%s</td></tr>', esc_html($q['t']), esc_html($q['name']), esc_html($q['phone']), esc_html($q['email']), esc_html($q['topic']), esc_html($q['msg'])); if (!$en) echo '<tr><td colspan="5">No enquiries yet.</td></tr>'; echo '</tbody></table></div></div>';
 }

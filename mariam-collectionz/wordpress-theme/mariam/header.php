@@ -19,12 +19,12 @@
     <a class="ic" href="<?php echo esc_url(wc_get_cart_url()); ?>" aria-label="Bag"><?php echo mc_icon('bag'); ?><b class="mc-cart-n" data-n="<?php echo WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?>"><?php echo WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?></b></a>
   </div>
 </div>
-<nav class="mainnav" aria-label="Main"><a href="<?php echo esc_url($shop); ?>">New In</a><?php foreach ($cats as $s => $l) : $u = get_term_link($s, 'product_cat'); if (is_wp_error($u)) continue; ?><a class="<?php echo is_product_category($s) ? 'on' : ''; ?>" href="<?php echo esc_url($u); ?>"><?php echo $l; ?></a><?php endforeach; ?><a href="<?php echo esc_url(home_url('/#looks')); ?>">Shop the Looks</a><a href="<?php echo esc_url(home_url('/#about')); ?>">Our Story</a></nav>
+<nav class="mainnav" aria-label="Main"><a href="<?php echo esc_url($shop); ?>">New In</a><?php foreach ($cats as $s => $l) : $u = get_term_link($s, 'product_cat'); if (is_wp_error($u)) continue; ?><a class="<?php echo is_product_category($s) ? 'on' : ''; ?>" href="<?php echo esc_url($u); ?>"><?php echo $l; ?></a><?php endforeach; ?><a href="<?php echo esc_url(home_url('/shop-the-looks/')); ?>">Shop the Looks</a><a href="<?php echo esc_url(home_url('/about/')); ?>">About</a><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></nav>
 </div></header>
 <div class="ov" id="ov"></div>
 <aside class="drawer left" id="mdrawer"><div class="dhead"><h3>Menu</h3><button class="x" data-close>&times;</button></div><div class="dbody mnav">
   <a href="<?php echo esc_url($shop); ?>">New In</a>
   <?php foreach ($cats as $s => $l) : $u = get_term_link($s, 'product_cat'); if (!is_wp_error($u)) echo '<a href="' . esc_url($u) . '">' . $l . '</a>'; endforeach; ?>
-  <a href="<?php echo esc_url(home_url('/#looks')); ?>">Shop the Looks</a><a href="<?php echo esc_url(home_url('/#about')); ?>">Our Story</a>
+  <a href="<?php echo esc_url(home_url('/shop-the-looks/')); ?>">Shop the Looks</a><a href="<?php echo esc_url(home_url('/about/')); ?>">About</a><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
   <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>">My Account</a><a href="tel:+234<?php echo ltrim(MC_PHONE, '0'); ?>">Call <?php echo MC_PHONE; ?></a>
 </div></aside>

@@ -89,7 +89,7 @@ function mc_card($p) {
     $avg = $p->get_average_rating(); $sub = get_post_meta($id, '_mc_subtitle', true);
     ob_start(); ?>
     <article class="card"><div class="ph"><a href="<?php echo esc_url(get_permalink($id)); ?>" aria-label="<?php echo esc_attr($p->get_name()); ?>" style="position:absolute;inset:0;z-index:1"></a>
-    <?php if (!$p->is_in_stock()) echo '<div class="sold">Sold out</div>'; elseif ($badge) echo '<span class="badge">' . esc_html($badge) . '</span>'; ?>
+    <?php if (!$p->is_in_stock()) echo '<div class="sold">Sold out</div>'; elseif ($p->managing_stock() && $p->get_stock_quantity() > 0 && $p->get_stock_quantity() <= 3) echo '<span class="badge low">Only ' . (int) $p->get_stock_quantity() . ' left</span>'; elseif ($badge) echo '<span class="badge">' . esc_html($badge) . '</span>'; ?>
     <?php echo wp_get_attachment_image($imgs ? reset($imgs) : 0, 'mc-card', false, ['loading' => 'lazy', 'sizes' => '(max-width:700px) 50vw, 25vw']) ?: '<img src="' . esc_url(wc_placeholder_img_src()) . '" alt="">'; echo $b; ?>
     <button class="heart <?php echo $on ? 'on' : ''; ?>" data-heart="<?php echo $id; ?>" aria-label="Wishlist"><?php echo mc_icon('heart'); ?></button>
     <?php if ($p->is_in_stock()) : ?><a class="quick" href="<?php echo esc_url(get_permalink($id)); ?>" style="z-index:3">Choose size</a><?php endif; ?></div>
@@ -140,3 +140,9 @@ add_filter('woocommerce_package_rates', function ($rates) {
     $free = array_filter($rates, fn($r) => $r->method_id === 'free_shipping');
     return $free ? $free : $rates;
 }, 100);
+
+/* cart: free-delivery progress */
+add_action('woocommerce_before_cart_table', function () {
+    $min = 300000; $t = WC()->cart->get_subtotal(); $left = max(0, $min - $t); $pct = min(100, round($t / $min * 100));
+    echo '<div class="fdp"><div>' . ($left > 0 ? 'You’re <b>' . wc_price($left) . '</b> away from free delivery.' : '<b>You’ve unlocked free delivery.</b>') . '</div><i><u style="width:' . $pct . '%"></u></i></div>';
+});

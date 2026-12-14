@@ -12,6 +12,7 @@ $ids = array_values(array_filter(array_merge([$product->get_image_id()], $produc
 <div class="buyrow"><button type="submit" name="add-to-cart" value="<?php echo $id; ?>" class="single_add_to_cart_button">Add to bag</button><button type="button" class="heartbtn heart <?php echo $on ? 'on' : ''; ?>" data-heart="<?php echo $id; ?>" aria-label="Wishlist"><?php echo mc_icon('heart'); ?></button></div>
 <input type="hidden" name="quantity" value="1"></form>
 <?php else : ?><p class="empty">Sold out. Call <a class="ul" href="tel:+234<?php echo ltrim(MC_PHONE, '0'); ?>"><?php echo MC_PHONE; ?></a> to be notified.</p><?php endif; ?>
+<ul class="pdtrust"><li>Pay by card or bank transfer</li><li>Free delivery over ₦300,000</li><li>Hand-finished in small batches</li><li><a class="ul" href="<?php echo esc_url(home_url('/size-guide/')); ?>">Size guide</a> · <a class="ul" href="<?php echo esc_url(home_url('/contact/')); ?>">Need help?</a></li></ul>
 <?php if ($d = $product->get_description()) : ?><details class="acc" open><summary>Description</summary><div class="in"><?php echo wp_kses_post(wpautop($d)); ?></div></details><?php endif; ?>
 <details class="acc"><summary>Shipping &amp; returns</summary><div class="in"><div class="ship4"><div><small>Lagos</small><b>1–3 days · ₦3,500</b></div><div><small>Nationwide</small><b>3–7 days · ₦6,000</b></div><div><small>Free delivery</small><b>Orders over ₦300,000</b></div><div><small>Questions</small><b><?php echo MC_PHONE; ?></b></div></div></div></details>
 </div></div>
