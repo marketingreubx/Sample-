@@ -307,3 +307,14 @@ body.mc .gx-pr .gp h2{font-size:1.75rem!important;line-height:1.12!important;mar
 body.mc .gx-pr .gp p{font-size:14.5px!important;line-height:1.55!important;margin:0 0 1.1rem!important}
 body.mc .gx-pr .gp .btn{padding:.95rem 1.6rem!important;font-size:12.5px!important}
 }
+/* How ordering works: vertical timeline on phone */
+@media(max-width:700px){
+body.mc .mc-how ol.mc-flow{display:block!important;max-width:27rem;margin:0 auto!important;padding:0!important;list-style:none}
+body.mc .mc-how ol.mc-flow>li{display:grid!important;grid-template-columns:54px 1fr;column-gap:1.1rem;position:relative;padding:0 0 1.9rem!important;text-align:left!important}
+body.mc .mc-how ol.mc-flow>li:last-child{padding-bottom:0!important}
+body.mc .mc-how ol.mc-flow>li::before{content:"";position:absolute;left:27px;top:54px;bottom:0;width:1px;background:rgba(201,162,50,.45)}
+body.mc .mc-how ol.mc-flow>li:last-child::before{display:none}
+body.mc .mc-how ol.mc-flow>li em{grid-row:1/3;display:flex!important;align-items:center;justify-content:center;width:54px;height:54px;margin:0!important;border-radius:50%;border:1px solid var(--gold);background:#fff;font:400 18px/1 var(--serif)!important;font-style:normal!important;color:var(--gold-d)!important;position:relative;z-index:1}
+body.mc .mc-how ol.mc-flow>li b{display:block;padding-top:.55rem;font:400 20px/1.25 var(--serif)!important;color:var(--ink)}
+body.mc .mc-how ol.mc-flow>li span{display:block;margin-top:.35rem;font-size:15px!important;line-height:1.6!important;color:rgba(43,26,34,.7)}
+}
