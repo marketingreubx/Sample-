@@ -313,3 +313,9 @@ body.mc .mc-tb2 .wrap>ul>li:nth-child(n)::after{width:34px;height:34px;margin-le
 body.mc .mc-tb2 .wrap>ul>li b{font-size:14px!important}
 body.mc .mc-tb2 .wrap>ul>li>span,body.mc .mc-tb2 .wrap>ul>li span a{font-size:12px!important;margin-top:.15rem!important}
 }
+/* page banner models: bigger on phone */
+@media(max-width:700px){
+body.mc .pb2-m{height:min(118vw,500px)!important;margin-top:.6rem!important}
+body.mc .pb2-row figure.n2{opacity:.5}
+body.mc .pb2-row figure.far{opacity:0}
+}
