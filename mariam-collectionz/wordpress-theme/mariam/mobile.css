@@ -409,3 +409,13 @@ html.flow-js body.mc .mc-how ol.mc-flow>li::before{transform:scaleY(0);transform
 html.flow-js body.mc .mc-how ol.mc-flow>li.on>b,html.flow-js body.mc .mc-how ol.mc-flow>li.on>span{opacity:1;transform:none}
 html.flow-js body.mc .mc-how ol.mc-flow>li.on em{transform:scale(1);opacity:1;background:var(--plum)!important;color:var(--gold)!important}
 html.flow-js body.mc .mc-how ol.mc-flow>li.on::before{transform:scaleY(1)}}
+/* How ordering works: plum section (phone) */
+@media(max-width:700px){
+body.mc section.mc-how{background:var(--plum-d)!important;box-shadow:0 0 0 100vmax var(--plum-d)!important;padding:3.4rem 0 3.2rem!important}
+body.mc .mc-how-h .eyebrow{color:var(--gold)!important}
+body.mc .mc-how-h h2{color:#fff!important}
+body.mc .mc-how ol.mc-flow>li em{background:transparent!important;color:var(--gold)!important}
+body.mc .mc-how ol.mc-flow>li b{color:#fff!important}
+body.mc .mc-how ol.mc-flow>li span{color:rgba(255,255,255,.68)!important}
+body.mc .mc-how ol.mc-flow>li::before{background:rgba(201,162,50,.5)!important}
+html.flow-js body.mc .mc-how ol.mc-flow>li.on em{background:var(--gold)!important;color:var(--plum-d)!important}}
