@@ -383,3 +383,9 @@ body.mc .mc-tb2+.wrap,body.mc .mc-tb2+section{margin-top:clamp(2rem,5vw,3.5rem)!
 /* copyright centred */
 body.mc .mft-copy{display:block!important;text-align:center!important}
 body.mc .mft-copy p{text-align:center!important}
+/* iOS overscroll = brand plum */
+html{background:#3f1c2e!important}
+body.mc{background:#3f1c2e!important}
+body.mc>main,body.mc>section:not(.pb2):not(.mc-tb2),body.mc>div.wrap,body.mc>article{background-color:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+body.mc>section.prefoot{margin-top:0!important;padding-top:24px!important}
+@media(min-width:701px){body.mc>section.prefoot{padding-top:64px!important}}
