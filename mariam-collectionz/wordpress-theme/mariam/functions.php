@@ -139,8 +139,9 @@ function mc_trust() {
         if ($v === 'a') {
         $rows = [['Complimentary delivery', 'On orders over ₦300,000'], ['Secure payment', 'Pay by bank transfer'], ['Hand-finished', 'Small batches since 2017'], ['Sizes XS to 3XL', '<a href="' . esc_url(home_url('/size-guide/')) . '">See the size guide</a>']];
         echo '<section class="mc-tb2"><div class="wrap"><ul>';
-        foreach ($rows as $x) echo '<li><b>' . $x[0] . '</b><span>' . $x[1] . '</span></li>';
-        echo '</ul></div></section>';
+        $li = '';
+        foreach ($rows as $x) $li .= '<li><b>' . $x[0] . '</b><span>' . $x[1] . '</span></li>';
+        echo $li . '</ul><ul class="tb2-dup" aria-hidden="true">' . str_replace('<a ', '<a tabindex="-1" ', $li) . '</ul></div></section>';
         return;
     }
     $rows = ['Complimentary delivery over ₦300,000', 'Secure payment by bank transfer', 'Hand-finished in small batches since 2017', 'Sizes XS to 3XL'];
