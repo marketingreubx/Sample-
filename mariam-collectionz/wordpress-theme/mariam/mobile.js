@@ -56,6 +56,7 @@
     t = requestAnimationFrame(function () {
       var d = scrollY - y;
       if (Math.abs(d) > 12) { document.body.classList.toggle('mdown', d > 0 && scrollY > 300 && !document.body.classList.contains('mcai-open')); y = scrollY; }
+      document.body.classList.toggle('mscrolled', scrollY > 520);
       t = 0;
     });
   }, { passive: true });

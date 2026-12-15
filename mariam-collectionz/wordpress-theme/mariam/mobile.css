@@ -135,7 +135,6 @@ body.mc .cat2-c i{flex:0 0 38px!important;width:38px!important;height:38px!impor
 /* no sideways drift on iOS: clip (not hidden) keeps the sticky header working */
 @supports(overflow:clip){html,body.mc{overflow-x:clip!important}}
 html,body.mc{max-width:100%}
-body.mc img,body.mc video,body.mc svg{max-width:100%}
 /* buy bar: full product name, two lines max */
 .mbuy-t b{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem!important;line-height:1.2!important}
 
@@ -174,3 +173,79 @@ body.mc footer .copy{flex-direction:column!important;align-items:center!importan
 }
 @media(max-width:700px){body.mc footer .fg>.fbrand{display:block!important;grid-template-columns:none!important}body.mc footer .fbrand>*{width:auto!important;max-width:100%!important}body.mc footer .fbrand p{max-width:19rem!important}body.mc footer .fbtn{display:flex!important}}
 @media(max-width:700px){body.mc footer .copy{border-top:0!important;margin-top:.6rem!important}}
+
+/* ===== Phones: hero runway — space the models, no clutter ===== */
+@media(max-width:700px){
+body.mc .rw .rw-row figure{margin:0 1.2%!important}
+body.mc .rw .rw-row figure.sel{transform:scale(1)!important}
+body.mc .rw .rw-row figure.n1{transform:scale(.8)!important;filter:none!important;opacity:.95!important}
+body.mc .rw .rw-row figure.n2{transform:scale(.72)!important;filter:blur(1px)!important;opacity:.45!important}
+body.mc .rw .rw-row figure.far{opacity:0!important;pointer-events:none}
+body.mc .rw .rw-ar{display:none!important}
+body.mc .rw .rw-nav{max-width:100%!important;width:100%!important;padding:0 5%!important}
+body.mc .rw .rw-th{justify-content:flex-start;max-width:100%!important;padding:4px 2px!important}
+/* call + chat wait until the visitor scrolls past the hero */
+body.mc.home:not(.mscrolled) #mcai .mcai-fab,body.mc.home:not(.mscrolled) .callfab{transform:translateY(calc(100% + 100px))!important}
+}
+
+/* ===== Trust strip: plum band, gold icons ===== */
+body.mc .mc-tb2{background:var(--plum-d)!important;border:0!important;padding:clamp(2.2rem,4vw,3rem) 0!important}
+body.mc .mc-tb2 li{border-color:rgba(250,246,241,.14)!important;padding:.4rem 1rem!important}
+body.mc .mc-tb2 li::before{content:"";display:block;width:46px;height:46px;margin:0 auto .8rem;border-radius:50%;border:1px solid rgba(201,162,50,.6);background:var(--gold);-webkit-mask:var(--ic) center/22px no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:source-over;mask:var(--ic) center/22px no-repeat;background:radial-gradient(circle,var(--gold) 0 0)}
+body.mc .mc-tb2 li{position:relative}
+body.mc .mc-tb2 li::after{content:"";position:absolute;top:.4rem;left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:1px solid rgba(201,162,50,.55);pointer-events:none}
+body.mc .mc-tb2 li:nth-child(1){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M3 7h11v9H3zM14 10h4l3 3v3h-7'/%3E%3Ccircle cx='7' cy='17.5' r='1.8'/%3E%3Ccircle cx='17' cy='17.5' r='1.8'/%3E%3C/svg%3E")}
+body.mc .mc-tb2 li:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3M12 15v2'/%3E%3C/svg%3E")}
+body.mc .mc-tb2 li:nth-child(3){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3'/%3E%3C/svg%3E")}
+body.mc .mc-tb2 li:nth-child(4){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='3' y='8' width='18' height='8' rx='1.5'/%3E%3Cpath d='M7 8v3M11 8v4M15 8v3M19 8v2'/%3E%3C/svg%3E")}
+body.mc .mc-tb2 li::before{border:0;-webkit-mask:var(--ic) center/22px no-repeat;mask:var(--ic) center/22px no-repeat;background:var(--gold)}
+body.mc .mc-tb2 b{color:#faf6f1!important;font:400 15px/1.25 var(--serif)!important;display:block}
+body.mc .mc-tb2 b::after{display:none!important}
+body.mc .mc-tb2 li span,body.mc .mc-tb2 li a{color:rgba(250,246,241,.68)!important;font-size:13px!important;line-height:1.45!important;display:block;margin-top:.3rem}
+body.mc .mc-tb2 li a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
+@media(min-width:701px){body.mc .mc-tb2 b{font-size:17px!important}body.mc .mc-tb2 li span,body.mc .mc-tb2 li a{font-size:14px!important}}
+@media(max-width:700px){
+body.mc .mc-tb2 ul{grid-template-columns:1fr 1fr!important;gap:0!important}
+body.mc .mc-tb2 li{border:0!important;padding:1.3rem .6rem!important}
+body.mc .mc-tb2 li:nth-child(odd){border-right:1px solid rgba(250,246,241,.14)!important}
+body.mc .mc-tb2 li:nth-child(-n+2){border-bottom:1px solid rgba(250,246,241,.14)!important}
+body.mc .mc-tb2 li::after{top:1.3rem}
+}
+
+/* ===== Phones: bigger product cards ===== */
+@media(max-width:700px){
+/* New In + related products become swipe rails with large cards */
+body.mc #new .grid,body.mc.single-product main .grid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:70%!important;gap:.8rem!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(50% - 50vw)!important;padding:0 calc(50vw - 50%) .3rem!important;scroll-padding-inline:calc(50vw - 50%)}
+body.mc #new .grid::-webkit-scrollbar,body.mc.single-product main .grid::-webkit-scrollbar{display:none}
+body.mc #new .grid>.card,body.mc.single-product main .grid>.card{scroll-snap-align:start}
+body.mc .bs-rail{grid-auto-columns:70%!important;margin:0 calc(50% - 50vw)!important;padding:0 calc(50vw - 50%) .3rem!important;scroll-padding:0 calc(50vw - 50%)!important}
+/* shop grid: wider cards, tighter gutters */
+body.mc.woocommerce-shop main .grid,body.mc.tax-product_cat main .grid,body.mc.search main .grid{gap:1.4rem .55rem!important;margin-inline:-2%!important}
+/* card text */
+body.mc .card h3,body.mc .card h3 a{font-size:15.5px!important;line-height:1.25!important}
+body.mc .card .meta{font-size:13px!important}
+body.mc .card .pr,body.mc .card .pr bdi,body.mc .card .pr span{font-size:15px!important;font-weight:600!important}
+body.mc .card .badge{font-size:11px!important;padding:.35rem .7rem!important}
+body.mc .card .quick{font-size:13px!important;padding:.65rem!important}
+body.mc .card .heart{width:38px!important;height:38px!important}
+}
+
+/* ===== Phones: nothing tiny ===== */
+@media(max-width:700px){
+body.mc .eyebrow,body.mc small.eyebrow,body.mc .pb2-in small,body.mc .rv-h small,body.mc .gp small{font-size:12px!important;letter-spacing:.2em!important}
+body.mc .btn,body.mc a.btn,body.mc .rw .rw-b .btn{font-size:12.5px!important}
+body.mc a.ul{font-size:13.5px!important}
+body.mc .ann,body.mc .ann a,body.mc .ann u{font-size:12.5px!important}
+body.mc .gp p,body.mc .about p,body.mc .sl-head p{font-size:15px!important;line-height:1.6!important}
+body.mc .pb2-cr,body.mc .pb2-cr a,body.mc .crumbs,body.mc .crumbs a{font-size:12.5px!important}
+body.mc .mchips a{font-size:13.5px!important}
+body.mc .info .eyebrow{font-size:12px!important}
+body.mc form.cart .lbl{font-size:13px!important}
+body.mc .mc-sizes label,body.mc .mc-sizes span{font-size:14px!important}
+body.mc .single_add_to_cart_button{font-size:13px!important}
+body.mc .info .note{font-size:14px!important}
+body.mc .mbuy-t small{font-size:12.5px!important}
+body.mc #mbuyBtn{font-size:12.5px!important}
+}
+@media(max-width:700px){body.mc #new .grid>.card,body.mc.single-product main .grid>.card,body.mc .bs-rail .card{max-width:none!important;width:auto!important;flex:none!important;min-width:0!important}}
+@media(max-width:700px){body.mc #new .grid,body.mc.single-product main .grid,body.mc .bs-rail{margin-left:-3.5vw!important;margin-right:-3.5vw!important;padding-left:3.5vw!important;padding-right:3.5vw!important;scroll-padding-inline:3.5vw!important}}
