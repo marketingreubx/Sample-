@@ -349,3 +349,8 @@ body.mc section.prefoot>.wrap{padding:0!important;margin:0!important;width:100%!
 body.mc section.prefoot .gx.gx-rv{border-radius:0!important;margin:0!important;width:100%!important;max-width:none!important}
 }
 @media(max-width:700px){body.mc .mft-copy{padding-left:9.5%!important;padding-right:9.5%!important}}
+/* banners: balanced size on phone */
+@media(max-width:700px){
+body.mc .pb2-m{height:min(90vw,380px)!important}
+body.mc .rw .rw-row{height:min(92vw,380px)!important}
+}
