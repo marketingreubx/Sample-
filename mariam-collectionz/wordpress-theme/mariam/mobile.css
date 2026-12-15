@@ -131,3 +131,10 @@ body.mc .cat2-c i{flex:0 0 38px!important;width:38px!important;height:38px!impor
 }
 .bs-h h2{font-size:clamp(2.3rem,3.8vw,3.4rem)!important;line-height:1.05}
 @media(max-width:1000px){body.mc .callfab{display:grid!important;right:calc(74px + env(safe-area-inset-right))!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:50px!important;height:50px!important;z-index:89!important;transition:bottom .35s var(--ease),transform .35s var(--ease)!important}}
+
+/* no sideways drift on iOS: clip (not hidden) keeps the sticky header working */
+@supports(overflow:clip){html,body.mc{overflow-x:clip!important}}
+html,body.mc{max-width:100%}
+body.mc img,body.mc video,body.mc svg{max-width:100%}
+/* buy bar: full product name, two lines max */
+.mbuy-t b{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem!important;line-height:1.2!important}
