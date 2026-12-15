@@ -21,7 +21,7 @@
    <div><h4>About</h4><a href="<?php echo esc_url(home_url('/about/')); ?>">Our story</a><a href="<?php echo esc_url(home_url('/shop-the-looks/')); ?>">The looks</a><a href="<?php echo esc_url(wc_get_account_endpoint_url('orders')); ?>">My orders</a><a href="<?php echo esc_url(wc_get_account_endpoint_url('wishlist')); ?>">Wishlist</a></div>
   </nav>
  </div>
- <div class="mft-copy"><p>© <?php echo date('Y'); ?> Mariam Collectionzz, Lagos</p><p><a href="<?php echo esc_url(home_url('/shipping-returns/')); ?>">Returns</a> · <a href="<?php echo esc_url(home_url('/size-guide/')); ?>">Size guide</a></p></div>
+ <div class="mft-copy"><p>© <?php echo date('Y'); ?> Mariam Collectionzz, Abuja</p></div>
 </footer>
 <a class="callfab" href="tel:+234<?php echo ltrim(MC_PHONE, '0'); ?>" aria-label="Call us"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a><div class="toast" id="toast"></div>
 <?php wp_footer(); ?>

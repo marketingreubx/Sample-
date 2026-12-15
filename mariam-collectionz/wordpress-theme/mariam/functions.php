@@ -79,7 +79,7 @@ function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', 
 }
 function mc_page_banner() {
     if (is_front_page()) return;
-    if (is_shop()) mc_banner('New In', 'The collection', 'striped-set.jpg', 'Hand-woven aso-oke, finished by hand in small batches. Every piece ships from Lagos.', 'center 30%');
+    if (is_shop()) mc_banner('New In', 'The collection', 'striped-set.jpg', 'Hand-woven aso-oke, finished by hand in small batches. Every piece ships from Abuja.', 'center 30%');
     elseif (is_product_category()) { $t = get_queried_object(); $m = ['kaftans' => ['leaf-kaftan-2.jpg', 'Floor-length, generous and easy to wear. Hand-appliquéd, beaded or fringed.', 'center 40%'], 'sets' => ['blue-overall.jpg', 'Tailored two-piece sets in strip-woven cloth. Wear together or split.', 'center 35%'], 'occasion' => ['gown.jpg', 'Lace, pearl and pleated satin for weddings and big days. Made to measure on request.', 'center 30%']][$t->slug] ?? ['leaf-kaftan.jpg', '', 'center 30%']; mc_banner($t->name, 'Shop', $m[0], $m[1], $m[2]); }
     elseif (is_search()) mc_banner('Search', 'Results', 'gold-kaftan.jpg', get_search_query());
     elseif (is_account_page()) mc_banner(is_user_logged_in() ? 'My Account' : 'Sign in', 'Your account', 'pink-fringe.jpg', 'Track orders, save pieces you love and manage your details.', 'center 40%');

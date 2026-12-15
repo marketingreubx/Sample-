@@ -380,3 +380,6 @@ body.mc .mft-copy p{font-size:12.5px!important}
 }
 /* space between trust strip and next block */
 body.mc .mc-tb2+.wrap,body.mc .mc-tb2+section{margin-top:clamp(2rem,5vw,3.5rem)!important}
+/* copyright centred */
+body.mc .mft-copy{display:block!important;text-align:center!important}
+body.mc .mft-copy p{text-align:center!important}
