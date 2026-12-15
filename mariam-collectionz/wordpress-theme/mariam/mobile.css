@@ -362,3 +362,19 @@ body.mc .pb2-in small{display:block;margin:0 0 .7rem!important;font-size:11.5px!
 body.mc .pb2-in h1{margin:0 0 .7rem!important;font-size:clamp(2.4rem,11vw,2.9rem)!important;line-height:1.05!important;text-align:center!important}
 body.mc .pb2-in p{max-width:21rem!important;margin:0 auto!important;font-size:15px!important;line-height:1.6!important;text-align:center!important;text-wrap:balance}
 }
+/* footer: compact two-sided on phone */
+@media(max-width:860px){
+body.mc footer.mft{padding-top:2.4rem!important}
+body.mc footer.mft>.wrap{grid-template-columns:44% 1fr!important;column-gap:1.2rem!important;padding-bottom:1.8rem!important}
+body.mc .mft-logo{width:110px!important}
+body.mc .mft-tag{margin-top:.8rem!important;font-size:12.5px!important;line-height:1.5!important}
+body.mc .mft-soc{margin-top:1rem!important;gap:.45rem}
+body.mc .mft-soc a{width:36px;height:36px}
+body.mc .mft-soc svg{width:16px;height:16px}
+body.mc .mft-cols{grid-column:2!important;grid-row:1/4!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:1fr 1fr;column-gap:.8rem;align-content:start}
+body.mc .mft-cols>div{display:contents}
+body.mc .mft-cols h4{display:none!important}
+body.mc .mft-cols a{padding:.4rem 0!important;font-size:14px!important;white-space:nowrap}
+body.mc .mft-copy{padding-top:1.1rem!important;padding-bottom:calc(1.1rem + env(safe-area-inset-bottom))!important}
+body.mc .mft-copy p{font-size:12.5px!important}
+}
