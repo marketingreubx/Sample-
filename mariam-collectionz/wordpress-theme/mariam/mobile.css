@@ -297,3 +297,13 @@ body.mc .mc-tb2 .wrap:hover{animation-play-state:paused}
 }
 @keyframes tb2m{to{transform:translateX(-50%)}}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){body.mc .mc-tb2 .wrap{animation:none}body.mc .mc-tb2{overflow-x:auto}}
+/* promo banner: no cut-out, card fits on phone */
+body.mc .gx-pr .gx-cut{display:none!important}
+@media(max-width:700px){
+body.mc .gx-pr{height:auto!important;min-height:430px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;padding:1rem!important}
+body.mc .gx-pr .gp{width:100%!important;max-width:none!important;margin:0!important;padding:1.4rem 1.3rem 1.5rem!important}
+body.mc .gx-pr .gp small{font-size:11.5px!important;letter-spacing:.22em!important}
+body.mc .gx-pr .gp h2{font-size:1.75rem!important;line-height:1.12!important;margin:.45rem 0 .5rem!important}
+body.mc .gx-pr .gp p{font-size:14.5px!important;line-height:1.55!important;margin:0 0 1.1rem!important}
+body.mc .gx-pr .gp .btn{padding:.95rem 1.6rem!important;font-size:12.5px!important}
+}

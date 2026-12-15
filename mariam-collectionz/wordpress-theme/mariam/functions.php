@@ -87,7 +87,7 @@ function mc_page_banner() {
     elseif (is_checkout()) { if (function_exists('mc_checkout_head')) mc_checkout_head(); }
     elseif (is_page()) { $m = ['about' => ['About Mariam Collectionzz', 'Our story', 'agbada-2.jpg', 'A women’s ready-to-wear label built on hand-woven aso-oke, since 2017.'], 'categories' => ['Shop by category', 'Categories', 'leaf-kaftan.jpg', 'Kaftans, sets and occasion wear. Pick a category to see every piece.'], 'contact' => ['Contact us', 'We’d love to hear from you', 'gown-close.jpg', 'Questions, custom orders, or help choosing a size. Call or send an enquiry.'], 'shop-the-looks' => ['Shop the Looks', 'See it styled', 'leaf-kaftan.jpg', 'Explore each outfit, tap the details, then add it to your bag.'], 'size-guide' => ['Size guide', 'Find your fit', 'blue-overall-2.jpg', 'Measure once, order with confidence.'], 'shipping-returns' => ['Shipping & returns', 'Nationwide and international', 'gold-kaftan-2.jpg', 'Delivery across Nigeria, the UK and the US. Free delivery in Nigeria on orders over ₦300,000.']][get_post_field('post_name')] ?? [get_the_title(), 'Mariam Collectionzz', 'agbada-2.jpg', '']; mc_banner($m[0], $m[1], $m[2], $m[3], 'center 30%'); }
 }
-function mc_promo($title, $text, $btn, $url, $img = '', $bg = 'stripe-kaftan.jpg', $cut = 'cut-gown.webp', $dance = false) {
+function mc_promo($title, $text, $btn, $url, $img = '', $bg = 'stripe-kaftan.jpg', $cut = '', $dance = false) {
     $dz = '';
     if ($dance) { $list = []; foreach (['cut-gown.webp','cut-pink-fringe.webp','cut-gold-kaftan.webp','cut-stripe-kaftan.webp','cut-hijab-set.webp','cut-leaf-kaftan.webp'] as $x) $list[] = mc_img($x); $dz = ' data-cuts="' . esc_attr(implode('|', $list)) . '"'; }
     $vid = $dance ? get_option('mc_promo_video', '') : '';
