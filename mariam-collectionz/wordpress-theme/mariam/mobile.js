@@ -69,3 +69,8 @@
     b.addEventListener('click', function () { r.scrollBy({ left: (+b.dataset.d) * r.clientWidth * .75, behavior: 'smooth' }); });
   });
 })();
+/* How ordering works: reveal steps on scroll (phone) */
+(function(){var L=document.querySelectorAll('.mc-how ol.mc-flow>li');if(!L.length||!('IntersectionObserver' in window)||!matchMedia('(max-width:700px)').matches)return;
+document.documentElement.classList.add('flow-js');
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}})},{rootMargin:'0px 0px -22% 0px'});
+L.forEach(function(li){o.observe(li)})})();

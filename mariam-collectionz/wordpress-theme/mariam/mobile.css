@@ -400,3 +400,12 @@ body.mc .mc-tb2 .wrap>ul>li>span{grid-column:2;align-self:start;margin-top:.15re
 }
 /* hero + banner figures closer on phone */
 @media(max-width:700px){body.mc .rw .rw-row figure{margin:0 -5.5%!important}}
+/* How ordering works: scroll animation (phone) */
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+html.flow-js body.mc .mc-how ol.mc-flow>li>b,html.flow-js body.mc .mc-how ol.mc-flow>li>span{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.flow-js body.mc .mc-how ol.mc-flow>li>span{transition-delay:.12s}
+html.flow-js body.mc .mc-how ol.mc-flow>li em{transform:scale(.6);opacity:0;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .4s,background .5s .3s,color .5s .3s}
+html.flow-js body.mc .mc-how ol.mc-flow>li::before{transform:scaleY(0);transform-origin:top;transition:transform 1.1s ease .35s}
+html.flow-js body.mc .mc-how ol.mc-flow>li.on>b,html.flow-js body.mc .mc-how ol.mc-flow>li.on>span{opacity:1;transform:none}
+html.flow-js body.mc .mc-how ol.mc-flow>li.on em{transform:scale(1);opacity:1;background:var(--plum)!important;color:var(--gold)!important}
+html.flow-js body.mc .mc-how ol.mc-flow>li.on::before{transform:scaleY(1)}}
