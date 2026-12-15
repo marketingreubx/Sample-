@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-<meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3f1c2e">
+<meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3f1c2e"><style>html{background:#3f1c2e}</style>
 <link rel="icon" href="<?php echo esc_url(mc_img('mark.png')); ?>">
 <?php wp_head(); ?>
 </head>
