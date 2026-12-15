@@ -300,3 +300,16 @@ body.mc .mc-how ol.mc-flow>li span{display:block;margin-top:.35rem;font-size:15p
 }
 /* no floating call button */
 body.mc .callfab{display:none!important}
+/* trust strip: light, smaller */
+body.mc .mc-tb2{background:#f6efe9!important;border-top:1px solid rgba(97,47,70,.1)!important;border-bottom:1px solid rgba(97,47,70,.1)!important}
+body.mc .mc-tb2 b{color:var(--plum-d)!important}
+body.mc .mc-tb2 li span,body.mc .mc-tb2 li a{color:rgba(63,28,46,.65)!important}
+body.mc .mc-tb2 li:nth-child(n){border-color:rgba(97,47,70,.12)!important}
+@media(max-width:700px){
+body.mc .mc-tb2{padding:1.1rem 0!important}
+body.mc .mc-tb2 .wrap>ul>li:nth-child(n){width:auto;min-width:150px;white-space:nowrap;padding:.2rem 1.3rem!important}
+body.mc .mc-tb2 .wrap>ul>li:nth-child(n)::before{width:34px;height:34px;margin:0 auto .5rem!important;-webkit-mask-size:17px;mask-size:17px}
+body.mc .mc-tb2 .wrap>ul>li:nth-child(n)::after{width:34px;height:34px;margin-left:-17px;top:.2rem}
+body.mc .mc-tb2 .wrap>ul>li b{font-size:14px!important}
+body.mc .mc-tb2 .wrap>ul>li>span,body.mc .mc-tb2 .wrap>ul>li span a{font-size:12px!important;margin-top:.15rem!important}
+}
