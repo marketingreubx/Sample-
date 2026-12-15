@@ -66,7 +66,7 @@ row.innerHTML=L.map((l,i)=>`<figure data-i="${i}"><img src="${l.hero}" alt="${l.
 th.innerHTML=L.map((l,i)=>`<button data-t="${i}" aria-label="${l.tag}"><img src="${l.hero}" alt=""></button>`).join('');
 let cur=Math.min(3,L.length-1),timer,user=false;
 const url=i=>MC.looksUrl+'?look='+i;
-function center(){const f=row.children[cur];if(!f)return;const cx=sec.clientWidth>1000?sec.clientWidth*.69:sec.clientWidth<=700?sec.clientWidth*.76:sec.clientWidth/2;row.style.transform=`translateX(${cx-(f.offsetLeft+f.offsetWidth/2)}px)`}
+function center(){const f=row.children[cur];if(!f)return;const cx=sec.clientWidth>1000?sec.clientWidth*.69:sec.clientWidth<=700?sec.clientWidth/2:sec.clientWidth/2;row.style.transform=`translateX(${cx-(f.offsetLeft+f.offsetWidth/2)}px)`}
 function go(i){cur=(i+L.length)%L.length;const l=L[cur];sec.style.setProperty('--bg',l.bg);gh.textContent=l.word;
  [...row.children].forEach((f,k)=>{const d=Math.abs(k-cur);f.className=d===0?'sel':d===1?'n1':d===2?'n2':'far'});
  [...th.children].forEach((b,k)=>b.classList.toggle('on',k===cur));
