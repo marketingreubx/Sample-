@@ -21,7 +21,7 @@ $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date'
 <a class="cat2-t" href="<?php echo esc_url($u); ?>"><div class="cat2-im"><?php echo wp_get_attachment_image(get_post_thumbnail_id($c[2]), 'large', false, ['loading'=>'lazy','alt'=>esc_attr($c[1])]); ?></div><div class="cat2-c"><div><b><?php echo esc_html($c[1]); ?></b><span><?php echo esc_html($c[3]); ?> · <?php echo $n; ?> pieces</span></div><i aria-hidden="true"></i></div></a>
 <?php endforeach; ?>
 </div></div></section>
-<?php mc_promo('Made to order, made for you','Occasion wear and custom fits, ready to order online and delivered to your door.','Shop now',wc_get_page_permalink('shop'),'gown-close.jpg','stripe-kaftan.jpg','cut-gown.webp'); ?>
+<?php mc_promo('Made to order, made for you','Occasion wear and custom fits, ready to order online and delivered to your door.','Shop now',wc_get_page_permalink('shop'),'gown-close.jpg','stripe-kaftan.jpg',''); ?>
 </div>
 <div class="pan pan-cream" data-z="4">
 <?php mc_bestsellers(); ?>
