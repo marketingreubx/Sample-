@@ -85,3 +85,21 @@ body.mc .trust{grid-template-columns:1fr 1fr!important;row-gap:1.3rem!important}
 body.mc .trust>div{border:0!important}
 }
 @media(max-width:1000px){body.mc .mchips{margin-top:1.4rem;margin-bottom:0}body.mc .mchips+.shopbar{margin-top:1rem!important}}
+
+/* phones: second pass */
+@media(max-width:700px){
+/* trust strip 2 x 2 */
+body.mc .mc-tb2 ul{grid-template-columns:1fr 1fr!important;row-gap:1.4rem!important;column-gap:0!important}
+body.mc .mc-tb2 li{border:0!important;padding:0 .6rem!important}
+/* services: one clean column */
+body.mc .svc{grid-template-columns:1fr!important;gap:.7rem!important}
+body.mc .svc>div{text-align:left!important;align-items:flex-start!important;padding:1.1rem 1.2rem!important}
+/* reviews: one swipeable row, no ticker */
+body.mc .rv-m{overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask-image:none!important;mask-image:none!important;padding:0 7%!important}
+body.mc .rv-m::-webkit-scrollbar{display:none}
+body.mc .rv-t{animation:none!important;transform:none!important;width:max-content!important;gap:12px!important}
+body.mc .rv-t.rev,body.mc .rv-t .rv[aria-hidden="true"]{display:none!important}
+body.mc .rv-t .rv{width:80vw!important;scroll-snap-align:center}
+/* chat button tucks away while scrolling down */
+body.mc.mdown #mcai .mcai-fab{transform:translateY(calc(100% + 100px))!important}
+}

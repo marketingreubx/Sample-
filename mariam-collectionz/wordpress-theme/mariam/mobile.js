@@ -47,3 +47,16 @@
   var chip = document.querySelector('.mchips .on');
   if (chip && chip.parentNode.scrollTo) chip.parentNode.scrollTo({ left: chip.offsetLeft - 16 });
 })();
+
+/* hide the chat button while scrolling down, bring it back on scroll up */
+(function () {
+  var y = scrollY, t = 0;
+  addEventListener('scroll', function () {
+    if (t) return;
+    t = requestAnimationFrame(function () {
+      var d = scrollY - y;
+      if (Math.abs(d) > 12) { document.body.classList.toggle('mdown', d > 0 && scrollY > 300 && !document.body.classList.contains('mcai-open')); y = scrollY; }
+      t = 0;
+    });
+  }, { passive: true });
+})();
