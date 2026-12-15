@@ -6,7 +6,7 @@
 </div></div></section><?php endif; ?>
 <?php if (!defined('ABSPATH')) exit; $shop = wc_get_page_permalink('shop'); ?>
 <footer><div class="wrap"><div class="fg">
- <div><img src="<?php echo esc_url(mc_img('logo.png')); ?>" alt="Mariam Collectionzz"><p>Luxury ready-to-wear for women, hand-finished in small batches. Est. 2017.</p></div>
+ <div class="fbrand"><img src="<?php echo esc_url(mc_img('logo-white.png')); ?>" alt="Mariam Collectionzz"><p>Luxury ready-to-wear for women, hand-finished in small batches. Est. 2017.</p><div class="fbtn"><a href="tel:+234<?php echo ltrim(MC_PHONE, '0'); ?>">Call <?php echo MC_PHONE; ?></a><a href="mailto:hello@mariamcollectionz.com">Email us</a></div></div>
  <div><h4>Shop</h4><ul><li><a href="<?php echo esc_url($shop); ?>">New In</a></li><?php foreach (['kaftans' => 'Kaftans', 'sets' => 'Sets', 'occasion' => 'Occasion'] as $s => $l) { $u = get_term_link($s, 'product_cat'); if (!is_wp_error($u)) echo '<li><a href="' . esc_url($u) . '">' . $l . '</a></li>'; } ?></ul></div>
  <div><h4>Account</h4><ul><li><a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>">Sign in</a></li><li><a href="<?php echo esc_url(wc_get_account_endpoint_url('orders')); ?>">My orders</a></li><li><a href="<?php echo esc_url(wc_get_account_endpoint_url('wishlist')); ?>">Wishlist</a></li></ul></div>
  <div><h4>Help</h4><ul><li><a href="<?php echo esc_url(home_url('/shipping-returns/')); ?>">Shipping &amp; returns</a></li><li><a href="<?php echo esc_url(home_url('/about/')); ?>">About us</a></li><li><a href="<?php echo esc_url(home_url('/size-guide/')); ?>">Size guide</a></li><li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></li></ul></div>
