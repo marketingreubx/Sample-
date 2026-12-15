@@ -259,3 +259,16 @@ body.mc .mft-links>*{grid-column:auto!important}
 body.mc .mft-links a,body.mc .mft-links span{font-size:15px!important;letter-spacing:0!important;white-space:normal!important}
 .mft-wm{background:linear-gradient(180deg,rgba(201,162,50,.34),rgba(201,162,50,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent!important;margin:0!important}
 .mft-copy{border-top:0!important}
+/* trust strip: compact list on phone */
+@media(max-width:700px){
+body.mc .mc-tb2{padding:1.2rem 0!important}
+body.mc .mc-tb2 ul{grid-template-columns:1fr!important;gap:0!important}
+body.mc .mc-tb2 li{display:grid!important;grid-template-columns:54px 1fr;column-gap:1.1rem;align-items:center;text-align:left!important;padding:1.05rem .3rem!important;border:0!important;border-bottom:1px solid rgba(250,246,241,.12)!important}
+body.mc .mc-tb2 li:nth-child(n){border-right:0!important}
+body.mc .mc-tb2 li:nth-child(n):last-child{border-bottom:0!important}
+body.mc .mc-tb2 li::before{grid-row:1/3;margin:0!important;width:54px;height:54px;-webkit-mask-size:26px;mask-size:26px}
+body.mc .mc-tb2 li::after{top:50%;left:.3rem;margin:-27px 0 0;width:54px;height:54px}
+body.mc .mc-tb2 b{grid-column:2;align-self:end;font-size:18px!important}
+body.mc .mc-tb2 li>span{grid-column:2;align-self:start;margin-top:.2rem!important;font-size:14px!important}
+body.mc .mc-tb2 li span a{display:inline!important;margin:0!important;font-size:14px!important}
+}
