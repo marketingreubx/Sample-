@@ -1,0 +1,80 @@
+/* Mariam Collectionzz customer dashboard */
+.woocommerce-account .woocommerce-MyAccount-navigation{background:#fff;border:1px solid var(--line);padding:.8rem;box-shadow:0 18px 40px -32px rgba(63,28,46,.35)}
+.woocommerce-account .woocommerce-MyAccount-navigation ul{margin:0;padding:0}
+.woocommerce-account .woocommerce-MyAccount-navigation li a{display:flex;align-items:center;gap:.75rem;padding:.78rem .9rem;color:var(--ink);font-weight:500;position:relative}
+.woocommerce-account .woocommerce-MyAccount-navigation li a svg{flex:none;color:var(--plum);opacity:.85}
+.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a{background:var(--plum);color:#fff}
+.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a svg{color:var(--gold);opacity:1}
+.woocommerce-account .woocommerce-MyAccount-navigation li.mcc-ep-customer-logout{border-top:1px solid var(--line);margin-top:.4rem;padding-top:.4rem}
+.mcc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:auto;vertical-align:middle}
+.mcc-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:1.6rem;align-items:center;background:linear-gradient(135deg,#612f46 0%,#3f1c2e 100%);color:#fff;border-radius:var(--r);padding:2rem 2.1rem;position:relative;overflow:hidden}
+.mcc-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(201,162,50,.35)}
+.mcc-hero h2{color:#fff;font-size:2.3rem;margin:.1rem 0 .35rem}.mcc-hero p{color:#ecdce3;margin:0}
+.mcc-eye{font-size:.72rem!important;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)!important;font-weight:600}
+.mcc-stats{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;position:relative;z-index:1}
+.mcc-stats>*{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.8rem 1rem;color:#fff;text-decoration:none}
+.mcc-stats a:hover{background:rgba(255,255,255,.14)}
+.mcc-stats b{display:block;font-family:"Red Hat Text",sans-serif;font-weight:600;font-size:1.45rem;line-height:1.15;white-space:nowrap}.mcc-stats small{color:#e3cfd8;font-size:.78rem}
+.mcc-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1rem 0 1.4rem}
+.mcc-quick a{display:flex;align-items:center;gap:.6rem;background:var(--cream);border-radius:14px;padding:.85rem 1rem;font-weight:600;font-size:.9rem;color:var(--ink)}
+.mcc-quick a:hover{background:#f3e6ea}.mcc-quick svg{color:var(--plum);flex:none}
+.mcc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.mcc-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.4rem 1.5rem}
+.mcc-wide{grid-column:1/-1}
+.mcc-ch{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.8rem}.mcc-ch h3{font-size:1.4rem;margin:0}
+.mcc-link{font-weight:600;font-size:.88rem;color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+.mcc-muted{color:var(--grey);font-size:.92rem;margin:0 0 1rem}
+.mcc-ord{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.mcc-oi{display:flex;gap:.7rem;align-items:center;flex:1;min-width:180px}.mcc-oi img{width:52px;height:66px;object-fit:cover;border-radius:10px}
+.mcc-oi b{display:block;font-weight:600;font-size:.92rem}.mcc-oi small,.mcc-ot small{color:var(--grey);font-size:.8rem}
+.mcc-ot{text-align:right;margin-left:auto}.mcc-ot b{display:block;font-size:1.1rem}
+.mcc-meas{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:.8rem}
+.mcc-meas span{background:var(--cream);border-radius:12px;padding:.6rem .7rem}.mcc-meas small{display:block;color:var(--grey);font-size:.72rem}.mcc-meas b{font-size:.98rem}
+.mcc-last{background:var(--cream);border-radius:12px;padding:.8rem 1rem;margin:0;font-size:.92rem}.mcc-last small{display:block;color:var(--grey);font-size:.75rem;margin-bottom:.2rem}
+.mcc-wishrow{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.mcc-wishrow a{color:var(--ink)}.mcc-wishrow img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;margin-bottom:.4rem}
+.mcc-wishrow b{display:block;font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcc-wishrow small{font-size:.85rem;color:var(--plum)}
+.mcc-help{margin-top:1.2rem;text-align:center;color:var(--grey);font-size:.92rem}
+.mcc-head h2{font-size:2rem;margin:0 0 .3rem}
+.mcc-form .mcc-unit{display:flex;gap:1.2rem;margin-bottom:1rem}.mcc-unit label{display:flex;gap:.4rem;align-items:center;font-weight:600}
+.mcc-unit input{accent-color:var(--plum)}
+.mcc-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.mcc-fields label,.mcc-full{display:flex;flex-direction:column;gap:.3rem}
+.mcc-fields span,.mcc-full span{font-weight:600;font-size:.88rem}.mcc-fields small{color:var(--grey);font-size:.74rem}
+.mcc-form input:not([type=radio]),.mcc-form textarea,.mcc-send textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;font:inherit;background:#fff}
+.mcc-form input:focus,.mcc-form textarea:focus,.mcc-send textarea:focus{outline:2px solid var(--plum);outline-offset:0;border-color:transparent}
+.mcc-full{margin-top:1rem}.mcc-actions{display:flex;align-items:center;gap:1rem;margin-top:1.2rem;flex-wrap:wrap}.mcc-saved{color:var(--grey);font-size:.88rem}
+.mcc-tip{margin-top:1rem;background:var(--cream);border:0}.mcc-tip h3{font-size:1.2rem;margin:0 0 .3rem}.mcc-tip p{margin:0;color:var(--grey);font-size:.92rem}
+.mcc-chat{padding:0;overflow:hidden}
+.mcc-thread{display:flex;flex-direction:column;gap:.7rem;padding:1.3rem;max-height:460px;min-height:220px;overflow:auto;background:#fcfaf8}
+.mcc-empty{margin:auto;text-align:center}
+.mcc-msg{max-width:78%;padding:.7rem 1rem;border-radius:16px;background:#fff;border:1px solid var(--line)}.mcc-msg p{margin:0}.mcc-msg small{display:block;font-size:.72rem;color:var(--grey);margin-top:.2rem}
+.mcc-msg.me{align-self:flex-end;background:var(--plum);border-color:var(--plum);color:#fff}.mcc-msg.me small{color:#ecdce3}
+.mcc-send{display:flex;gap:.7rem;align-items:flex-end;padding:1rem;border-top:1px solid var(--line)}.mcc-send .btn{flex:none}
+@media(max-width:900px){
+ .woocommerce-account .woocommerce-MyAccount-navigation{padding:.5rem;overflow-x:auto;scrollbar-width:none}
+ .woocommerce-account .woocommerce-MyAccount-navigation::-webkit-scrollbar{display:none}
+ .woocommerce-account .woocommerce-MyAccount-navigation ul{display:flex;gap:.3rem;width:max-content}
+ .woocommerce-account .woocommerce-MyAccount-navigation li a{padding:.6rem .8rem;font-size:.84rem;white-space:nowrap;gap:.45rem}
+ .woocommerce-account .woocommerce-MyAccount-navigation li.mcc-ep-customer-logout{border:0;margin:0;padding:0}
+ .mcc-hero{grid-template-columns:1fr;padding:1.5rem 1.3rem;gap:1.1rem}.mcc-hero h2{font-size:1.9rem}
+ .mcc-quick{grid-template-columns:1fr 1fr}.mcc-grid{grid-template-columns:1fr}
+ .mcc-meas{grid-template-columns:1fr 1fr}.mcc-wishrow{grid-template-columns:1fr 1fr}.mcc-fields{grid-template-columns:1fr 1fr}
+ .mcc-card{padding:1.1rem}.mcc-msg{max-width:88%}
+}
+
+/* v46 full width on account pages */
+.woocommerce-account.logged-in .entry{max-width:none!important;color:inherit}
+/* v47 dashboard additions */
+.mcc-hero .mcc-logo{display:block;width:150px;max-width:46%;height:auto;margin:0 0 1rem}
+.mcc-hist{display:flex;flex-direction:column}
+.mcc-hist a{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.mcc-hist a:last-child{border-bottom:0}.mcc-hist a:hover b:first-child{color:var(--plum)}
+.mcc-hist span b{display:block;font-weight:600}.mcc-hist small{color:var(--grey);font-size:.8rem}
+.mcc-st{font-style:normal;font-size:.75rem;font-weight:600;padding:.25rem .65rem;border-radius:99px;background:var(--cream);color:var(--plum);white-space:nowrap}
+.mcc-st.st-completed{background:#612f46;color:#fff}.mcc-st.st-shipped,.mcc-st.st-processing{background:#f6edd3;color:#7a5f12}.mcc-st.st-cancelled,.mcc-st.st-refunded,.mcc-st.st-failed{background:#f1e6ea;color:#8a6a76}
+.mcc-sizec .mcc-ch{margin-bottom:.3rem}
+.mcc-size{display:flex;align-items:center;gap:1rem;margin:0}
+.mcc-size b{font-family:"Red Hat Text",sans-serif;font-size:1.5rem;font-weight:600;min-width:3.2rem;height:3.2rem;padding:0 .6rem;display:grid;place-items:center;border-radius:50%;background:var(--plum);color:#fff}
+.mcc-size small{color:var(--grey);font-size:.9rem}
+@media(max-width:700px){.mcc-hero .mcc-logo{width:120px}.mcc-hist a{grid-template-columns:1fr auto}.mcc-hist a>b{grid-column:2;grid-row:1}.mcc-hist .mcc-st{grid-column:1;justify-self:start}}

@@ -52,7 +52,7 @@ function mc_add() {
     if (!$p || !$p->is_purchasable() || !$p->is_in_stock()) wp_send_json_error('Sorry, this piece is sold out.');
     if (!in_array($_REQUEST['mc_size'], mc_sizes($id), true)) wp_send_json_error('Please choose a size.');
     if (!WC()->cart->add_to_cart($id, 1)) wp_send_json_error('Could not add to bag.');
-    wp_send_json_success(['count' => WC()->cart->get_cart_contents_count(), 'cart' => wc_get_cart_url()]);
+    wp_send_json_success(['count' => WC()->cart->get_cart_contents_count(), 'cart' => wc_get_cart_url(), 'checkout' => wc_get_checkout_url()]);
 }
 add_filter('woocommerce_add_to_cart_fragments', function ($f) { $n = WC()->cart->get_cart_contents_count(); $f['b.mc-cart-n'] = '<b class="mc-cart-n" data-n="' . $n . '">' . $n . '</b>'; return $f; });
 
@@ -74,9 +74,21 @@ function mc_looks() {
     foreach ($L as $idx => [$slug, $img, $word, $bg, $tag, $hs]) {
         $post = get_page_by_path($slug, OBJECT, 'product'); if (!$post) continue; [$bx, $by, $bw, $bh] = $bb[$img]; $hs = array_map(fn($h) => [round($bx + $h[0] * $bw, 3), round($by + $h[1] * $bh, 3), $h[2]], $hs);
         $p = wc_get_product($post->ID); if (!$p) continue;
-        $out[] = ['id' => $p->get_id(), 'name' => $p->get_name(), 'sub' => get_post_meta($p->get_id(), '_mc_subtitle', true), 'price' => wp_strip_all_tags(wc_price($p->get_price())),
+        $out[] = ['id' => $p->get_id(), 'name' => $p->get_name(), 'sub' => get_post_meta($p->get_id(), '_mc_subtitle', true), 'price' => wc_price($p->get_price()),
             'in' => $p->is_in_stock(), 'sizes' => mc_sizes($p->get_id()), 'thumb' => get_the_post_thumbnail_url($p->get_id(), 'medium_large'), 'url' => get_permalink($p->get_id()),
             'img' => mc_img($img . '.jpg'), 'hero' => mc_img('hero-' . $img . '.webp'), 'idx' => count($out), 'word' => $word, 'bg' => $bg, 'tag' => $tag, 'hs' => $hs];
+    }
+    /* extra looks: the newer pieces, shown only in Shop the Looks (not the home runway) */
+    $bgs = ['#efe6e9','#e9ecef','#f1ebe3','#e8eee9','#eee8f1'];
+    $ids = get_posts(['post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => -1, 'post__in' => range(90, 196), 'orderby' => 'ID', 'order' => 'DESC', 'fields' => 'ids']);
+    foreach ($ids as $k => $pid) {
+        $p = wc_get_product($pid); $im = get_the_post_thumbnail_url($pid, 'large'); if (!$p || !$im) continue;
+        $sub = (string) get_post_meta($pid, '_mc_subtitle', true);
+        $det = array_values(array_filter(array_map(fn($s) => ucfirst(trim($s)), preg_split('/,|&/', $sub))));
+        $nm = preg_replace('/^The /', '', $p->get_name()); $w = strtolower(strtok($nm, ' '));
+        $out[] = ['id' => $pid, 'name' => $p->get_name(), 'sub' => $sub, 'price' => wc_price($p->get_price()), 'in' => $p->is_in_stock(), 'sizes' => mc_sizes($pid),
+            'thumb' => $im, 'url' => get_permalink($pid), 'img' => $im, 'hero' => $im, 'idx' => count($out), 'word' => $w, 'bg' => $bgs[$k % 5], 'tag' => $nm,
+            'hs' => array_map(fn($t) => [null, null, $t], $det), 'x' => 1];
     }
     return $out;
 }
@@ -126,7 +138,7 @@ function mc_setup_store() {
     update_option('woocommerce_review_rating_verification_required', 'yes'); update_option('woocommerce_enable_guest_checkout', 'yes');
     update_option('woocommerce_enable_myaccount_registration', 'yes'); update_option('woocommerce_calc_taxes', 'no'); update_option('woocommerce_manage_stock', 'yes');
     update_option('woocommerce_allowed_countries', 'specific'); update_option('woocommerce_specific_allowed_countries', ['NG']);
-    update_option('woocommerce_store_address', 'Lagos'); update_option('woocommerce_store_city', 'Lagos'); update_option('woocommerce_email_from_name', 'Mariam Collectionz');
+    update_option('woocommerce_store_address', 'Lagos'); update_option('woocommerce_store_city', 'Lagos'); update_option('woocommerce_email_from_name', 'Mariam Collectionzz');
     $zones = WC_Shipping_Zones::get_zones(); foreach ($zones as $z) { (new WC_Shipping_Zone($z['id']))->delete(); }
     $lag = new WC_Shipping_Zone(); $lag->set_zone_name('Lagos'); $lag->set_zone_order(1); $lag->save(); $lag->add_location('NG:LA', 'state'); $lag->save();
     $iid = $lag->add_shipping_method('flat_rate'); $m = WC_Shipping_Zones::get_shipping_method($iid); $m->init_instance_settings(); $m->update_option('title', 'Lagos delivery'); $m->update_option('cost', '3500');
@@ -137,13 +149,12 @@ function mc_setup_store() {
     $b = get_option('woocommerce_bacs_settings', []); $b['enabled'] = 'yes'; $b['title'] = 'Bank transfer'; $b['description'] = 'Transfer to our account; we ship once payment is confirmed. Call ' . MC_PHONE . ' with questions.'; update_option('woocommerce_bacs_settings', $b);
 }
 
-add_filter('woocommerce_package_rates', function ($rates) {
-    $free = array_filter($rates, fn($r) => $r->method_id === 'free_shipping');
-    return $free ? $free : $rates;
-}, 100);
 
 /* cart: free-delivery progress */
 add_action('woocommerce_before_cart_table', function () {
     $min = 300000; $t = WC()->cart->get_subtotal(); $left = max(0, $min - $t); $pct = min(100, round($t / $min * 100));
     echo '<div class="fdp"><div>' . ($left > 0 ? 'You’re <b>' . wc_price($left) . '</b> away from free delivery.' : '<b>You’ve unlocked free delivery.</b>') . '</div><i><u style="width:' . $pct . '%"></u></i></div>';
 });
+
+/* v47 Shop now on a product page goes straight to checkout */
+add_filter('woocommerce_add_to_cart_redirect', function ($url) { return wp_doing_ajax() ? $url : wc_get_checkout_url(); }, 99);

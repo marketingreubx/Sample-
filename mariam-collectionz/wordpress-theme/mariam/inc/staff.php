@@ -21,7 +21,7 @@ function mc_portal_page() {
     $rev = array_sum(array_map(fn($o) => (float) $o->get_total(), $today));
     $recent = wc_get_orders(['limit' => 10]);
     $low = wc_get_products(['limit' => -1, 'status' => 'publish', 'manage_stock' => true, 'stock_quantity' => 2, 'stock_status' => 'instock']);
-    echo '<div class="wrap mc-p"><h1>Mariam Collectionz — Staff Portal</h1><div class="mc-cards">';
+    echo '<div class="wrap mc-p"><h1>Mariam Collectionzz — Staff Portal</h1><div class="mc-cards">';
     printf('<div><small>Awaiting payment</small><b>%d</b></div><div><small>To ship (paid)</small><b>%d</b></div><div><small>Shipped</small><b>%d</b></div><div><small>Revenue today</small><b>%s</b></div>', $c['pending'] + $c['on-hold'], $c['processing'], $c['shipped'], wc_price($rev));
     echo '</div><p><a class="button button-primary" href="' . esc_url(admin_url('edit.php?post_type=shop_order')) . '">All orders</a> <a class="button" href="' . esc_url(admin_url('edit.php?post_type=product')) . '">Products &amp; stock</a> <a class="button" href="' . esc_url(admin_url('edit-comments.php?comment_type=review')) . '">Reviews</a></p>';
     echo '<div class="mc-box"><h2>Recent orders</h2><table class="widefat striped"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>';
