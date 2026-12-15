@@ -272,3 +272,15 @@ body.mc .mc-tb2 b{grid-column:2;align-self:end;font-size:18px!important}
 body.mc .mc-tb2 li>span{grid-column:2;align-self:start;margin-top:.2rem!important;font-size:14px!important}
 body.mc .mc-tb2 li span a{display:inline!important;margin:0!important;font-size:14px!important}
 }
+/* hero text: refined on phone */
+@media(max-width:700px){
+body.mc .rw .rw-text{padding:2.1rem 6% 0!important}
+body.mc .rw .rw-text::before{content:"Est. 2017 \00B7  Lagos";display:block;padding-left:40px;margin-bottom:1.1rem;background:linear-gradient(var(--plum),var(--plum)) left center/28px 1px no-repeat;font:500 11.5px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--plum)}
+body.mc .rw .rw-text h1{font-size:clamp(2.5rem,11.2vw,2.95rem)!important;line-height:1.02!important;letter-spacing:-.01em!important;margin:0 0 1rem!important}
+body.mc .rw .rw-text .h1b{display:block;margin-top:.08em;color:var(--plum)!important}
+body.mc .rw .rw-text p{font-size:15px!important;line-height:1.6!important;color:rgba(43,26,34,.72)!important;max-width:21rem!important;margin:0 0 1.5rem!important}
+body.mc .rw .rw-b{display:grid!important;grid-template-columns:1fr 1fr;gap:.6rem!important;align-items:stretch}
+body.mc .rw .rw-b .btn,body.mc .rw .rw-b .rw-l{display:flex!important;align-items:center;justify-content:center;height:52px!important;min-height:52px!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:0 .8rem!important;border-radius:999px!important;font:500 12px/1 var(--sans)!important;letter-spacing:.14em!important;text-transform:uppercase;text-decoration:none!important;white-space:nowrap}
+body.mc .rw .rw-b .btn{background:var(--plum-d)!important;border:1px solid var(--plum-d)!important;color:#faf6f1!important}
+body.mc .rw .rw-b .rw-l{background:transparent!important;border:1px solid rgba(63,28,46,.35)!important;color:var(--plum-d)!important}
+}
