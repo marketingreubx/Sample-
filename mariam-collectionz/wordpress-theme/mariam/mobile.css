@@ -422,3 +422,5 @@ html.flow-js body.mc .mc-how ol.mc-flow>li.on em{background:var(--gold)!importan
 @media(max-width:700px){body.mc .bs-h{display:flex!important;align-items:flex-end;justify-content:space-between;gap:1rem}
 body.mc .bs-h p{display:none}body.mc .bs-nav{margin:0 0 .35rem!important;flex:none}
 body.mc .bs-h h2{font-size:1.6rem!important;line-height:1.15!important;margin:0!important}body.mc .bs-h{margin-bottom:2rem!important}}
+/* closed drawers/overlay hidden so iPhone Safari keeps plum status bar */
+.drawer:not(.on),.ov:not(.on){visibility:hidden}.drawer.on,.ov.on{visibility:visible}
