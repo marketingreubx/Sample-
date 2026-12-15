@@ -259,17 +259,14 @@ body.mc .mft-links>*{grid-column:auto!important}
 body.mc .mft-links a,body.mc .mft-links span{font-size:15px!important;letter-spacing:0!important;white-space:normal!important}
 .mft-wm{background:linear-gradient(180deg,rgba(201,162,50,.34),rgba(201,162,50,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent!important;margin:0!important}
 .mft-copy{border-top:0!important}
-/* hero text: refined on phone */
+/* hero text: centred on phone */
 @media(max-width:700px){
-body.mc .rw .rw-text{padding:2.1rem 6% 0!important}
-body.mc .rw .rw-text::before{content:"Est. 2017 \00B7  Lagos";display:block;padding-left:40px;margin-bottom:1.1rem;background:linear-gradient(var(--plum),var(--plum)) left center/28px 1px no-repeat;font:500 11.5px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--plum)}
-body.mc .rw .rw-text h1{font-size:clamp(2.5rem,11.2vw,2.95rem)!important;line-height:1.02!important;letter-spacing:-.01em!important;margin:0 0 1rem!important}
-body.mc .rw .rw-text .h1b{display:block;margin-top:.08em;color:var(--plum)!important}
-body.mc .rw .rw-text p{font-size:15px!important;line-height:1.6!important;color:rgba(43,26,34,.72)!important;max-width:21rem!important;margin:0 0 1.5rem!important}
-body.mc .rw .rw-b{display:grid!important;grid-template-columns:1fr 1fr;gap:.6rem!important;align-items:stretch}
-body.mc .rw .rw-b .btn,body.mc .rw .rw-b .rw-l{display:flex!important;align-items:center;justify-content:center;height:52px!important;min-height:52px!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:0 .8rem!important;border-radius:999px!important;font:500 12px/1 var(--sans)!important;letter-spacing:.14em!important;text-transform:uppercase;text-decoration:none!important;white-space:nowrap}
-body.mc .rw .rw-b .btn{background:var(--plum-d)!important;border:1px solid var(--plum-d)!important;color:#faf6f1!important}
-body.mc .rw .rw-b .rw-l{background:transparent!important;border:1px solid rgba(63,28,46,.35)!important;color:var(--plum-d)!important}
+body.mc .rw .rw-text{padding:2.2rem 6% 0!important;text-align:center!important}
+body.mc .rw .rw-text h1{font-size:clamp(2.5rem,11.2vw,2.95rem)!important;line-height:1.04!important;letter-spacing:-.01em!important;margin:0 auto 1rem!important;text-align:center!important}
+body.mc .rw .rw-text .h1a,body.mc .rw .rw-text .h1b{display:block;text-align:center!important}
+body.mc .rw .rw-text .h1b{margin-top:.06em;color:var(--plum)!important;min-height:1.1em}
+body.mc .rw .rw-text p{font-size:15px!important;line-height:1.6!important;max-width:22rem!important;margin:0 auto 1.4rem!important;text-align:center!important;text-wrap:balance}
+body.mc .rw .rw-b{display:flex!important;justify-content:center!important;align-items:center;flex-wrap:wrap;gap:1.2rem!important}
 }
 /* simple drawer */
 #mdrawer .mdr-dd{border-bottom:1px solid #f1e9ec}
