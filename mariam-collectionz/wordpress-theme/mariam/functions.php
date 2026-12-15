@@ -12,6 +12,7 @@ require_once get_template_directory() . '/inc/client.php';
 require_once get_template_directory() . '/inc/pixel.php';
 require_once get_template_directory() . '/inc/checkout.php';
 require_once get_template_directory() . '/inc/mobile.php';
+require_once get_template_directory() . '/inc/bestsellers.php';
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag'); add_image_size('mc-card', 900, 1260, false); add_image_size('mc-big', 1400, 2000, false);

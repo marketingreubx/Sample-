@@ -24,7 +24,7 @@ $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date'
 <?php mc_promo('Made to order, made for you','Occasion wear and custom fits, ready to order online and delivered to your door.','Shop now',wc_get_page_permalink('shop'),'gown-close.jpg','stripe-kaftan.jpg','cut-gown.webp'); ?>
 </div>
 <div class="pan pan-cream" data-z="4">
-<?php mc_looks_section(); ?>
+<?php mc_bestsellers(); ?>
 </div>
 <div class="pan over" data-z="5">
 <?php /* how it works */ ?>

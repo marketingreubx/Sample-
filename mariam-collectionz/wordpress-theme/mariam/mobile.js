@@ -60,3 +60,11 @@
     });
   }, { passive: true });
 })();
+
+/* Best Sellers arrows */
+(function () {
+  var r = document.getElementById('bsRail'); if (!r) return;
+  document.querySelectorAll('.bs-ar').forEach(function (b) {
+    b.addEventListener('click', function () { r.scrollBy({ left: (+b.dataset.d) * r.clientWidth * .75, behavior: 'smooth' }); });
+  });
+})();
