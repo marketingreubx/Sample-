@@ -319,3 +319,33 @@ body.mc .pb2-m{height:min(118vw,500px)!important;margin-top:.6rem!important}
 body.mc .pb2-row figure.n2{opacity:.5}
 body.mc .pb2-row figure.far{opacity:0}
 }
+/* footer v3b: brand one side, links the other */
+body.mc footer.mft{text-align:left}
+.mft .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:4rem;align-items:start}
+.mft-logo{grid-column:1;margin:0!important}
+.mft-tag{grid-column:1;margin:1.3rem 0 0!important;max-width:24rem}
+.mft-soc{grid-column:1;justify-content:flex-start}
+.mft-cols{grid-column:2;grid-row:1/4;margin:0!important;max-width:none}
+.mft-cols>div{align-items:flex-start}
+.mft-copy{display:flex;justify-content:space-between;gap:1rem;padding-left:max(4%,calc((100vw - 1320px)/2));padding-right:max(4%,calc((100vw - 1320px)/2))}
+.mft-copy p+p{margin-top:0!important}
+@media(max-width:860px){
+.mft .wrap{grid-template-columns:1fr}
+.mft-cols{grid-column:1;grid-row:auto;margin-top:2.4rem!important}
+.mft-copy{flex-direction:column;align-items:flex-start;padding-left:6%;padding-right:6%}
+.mft-copy p+p{margin-top:.5rem!important}
+}
+/* reviews block runs straight into footer on phone */
+@media(max-width:700px){
+body.mc .prefoot{padding-bottom:0!important;margin-bottom:0!important}
+body.mc .prefoot .wrap{padding:0!important;max-width:none!important}
+body.mc .prefoot .gx-rv{border-radius:0!important;margin:0!important}
+}
+body.mc footer.mft>.wrap{padding-bottom:2.8rem!important}
+@media(max-width:700px){
+body.mc footer.mft>.wrap{padding-left:6%!important;padding-right:6%!important}
+body.mc section.prefoot{padding:0!important}
+body.mc section.prefoot>.wrap{padding:0!important;margin:0!important;width:100%!important;max-width:none!important}
+body.mc section.prefoot .gx.gx-rv{border-radius:0!important;margin:0!important;width:100%!important;max-width:none!important}
+}
+@media(max-width:700px){body.mc .mft-copy{padding-left:9.5%!important;padding-right:9.5%!important}}
