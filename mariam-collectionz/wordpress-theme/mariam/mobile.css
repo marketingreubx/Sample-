@@ -218,47 +218,27 @@ body.mc #mbuyBtn{font-size:12.5px!important}
 @media(max-width:700px){body.mc #new .grid>.card,body.mc.single-product main .grid>.card,body.mc .bs-rail .card{max-width:none!important;width:auto!important;flex:none!important;min-width:0!important}}
 @media(max-width:700px){body.mc #new .grid,body.mc.single-product main .grid,body.mc .bs-rail{margin-left:-3.5vw!important;margin-right:-3.5vw!important;padding-left:3.5vw!important;padding-right:3.5vw!important;scroll-padding-inline:3.5vw!important}}
 
-/* ===== Footer v2 ===== */
+/* ===== Footer v3: centred ===== */
 html{background:var(--plum-d)}
 body.mc{padding-bottom:0!important}
-body.mc footer.mft{background:var(--plum-d)!important;color:rgba(250,246,241,.72)!important;padding:clamp(3.2rem,6vw,5rem) 0 0!important;margin:0!important;border:0!important;overflow:hidden;position:relative}
-.mft .wrap{position:relative;z-index:1}
-.mft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding-bottom:clamp(2rem,4vw,3rem);border-bottom:1px solid rgba(250,246,241,.14)}
-.mft-brand img{width:170px!important;height:auto!important;max-width:none!important;display:block}
-.mft-brand p{margin-top:1rem!important;max-width:22rem;color:rgba(250,246,241,.7)!important;font-size:15px!important;line-height:1.6!important}
-.mft-cta{max-width:27rem;text-align:right}
-.mft-cta small{display:block;color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.5rem}
-.mft-cta b{display:block;font:400 clamp(1.35rem,2.2vw,1.75rem)/1.25 var(--serif);color:#faf6f1}
-.mft .fbtn{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;justify-content:flex-end}
-.mft .fbtn a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.4rem;border-radius:999px;border:1px solid rgba(201,162,50,.6);color:#fff!important;font:500 12.5px var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:.25s}
-.mft .fbtn a:first-child{background:var(--gold);border-color:var(--gold);color:var(--ink)!important}
-.mft .fbtn a:hover{transform:translateY(-2px)}
-.mft-links{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:clamp(2rem,4vw,3rem) 0}
-.mft-links h4{color:var(--gold)!important;font:500 12px var(--sans)!important;letter-spacing:.22em!important;text-transform:uppercase;margin:0 0 1rem!important}
-.mft-links ul{list-style:none;margin:0;padding:0}
-.mft-links li{margin:0!important}
-.mft-links a,.mft-links span{display:inline-block;padding:.38rem 0;color:rgba(250,246,241,.82)!important;font-size:15px!important;white-space:normal!important;overflow-wrap:anywhere}
-.mft-links span{color:rgba(250,246,241,.55)!important}
-.mft-links a:hover{color:#fff!important}
-.mft-meta{display:flex;flex-wrap:wrap;gap:.5rem;padding-bottom:clamp(1.5rem,3vw,2.2rem)}
-.mft-meta span{padding:.5rem .95rem;border:1px solid rgba(250,246,241,.16);border-radius:999px;font-size:12.5px;color:rgba(250,246,241,.7)}
-.mft-wm{font:400 clamp(6rem,24vw,24rem)/.78 var(--serif);color:rgba(201,162,50,.16);text-align:center;letter-spacing:-.02em;white-space:nowrap;margin:0 0 -.12em;user-select:none;pointer-events:none}
-.mft-copy{display:flex;justify-content:space-between;gap:1rem;padding:1.2rem 0 calc(1.2rem + env(safe-area-inset-bottom));border-top:1px solid rgba(250,246,241,.14);font-size:13px;color:rgba(250,246,241,.5);position:relative;z-index:1}
-@media(max-width:860px){
-.mft-top{flex-direction:column;align-items:center;text-align:center;gap:1.6rem}
-.mft-brand img{margin:0 auto}
-.mft-brand p{margin-left:auto!important;margin-right:auto!important}
-.mft-cta{text-align:center;padding:1.4rem 1.2rem;border-radius:20px;background:rgba(250,246,241,.05);border:1px solid rgba(250,246,241,.1);width:100%}
-.mft .fbtn{justify-content:center}
-.mft .fbtn a{flex:1 1 auto}
-.mft-links{grid-template-columns:1fr 1fr;gap:1.8rem 1.2rem}
-.mft-meta{justify-content:center}
-.mft-copy{flex-direction:column;align-items:center;text-align:center;gap:.2rem}
-}
-body.mc .mft-links>*{grid-column:auto!important}
-body.mc .mft-links a,body.mc .mft-links span{font-size:15px!important;letter-spacing:0!important;white-space:normal!important}
-.mft-wm{background:linear-gradient(180deg,rgba(201,162,50,.34),rgba(201,162,50,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent!important;margin:0!important}
-.mft-copy{border-top:0!important}
+body.mc footer.mft{background:var(--plum-d)!important;color:rgba(250,246,241,.75)!important;padding:clamp(3.2rem,6vw,4.5rem) 0 0!important;margin:0!important;border:0!important;text-align:center}
+.mft .wrap{display:flex;flex-direction:column;align-items:center}
+.mft-logo{width:190px!important;height:auto!important;max-width:none!important;display:block;margin:0 auto}
+.mft-tag{max-width:30rem;margin:1.6rem auto 0!important;font-size:16px!important;line-height:1.65!important;color:rgba(250,246,241,.75)!important}
+.mft-soc{display:flex;justify-content:center;gap:.8rem;margin:1.8rem 0 0}
+.mft-soc a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(250,246,241,.08);border:1px solid rgba(250,246,241,.2);color:#faf6f1!important;transition:.25s}
+.mft-soc a:hover{background:var(--gold);border-color:var(--gold);color:var(--plum-d)!important}
+.mft-soc svg{width:22px;height:22px}
+.mft-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;max-width:820px;margin:3rem auto 0;padding-bottom:2.6rem}
+.mft-cols>div{display:flex;flex-direction:column;align-items:center;grid-column:auto!important}
+.mft-cols h4{color:var(--gold)!important;font:600 13px var(--sans)!important;letter-spacing:.24em!important;text-transform:uppercase;margin:0 0 1.2rem!important}
+body.mc .mft-cols a{display:block;padding:.6rem 0;color:#faf6f1!important;font-size:16px!important;white-space:nowrap!important;letter-spacing:0!important}
+body.mc .mft-cols a:hover{color:var(--gold)!important}
+.mft-copy{border-top:1px solid rgba(250,246,241,.14);padding:1.6rem 1rem calc(1.6rem + env(safe-area-inset-bottom));text-align:center}
+.mft-copy p{margin:0!important;font-size:14px!important;color:rgba(250,246,241,.6)!important}
+.mft-copy p+p{margin-top:.6rem!important}
+body.mc .mft-copy a{color:rgba(250,246,241,.8)!important;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:420px){body.mc .mft-cols a{font-size:15px!important}.mft-cols{gap:.4rem}}
 /* hero text: centred on phone */
 @media(max-width:700px){
 body.mc .rw .rw-text{padding:2.2rem 6% 0!important;text-align:center!important}
