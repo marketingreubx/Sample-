@@ -109,7 +109,8 @@ addEventListener('resize',center);addEventListener('load',center);go(cur);auto()
 
 // v17 currency switcher (display only; checkout is paid in naira)
 (()=>{const R=(window.MCFX&&MCFX.rates)||{},S={NGN:'₦',USD:'$',GBP:'£',EUR:'€'},B=document.body.classList;
-let cur=localStorage.getItem('mc_cur')||'NGN';if(!S[cur]||(cur!=='NGN'&&!R[cur]))cur='NGN';
+const geo=()=>{let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(z==='Africa/Lagos')return'NGN';if(/^Europe\/(London|Belfast)|^Europe\/(Jersey|Guernsey|Isle_of_Man)/.test(z))return'GBP';if(/^Europe\//.test(z))return'EUR';return'USD'};
+let cur=localStorage.getItem('mc_cur')||geo();if(!S[cur]||(cur!=='NGN'&&!R[cur]))cur='NGN';
 const pay=B.contains('woocommerce-checkout')||B.contains('woocommerce-order-received')||B.contains('woocommerce-account');
 const fmt=(n,c)=>c==='NGN'?'₦'+Math.round(n).toLocaleString('en-NG'):S[c]+(n*R[c]).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const val=el=>{if(el.dataset.ngn===undefined)el.dataset.ngn=(el.textContent.replace(/[^0-9.]/g,'')||'0');return +el.dataset.ngn};
