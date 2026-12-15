@@ -69,10 +69,3 @@
     b.addEventListener('click', function () { r.scrollBy({ left: (+b.dataset.d) * r.clientWidth * .75, behavior: 'smooth' }); });
   });
 })();
-
-/* footer accordions on phones */
-document.querySelectorAll('footer .fg>div:not(.fbrand) h4').forEach(function (h) {
-  h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
-  var t = function () { var o = h.parentNode.classList.toggle('open'); h.setAttribute('aria-expanded', o ? 'true' : 'false'); };
-  h.addEventListener('click', t); h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
-});
