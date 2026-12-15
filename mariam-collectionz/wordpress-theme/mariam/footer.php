@@ -1,6 +1,6 @@
 <?php if (!is_checkout() && !is_cart()) : ?><section class="prefoot"><div class="wrap"><div class="gx gx-rv" style="--im:url(<?php echo esc_url(mc_img('leaf-kaftan-2.jpg')); ?>)">
  <div class="rv-h"><small>Reviews</small><h2>What our clients say</h2></div>
- <?php $rv = mc_reviews(12); $rows = [array_slice($rv, 0, 6), array_slice($rv, 6, 6)]; ?>
+ <?php $rv = mc_reviews(18); $rows = [array_slice($rv, 0, 9), array_slice($rv, 9, 9)]; ?>
  <div class="rv-m"><?php foreach ($rows as $ri => $row) : if (!$row) continue; ?><div class="rv-t<?php echo $ri ? ' rev' : ''; ?>"><?php foreach ([0, 1] as $dup) : foreach ($row as $r) : ?><figure class="gp rv"<?php echo $dup ? ' aria-hidden="true"' : ''; ?>><div class="st" aria-label="<?php echo (int) $r['r']; ?> out of 5 stars"><?php echo str_repeat('★', (int) $r['r']); ?></div><blockquote><?php echo esc_html($r['q']); ?></blockquote><figcaption><b><?php echo esc_html($r['n']); ?></b><span><?php echo esc_html($r['p']); ?></span></figcaption></figure><?php endforeach; endforeach; ?></div><?php endforeach; ?></div>
  <p class="rv-f"><a class="btn gold" href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Shop the collection</a></p>
 </div></div></section><?php endif; ?>

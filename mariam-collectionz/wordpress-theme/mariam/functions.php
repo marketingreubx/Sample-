@@ -117,6 +117,12 @@ function mc_reviews($n = 3) {
         ['q' => 'I wore it for Sallah and my whole family wanted the link. The colours are even richer than the photos.', 'n' => 'Fatima Y.', 'p' => 'The Spiral Kaftan · Kaduna', 'r' => 5],
         ['q' => 'Beautiful gown, the pleats hold their shape all night. I felt like the best dressed guest.', 'n' => 'Ada N.', 'p' => 'The Lace Corset Gown · Lagos', 'r' => 5],
         ['q' => 'Love that every piece feels one of a kind. The fringe and beadwork are done by hand and it shows.', 'n' => 'Yetunde F.', 'p' => 'The Gilded Kaftan · Oyo', 'r' => 5],
+        ['q' => 'Picked it up at the studio in Abuja and the team helped me with the fit. Lovely people, lovely clothes.', 'n' => 'Hauwa D.', 'p' => 'The Cocoa Stripe Kaftan · Abuja', 'r' => 5],
+        ['q' => 'I live in London and it arrived in under a week. The quality is better than pieces I have bought here.', 'n' => 'Ronke L.', 'p' => 'The Sunrise Set · London', 'r' => 5],
+        ['q' => 'My go-to for every event now. Each time I wear Mariam, someone asks for the name.', 'n' => 'Maryam I.', 'p' => 'The Petal Kaftan · Abuja', 'r' => 5],
+        ['q' => 'The colours are rich and the cut is flattering on a fuller figure. I finally feel seen.', 'n' => 'Joy U.', 'p' => 'The Rose Fringe Tunic · Uyo', 'r' => 5],
+        ['q' => 'Ordered two sets for my bridal shower. Both came beautifully wrapped and right on time.', 'n' => 'Aisha G.', 'p' => 'The Indigo Strap Set · Abuja', 'r' => 5],
+        ['q' => 'Sent one to my cousin in Houston as a gift. She called me screaming. Shipping was smooth.', 'n' => 'Ifeoma C.', 'p' => 'The Gilded Kaftan · Houston', 'r' => 5],
     ]);
     return array_slice(array_merge($out, $sample), 0, $n);
 }
