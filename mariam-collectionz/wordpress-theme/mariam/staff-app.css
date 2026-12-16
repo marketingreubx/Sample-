@@ -229,3 +229,5 @@ button.mcs-row:hover b{color:var(--plum)}
  .mcs-chart2{height:190px}.mcs-form2{grid-template-columns:1fr}.mcs-hello p{font-size:22px}
  .mcs-code{flex-wrap:wrap}.mcs-code .mcs-codeR{width:100%;justify-content:space-between}
 }
+/* phone: stop piece rows overflowing */
+.mcs-pi{min-width:0}

@@ -434,4 +434,10 @@ body.mc.woocommerce-account:not(.logged-in) .u-column1,body.mc.woocommerce-accou
 body.mc form.lost_reset_password,body.mc form.woocommerce-ResetPassword{border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.3rem!important;margin:0!important}
 body.mc form.lost_reset_password .form-row{width:100%!important;float:none!important}
 body.mc form.lost_reset_password input.input-text,body.mc form.lost_reset_password button{width:100%!important}
-body.mc .woocommerce-account .woocommerce-MyAccount-content{min-width:0}}
+body.mc.woocommerce-account .woocommerce{grid-template-columns:minmax(0,1fr)!important}body.mc.woocommerce-account .woocommerce>*{min-width:0}}
+/* customer portal (phone) */
+@media(max-width:700px){body.mc.woocommerce-account .woocommerce-MyAccount-navigation{max-width:100%;box-sizing:border-box}
+body.mc.woocommerce-account.logged-in .pb2-m{display:none!important}
+body.mc.woocommerce-account .woocommerce-info,body.mc.woocommerce-account .woocommerce-message{display:flex!important;flex-direction:column-reverse;align-items:flex-start;gap:.9rem;border-radius:16px!important;padding:1.2rem 1.2rem!important;line-height:1.55}
+body.mc.woocommerce-account .woocommerce-info .button,body.mc.woocommerce-account .woocommerce-message .button{float:none!important;margin:0!important;width:100%;text-align:center}
+body.mc.woocommerce-account .mcc-send textarea{flex:1;min-width:0;width:auto!important}}

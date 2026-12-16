@@ -43,10 +43,10 @@ add_action('woocommerce_account_dashboard', function () {
     $orders = wc_get_customer_order_count($id); $spent = wc_get_customer_total_spent($id); $wish = function_exists('mc_wishlist') ? mc_wishlist() : [];
     $last = wc_get_orders(['customer' => $id, 'limit' => 1]); $open = wc_get_orders(['customer' => $id, 'status' => ['pending', 'on-hold', 'processing', 'shipped'], 'limit' => -1, 'return' => 'ids']);
     $m = get_user_meta($id, 'mc_measure', true); $msgs = get_user_meta($id, 'mc_msgs', true); $msgs = is_array($msgs) ? $msgs : []; $lastmsg = end($msgs);
-    $unread = get_user_meta($id, 'mc_msgs_cust_unread', true) === '1'; $wa = 'https://wa.me/234' . ltrim(MC_PHONE, '0');
+    $unread = get_user_meta($id, 'mc_msgs_cust_unread', true) === '1';
     echo '<section class="mcc-hero"><div><img class="mcc-logo" src="' . esc_url(mc_img('logo-white.png')) . '" alt="Mariam Collectionzz"><p class="mcc-eye">Member since ' . esc_html(mcc_member_since($u)) . '</p><h2>Hello, ' . esc_html($name) . '</h2><p>Your orders, saved pieces and fit details, all in one place.</p></div>';
     echo '<div class="mcc-stats"><a href="' . esc_url(wc_get_account_endpoint_url('orders')) . '"><b>' . (int) $orders . '</b><small>Orders</small></a><a href="' . esc_url(wc_get_account_endpoint_url('orders')) . '"><b>' . count($open) . '</b><small>On the way</small></a><a href="' . esc_url(wc_get_account_endpoint_url('wishlist')) . '"><b>' . count($wish) . '</b><small>Saved</small></a><div><b>' . wp_strip_all_tags(wc_price($spent, ['decimals' => 0])) . '</b><small>Total spent</small></div></div></section>';
-    echo '<div class="mcc-quick"><a href="' . esc_url(wc_get_page_permalink('shop')) . '">' . mcc_icon('orders') . 'Shop new in</a><a href="' . esc_url(wc_get_account_endpoint_url('messages')) . '">' . mcc_icon('messages') . 'Message us</a><a href="' . esc_url(wc_get_account_endpoint_url('measurements')) . '">' . mcc_icon('measurements') . 'My measurements</a><a href="' . esc_url($wa) . '" target="_blank" rel="noopener">' . mcc_icon('messages') . 'WhatsApp</a></div>';
+    echo '<div class="mcc-quick"><a href="' . esc_url(wc_get_page_permalink('shop')) . '">' . mcc_icon('orders') . 'Shop new in</a><a href="' . esc_url(wc_get_account_endpoint_url('messages')) . '">' . mcc_icon('messages') . 'Message us</a><a href="' . esc_url(wc_get_account_endpoint_url('measurements')) . '">' . mcc_icon('measurements') . 'My measurements</a><a href="tel:+234' . esc_attr(ltrim(MC_PHONE, '0')) . '">' . mcc_icon('messages') . 'Call us</a></div>';
     echo '<div class="mcc-grid">';
     echo '<section class="mcc-card mcc-wide"><div class="mcc-ch"><h3>' . ($last ? 'Latest order #' . esc_html($last[0]->get_order_number()) : 'Your orders') . '</h3>';
     if ($last) {
@@ -66,7 +66,7 @@ add_action('woocommerce_account_dashboard', function () {
     else echo '<p class="mcc-muted">Questions about a size, a delivery or a custom piece? Write to us here and we reply in your account.</p>';
     echo '</section>';
     mcc_more($id, $wish);
-    echo '</div><div class="mcc-help">Need help with an order? Call <a href="tel:+234' . esc_attr(ltrim(MC_PHONE, '0')) . '"><b>' . esc_html(MC_PHONE) . '</b></a> or <a href="' . esc_url($wa) . '" target="_blank" rel="noopener">chat on WhatsApp</a>.</div>';
+    echo '</div><div class="mcc-help">Need help with an order? Call <a href="tel:+234' . esc_attr(ltrim(MC_PHONE, '0')) . '"><b>' . esc_html(MC_PHONE) . '</b></a> or <a href="' . esc_url(wc_get_account_endpoint_url('messages')) . '">send us a message</a>.</div>';
 });
 
 function mcc_js_cfg() { return '<script>window.MCC=' . wp_json_encode(['api' => esc_url_raw(rest_url('mc/v1/me/')), 'nonce' => wp_create_nonce('wp_rest')]) . ';</script>'; }
