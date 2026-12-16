@@ -212,7 +212,7 @@ function mc_ai_answer($raw) {
             $R['t'][] = 'Delivery is ₦5,000 to the South West, the North and the Middle Belt, and ₦8,000 to the South East and South South. In Abuja, pickup is free or home delivery is ₦4,000.';
             $R['t'][] = 'UK and US delivery is priced by weight at checkout.';
         }
-        if (!$abroad) $R['t'][] = 'Delivery is free anywhere in Nigeria on orders over ₦300,000.';
+        if (!$abroad) $R['t'][] = 'Delivery is free anywhere in Nigeria on orders over ' . mc_free_txt() . '.';
         if (mc_ai_has($q, ['how long', 'when', 'days', 'arrive', 'fast', 'urgent'])) $R['t'][] = 'For the delivery time to your area, call us on ' . $phone . '.';
         $R['l'][] = ['Shipping & returns', home_url('/shipping-returns/')];
         $R['c'] = ['How do I pay?', 'What size am I?', 'Show me best sellers'];
@@ -238,7 +238,7 @@ function mc_ai_answer($raw) {
 
     // contact
     if (mc_ai_has($q, ['call', 'phone', 'whatsapp', 'email', 'contact', 'speak', 'talk to', 'human', 'real person', 'customer care', 'store', 'address', 'location', 'visit'])) {
-        $R['t'][] = 'You can call us on ' . $phone . ' or email hello@mariamcollectionz.com. We sell online and deliver across Nigeria, the UK and the US.';
+        $R['t'][] = 'You can call us on ' . $phone . ' or email ' . MC_EMAIL . '. We sell online and deliver across Nigeria, the UK and the US.';
         $R['l'][] = ['Call ' . $phone, $tel];
         $R['l'][] = ['Contact page', home_url('/contact/')];
         return $R;

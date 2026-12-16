@@ -37,7 +37,7 @@ $new = wc_get_products(['limit' => 8, 'status' => 'publish', 'orderby' => 'date'
   <div class="rv"><span class="eyebrow">Our story</span><h2>Made by hand, since 2017</h2><p>Mariam Collectionzz is a women’s ready-to-wear label built on hand-woven aso-oke and strip-woven cloth.</p><p>Each piece is cut in small batches and finished by hand, with beading, appliqué and fringe, so no two are exactly alike. We make clothes that are generous in shape, easy to wear, and made to last.</p><a class="btn" href="<?php echo esc_url(home_url('/about/')); ?>">Read our story</a></div></div></section>
 </div>
 <div class="pan" data-z="6">
-<section style="padding-bottom:0"><div class="wrap"><div class="svc"><div><b>Free delivery</b><span>On orders over ₦300,000</span></div><div><b>Occasion wear</b><span>Order online, delivered nationwide</span></div><div><b>Hand-finished</b><span>Small batches, made with care</span></div></div></div></section>
+<section style="padding-bottom:0"><div class="wrap"><div class="svc"><div><b>Free delivery</b><span>On orders over <?php echo mc_free_txt(); ?></span></div><div><b>Occasion wear</b><span>Order online, delivered nationwide</span></div><div><b>Hand-finished</b><span>Small batches, made with care</span></div></div></div></section>
 <section><div class="wrap"><div class="gx gx-nl" style="--im:url(<?php echo esc_url(mc_img('gold-kaftan-2.jpg')); ?>)"><div class="gp news"><h2>Join our list</h2><p>New drops and private sales, straight to your inbox.</p><form id="nl"><input type="email" required placeholder="Email address" aria-label="Email"><button>Subscribe</button></form><div class="ok" id="ok"></div></div></div></div></section>
 </div>
 </main>

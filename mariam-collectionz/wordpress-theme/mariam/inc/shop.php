@@ -152,7 +152,7 @@ function mc_setup_store() {
 
 /* cart: free-delivery progress */
 add_action('woocommerce_before_cart_table', function () {
-    $min = 300000; $t = WC()->cart->get_subtotal(); $left = max(0, $min - $t); $pct = min(100, round($t / $min * 100));
+    $min = mc_free(); $t = WC()->cart->get_subtotal(); $left = max(0, $min - $t); $pct = min(100, round($t / $min * 100));
     echo '<div class="fdp"><div>' . ($left > 0 ? 'You’re <b>' . wc_price($left) . '</b> away from free delivery.' : '<b>You’ve unlocked free delivery.</b>') . '</div><i><u style="width:' . $pct . '%"></u></i></div>';
 });
 

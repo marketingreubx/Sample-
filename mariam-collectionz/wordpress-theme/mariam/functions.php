@@ -1,7 +1,10 @@
 <?php
 if (!defined('ABSPATH')) exit;
 define('MC_VER', '1.0.0');
-define('MC_PHONE', '09038232917');
+define('MC_PHONE', get_option('mc_phone') ?: '09038232917');
+define('MC_EMAIL', get_option('mc_email') ?: 'hello@mariamcollectionz.com');
+function mc_free() { $v = (float) get_option('mc_free_ship', 300000); return $v > 0 ? $v : 300000; }
+function mc_free_txt() { return '₦' . number_format(mc_free()); }
 require_once get_template_directory() . '/inc/shop.php';
 require_once get_template_directory() . '/inc/account.php';
 require_once get_template_directory() . '/inc/staff.php';
@@ -12,6 +15,7 @@ require_once get_template_directory() . '/inc/staff-more.php';
 require_once get_template_directory() . '/inc/client.php';
 require_once get_template_directory() . '/inc/autologin.php';
 require_once get_template_directory() . '/inc/dash.php';
+require_once get_template_directory() . '/inc/staff-pro.php';
 require_once get_template_directory() . '/inc/pixel.php';
 require_once get_template_directory() . '/inc/checkout.php';
 require_once get_template_directory() . '/inc/mobile.php';
@@ -86,9 +90,9 @@ function mc_page_banner() {
     elseif (is_product_category()) { $t = get_queried_object(); $m = ['kaftans' => ['leaf-kaftan-2.jpg', 'Floor-length, generous and easy to wear. Hand-appliquéd, beaded or fringed.', 'center 40%'], 'sets' => ['blue-overall.jpg', 'Tailored two-piece sets in strip-woven cloth. Wear together or split.', 'center 35%'], 'occasion' => ['gown.jpg', 'Lace, pearl and pleated satin for weddings and big days. Made to measure on request.', 'center 30%']][$t->slug] ?? ['leaf-kaftan.jpg', '', 'center 30%']; mc_banner($t->name, 'Shop', $m[0], $m[1], $m[2]); }
     elseif (is_search()) mc_banner('Search', 'Results', 'gold-kaftan.jpg', get_search_query());
     elseif (is_account_page()) mc_banner(is_user_logged_in() ? 'My Account' : 'Sign in', 'Your account', 'pink-fringe.jpg', 'Track orders, save pieces you love and manage your details.', 'center 40%');
-    elseif (is_cart()) mc_banner('Your Bag', 'Review your order', 'agbada.jpg', 'Free delivery on orders over ₦300,000.', 'center 35%');
+    elseif (is_cart()) mc_banner('Your Bag', 'Review your order', 'agbada.jpg', 'Free delivery on orders over ' . mc_free_txt() . '.', 'center 35%');
     elseif (is_checkout()) { if (function_exists('mc_checkout_head')) mc_checkout_head(); }
-    elseif (is_page()) { $m = ['about' => ['About Mariam Collectionzz', 'Our story', 'agbada-2.jpg', 'A women’s ready-to-wear label built on hand-woven aso-oke, since 2017.'], 'categories' => ['Shop by category', 'Categories', 'leaf-kaftan.jpg', 'Kaftans, sets and occasion wear. Pick a category to see every piece.'], 'contact' => ['Contact us', 'We’d love to hear from you', 'gown-close.jpg', 'Questions, custom orders, or help choosing a size. Call or send an enquiry.'], 'shop-the-looks' => ['Shop the Looks', 'See it styled', 'leaf-kaftan.jpg', 'Explore each outfit, tap the details, then add it to your bag.'], 'size-guide' => ['Size guide', 'Find your fit', 'blue-overall-2.jpg', 'Measure once, order with confidence.'], 'shipping-returns' => ['Shipping & returns', 'Nationwide and international', 'gold-kaftan-2.jpg', 'Delivery across Nigeria, the UK and the US. Free delivery in Nigeria on orders over ₦300,000.']][get_post_field('post_name')] ?? [get_the_title(), 'Mariam Collectionzz', 'agbada-2.jpg', '']; mc_banner($m[0], $m[1], $m[2], $m[3], 'center 30%'); }
+    elseif (is_page()) { $m = ['about' => ['About Mariam Collectionzz', 'Our story', 'agbada-2.jpg', 'A women’s ready-to-wear label built on hand-woven aso-oke, since 2017.'], 'categories' => ['Shop by category', 'Categories', 'leaf-kaftan.jpg', 'Kaftans, sets and occasion wear. Pick a category to see every piece.'], 'contact' => ['Contact us', 'We’d love to hear from you', 'gown-close.jpg', 'Questions, custom orders, or help choosing a size. Call or send an enquiry.'], 'shop-the-looks' => ['Shop the Looks', 'See it styled', 'leaf-kaftan.jpg', 'Explore each outfit, tap the details, then add it to your bag.'], 'size-guide' => ['Size guide', 'Find your fit', 'blue-overall-2.jpg', 'Measure once, order with confidence.'], 'shipping-returns' => ['Shipping & returns', 'Nationwide and international', 'gold-kaftan-2.jpg', 'Delivery across Nigeria, the UK and the US. Free delivery in Nigeria on orders over ' . mc_free_txt() . '.']][get_post_field('post_name')] ?? [get_the_title(), 'Mariam Collectionzz', 'agbada-2.jpg', '']; mc_banner($m[0], $m[1], $m[2], $m[3], 'center 30%'); }
 }
 function mc_promo($title, $text, $btn, $url, $img = '', $bg = 'stripe-kaftan.jpg', $cut = '', $dance = false) {
     $dz = '';
@@ -146,14 +150,14 @@ add_action('wp_head', function () { if (is_front_page()) echo '<meta name="descr
 function mc_trust() {
     $v = 'a';
         if ($v === 'a') {
-        $rows = [['Complimentary delivery', 'On orders over ₦300,000'], ['Secure payment', 'Pay by bank transfer'], ['Hand-finished', 'Small batches since 2017'], ['Sizes XS to 3XL', '<a href="' . esc_url(home_url('/size-guide/')) . '">See the size guide</a>']];
+        $rows = [['Complimentary delivery', 'On orders over ' . mc_free_txt() . ''], ['Secure payment', 'Pay by bank transfer'], ['Hand-finished', 'Small batches since 2017'], ['Sizes XS to 3XL', '<a href="' . esc_url(home_url('/size-guide/')) . '">See the size guide</a>']];
         echo '<section class="mc-tb2"><div class="wrap"><ul>';
         $li = '';
         foreach ($rows as $x) $li .= '<li><b>' . $x[0] . '</b><span>' . $x[1] . '</span></li>';
         echo $li . '</ul><ul class="tb2-dup" aria-hidden="true">' . str_replace('<a ', '<a tabindex="-1" ', $li) . '</ul></div></section>';
         return;
     }
-    $rows = ['Complimentary delivery over ₦300,000', 'Secure payment by bank transfer', 'Hand-finished in small batches since 2017', 'Sizes XS to 3XL'];
+    $rows = ['Complimentary delivery over ' . mc_free_txt() . '', 'Secure payment by bank transfer', 'Hand-finished in small batches since 2017', 'Sizes XS to 3XL'];
     $li = '';
     foreach ($rows as $x) $li .= '<li>' . $x . '</li>';
     echo '<section class="mc-tb" aria-label="Shopping with us"><div class="mc-tb-track"><ul>' . $li . '</ul><ul class="mc-tb-dup" aria-hidden="true">' . $li . '</ul></div></section>';

@@ -7,7 +7,7 @@ add_action('rest_api_init', function () {
     $pdata = function ($p) {
         $cats = get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false]);
         return ['id' => $p->get_id(), 'name' => $p->get_name(), 'price' => (float) $p->get_regular_price(), 'sale' => $p->get_sale_price() === '' ? '' : (float) $p->get_sale_price(),
-            'stock' => $p->managing_stock() ? (int) $p->get_stock_quantity() : '', 'status' => $p->get_status(), 'featured' => $p->get_featured(), 'short' => wp_strip_all_tags($p->get_short_description()),
+            'stock' => $p->managing_stock() ? (int) $p->get_stock_quantity() : '', 'status' => $p->get_status(), 'featured' => $p->get_featured(), 'short' => wp_strip_all_tags($p->get_short_description()), 'desc' => trim(wp_strip_all_tags(str_replace(['</p>', '<br />', '<br>'], ["\n\n", "\n", "\n"], $p->get_description()))), 'img_id' => $p->get_image_id(), 'gallery' => array_map(fn($g) => ['id' => $g, 'url' => wp_get_attachment_image_url($g, 'thumbnail')], $p->get_gallery_image_ids()), 'price_raw' => $p->get_regular_price(),
             'cat' => (int) (wp_get_post_terms($p->get_id(), 'product_cat', ['fields' => 'ids'])[0] ?? 0), 'cats' => array_map(fn($t) => ['id' => $t->term_id, 'name' => $t->name], is_array($cats) ? array_values(array_filter($cats, fn($t) => $t->slug !== 'uncategorized')) : []),
             'img' => get_the_post_thumbnail_url($p->get_id(), 'medium') ?: '', 'link' => get_permalink($p->get_id()), 'sold' => (int) $p->get_total_sales(),
             'sizes' => function_exists('mc_sizes') ? mc_sizes($p->get_id()) : [], 'edit' => current_user_can('edit_post', $p->get_id()) ? get_edit_post_link($p->get_id(), 'raw') : ''];
@@ -17,15 +17,8 @@ add_action('rest_api_init', function () {
     });
     $r('/staff/piece/(?P<id>\d+)', 'POST', function ($q) use ($pdata) {
         $p = wc_get_product((int) $q['id']); if (!$p) return new WP_Error('nf', 'Not found', ['status' => 404]);
-        if (($n = sanitize_text_field((string) $q['name'])) !== '') $p->set_name($n);
-        if (isset($q['price']) && $q['price'] !== '' && (float) $q['price'] >= 0) $p->set_regular_price((string) (float) $q['price']);
-        if (isset($q['sale'])) { $s = $q['sale'] === '' || $q['sale'] === null ? '' : (float) $q['sale']; if ($s !== '' && $s >= (float) $p->get_regular_price()) return new WP_Error('bad', 'The sale price must be lower than the normal price.', ['status' => 400]); $p->set_sale_price($s === '' ? '' : (string) $s); }
-        if (isset($q['stock']) && $q['stock'] !== '') { $p->set_manage_stock(true); $p->set_stock_quantity((int) $q['stock']); $p->set_stock_status((int) $q['stock'] > 0 ? 'instock' : 'outofstock'); }
-        if (in_array($q['status'] ?? '', ['publish', 'draft'], true)) $p->set_status($q['status']);
-        if (isset($q['featured'])) $p->set_featured((bool) $q['featured']);
-        if (isset($q['short'])) $p->set_short_description(sanitize_textarea_field((string) $q['short']));
-        if (!empty($q['cat']) && term_exists((int) $q['cat'], 'product_cat')) $p->set_category_ids([(int) $q['cat']]);
-        $p->save(); if (function_exists('mcs_log')) mcs_log('Updated ' . $p->get_name(), 'product');
+        $res = mcs_apply_piece($p, $q->get_params()); if (is_wp_error($res)) return $res;
+        if (function_exists('mcs_log')) mcs_log('Updated ' . $p->get_name(), 'product');
         return $pdata($p);
     });
     $r('/staff/order/(?P<id>\d+)/signin', 'POST', function ($q) {

@@ -84,7 +84,7 @@ function mcs_order_full($o) {
     $notes = array_map(fn($n) => ['text' => wp_strip_all_tags($n->content), 'date' => $n->date_created->date_i18n('j M, g:i A'), 'by' => $n->added_by, 'customer' => (bool) $n->customer_note], wc_get_order_notes(['order_id' => $o->get_id()]));
     $addr = $o->get_formatted_shipping_address() ?: $o->get_formatted_billing_address();
     return $r + ['lines' => $items, 'subtotal' => (float) $o->get_subtotal(), 'shipping' => (float) $o->get_shipping_total(), 'ship_method' => $o->get_shipping_method(),
-        'address' => wp_strip_all_tags(str_replace('<br/>', "\n", (string) $addr)), 'customer_note' => $o->get_customer_note(), 'notes' => $notes, 'tracking' => $o->get_meta('_mc_tracking'), 'staff' => $o->get_meta('_mc_staff')];
+        'address' => wp_strip_all_tags(str_replace('<br/>', "\n", (string) $addr)), 'customer_note' => $o->get_customer_note(), 'notes' => $notes, 'tracking' => $o->get_meta('_mc_tracking'), 'staff' => $o->get_meta('_mc_staff'), 'discount' => abs(array_sum(array_map(fn($f) => min(0, (float) $f->get_total()), $o->get_fees()))) + (float) $o->get_discount_total()];
 }
 function mcs_enquiries() {
     $en = get_option('mc_enquiries', []); $st = get_option('mcs_enq_status', []); $out = [];
@@ -180,6 +180,8 @@ add_action('rest_api_init', function () {
         }
         foreach (get_users(['role__in' => ['customer', 'subscriber'], 'number' => 1000]) as $u) { $k = $add($u->user_email, trim($u->first_name . ' ' . $u->last_name) ?: $u->display_name, get_user_meta($u->ID, 'billing_phone', true)); if ($k) { $people[$k]['uid'] = $u->ID; if (!$people[$k]['source']) $people[$k]['source'] = 'account'; } }
         foreach (mcs_enquiries() as $e) { $k = $add($e['email'], $e['name'], $e['phone']); if ($k && !$people[$k]['source']) $people[$k]['source'] = 'enquiry'; }
+        foreach ((array) get_option('mcs_contacts', []) as $c) { $k = $add($c['email'] ?? '', $c['name'] ?? '', $c['phone'] ?? ''); if ($k) { $people[$k]['addr'] = trim(($c['address'] ?? '') . ' ' . ($c['city'] ?? '')); if (!$people[$k]['source']) $people[$k]['source'] = 'added'; } }
+        $people = array_diff_key($people, (array) get_option('mcs_hidden', []));
         foreach ($people as $k => &$pp) { $c = $crm[$k] ?? []; $pp['stage'] = $c['stage'] ?? ($pp['orders'] ? ($pp['spent'] >= 500000 ? 'vip' : 'customer') : 'lead'); $pp['note'] = $c['note'] ?? ''; $pp['follow'] = $c['follow'] ?? ''; }
         $list = array_values($people); usort($list, fn($a, $b) => $b['last_ts'] <=> $a['last_ts']);
         return $list;
@@ -251,7 +253,9 @@ add_action('rest_api_init', function () {
     $r('/staff/sale', 'POST', function ($q) {
         $items = (array) $q['items']; $name = sanitize_text_field((string) $q['name']); $phone = sanitize_text_field((string) $q['phone']); $email = sanitize_email((string) $q['email']);
         if (!$items) return new WP_Error('bad', 'Add at least one piece', ['status' => 400]);
-        if (!$name || !$phone) return new WP_Error('bad', 'Add the customer name and phone number', ['status' => 400]);
+        $walk = ($q['channel'] ?? '') === 'walkin';
+        if (!$name && $walk) $name = 'Walk-in customer';
+        if (!$name || (!$phone && !$walk)) return new WP_Error('bad', 'Add the customer name and phone number', ['status' => 400]);
         $uid = 0; if ($email && ($u = get_user_by('email', $email))) $uid = $u->ID;
         $o = wc_create_order(['customer_id' => $uid, 'created_via' => 'staff']);
         foreach ($items as $it) {
@@ -264,12 +268,13 @@ add_action('rest_api_init', function () {
         $parts = explode(' ', $name, 2);
         $o->set_billing_first_name($parts[0]); $o->set_billing_last_name($parts[1] ?? ''); $o->set_billing_phone($phone); if ($email) $o->set_billing_email($email);
         if ($addr = sanitize_textarea_field((string) $q['address'])) { $o->set_shipping_address_1($addr); $o->set_billing_address_1($addr); }
+        $disc = (float) $q['discount']; if ($disc > 0) { $f = new WC_Order_Item_Fee(); $f->set_name('Discount'); $f->set_amount(-$disc); $f->set_total(-$disc); $f->set_tax_status('none'); $o->add_item($f); }
         $fee = (float) $q['delivery']; if ($fee > 0) { $s = new WC_Order_Item_Shipping(); $s->set_method_title('Delivery'); $s->set_total($fee); $o->add_item($s); }
         $ch = array_key_exists($q['channel'], mcs_channels()) ? $q['channel'] : 'other'; $mt = array_key_exists($q['method'], mcs_methods()) ? $q['method'] : 'transfer';
         $o->set_payment_method_title(mcs_methods()[$mt]); $o->update_meta_data('_mc_channel', $ch); $o->update_meta_data('_mc_staff', wp_get_current_user()->display_name);
         if ($n = sanitize_textarea_field((string) $q['note'])) $o->set_customer_note($n);
         $o->calculate_totals(false);
-        $o->update_status(!empty($q['paid']) ? 'processing' : 'on-hold', sprintf('Recorded by %s (%s sale).', wp_get_current_user()->display_name, mcs_channels()[$ch]));
+        $o->update_status(!empty($q['paid']) ? (($walk && !$addr && $fee <= 0) ? 'completed' : 'processing') : 'on-hold', sprintf('Recorded by %s (%s sale).', wp_get_current_user()->display_name, mcs_channels()[$ch]));
         if (!empty($q['paid'])) $o->set_date_paid(time());
         $o->save();
         if (function_exists('mcs_log')) mcs_log('Sale recorded #'.$o->get_order_number().' · ₦'.number_format((float)$o->get_total()).' · '.mcs_channels()[$ch], 'order');

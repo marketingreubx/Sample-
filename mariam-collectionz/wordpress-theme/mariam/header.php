@@ -8,7 +8,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); if (function_exists('mc_is_dash') && mc_is_dash()) mc_dash_bar(); ?>
-<div class="ann"><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Free delivery over ₦300,000 &nbsp;·&nbsp; <u>Shop now</u></a></div>
+<div class="ann"><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>"><?php $ann = trim((string) get_option('mc_ann', '')); echo $ann !== '' ? esc_html($ann) : 'Free delivery over ' . mc_free_txt(); ?> &nbsp;·&nbsp; <u>Shop now</u></a></div>
 <header id="hd"><div class="wrap"><div class="nav1">
   <div class="l"><button class="ic burger" id="burger" aria-label="Menu"><?php echo mc_icon('menu'); ?></button><a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Mariam Collectionzz"><img src="<?php echo esc_url(mc_img('logo.png')); ?>" alt="Mariam Collectionzz"></a></div>
   

@@ -5,7 +5,7 @@
  <p class="rv-f"><a class="btn gold" href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Shop the collection</a></p>
 </div></div></section><?php endif; ?>
 <?php if (!defined('ABSPATH')) exit; $shop = wc_get_page_permalink('shop'); ?>
-<?php $tel = 'tel:+234' . ltrim(MC_PHONE, '0'); $mail = 'mailto:hello@mariamcollectionz.com'; ?>
+<?php $tel = 'tel:+234' . ltrim(MC_PHONE, '0'); $mail = 'mailto:' . MC_EMAIL; ?>
 <?php if (!$mc_dash) : ?><footer class="mft">
  <div class="wrap">
   <img class="mft-logo" src="<?php echo esc_url(mc_img('logo-white.png')); ?>" alt="Mariam Collectionzz">
@@ -14,6 +14,7 @@
    <a href="<?php echo esc_attr($tel); ?>" aria-label="Call <?php echo MC_PHONE; ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
    <a href="<?php echo esc_attr($mail); ?>" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
    <a href="<?php echo esc_url(home_url('/contact/')); ?>" aria-label="Contact page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+   <?php foreach (['mc_ig' => ['Instagram', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'], 'mc_fb' => ['Facebook', '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'], 'mc_tt' => ['TikTok', '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.3 4.3 5 4.5"/>']] as $k => $sv) { $u = trim((string) get_option($k, '')); if ($u) echo '<a href="' . esc_url($u) . '" target="_blank" rel="noopener" aria-label="' . $sv[0] . '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' . $sv[1] . '</svg></a>'; } ?>
   </div>
   <nav class="mft-cols" aria-label="Footer">
    <div><h4>Shop</h4><a href="<?php echo esc_url($shop); ?>">New In</a><?php foreach (['kaftans' => 'Kaftans', 'sets' => 'Sets', 'occasion' => 'Occasion'] as $s => $l) { $u = get_term_link($s, 'product_cat'); if (!is_wp_error($u)) echo '<a href="' . esc_url($u) . '">' . $l . '</a>'; } ?></div>
