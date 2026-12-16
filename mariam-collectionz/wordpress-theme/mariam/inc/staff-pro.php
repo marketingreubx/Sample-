@@ -223,6 +223,14 @@ add_action('rest_api_init', function () {
         return ['id' => (int) $t['term_id'], 'name' => $n];
     });
 
+    $r('/staff/order/(?P<id>\d+)/delete', 'POST', function ($q) {
+        $o = wc_get_order((int) $q['id']); if (!$o) return new WP_Error('nf', 'Order not found', ['status' => 404]);
+        if (in_array($o->get_status(), ['pending', 'on-hold', 'processing'], true)) $o->update_status('cancelled', 'Cancelled before deleting, by ' . wp_get_current_user()->display_name . '.');
+        $n = $o->get_order_number(); $o->delete(false);
+        if (function_exists('mcs_log')) mcs_log('Order #' . $n . ' deleted', 'order');
+        return ['ok' => true];
+    });
+
     /* ---------- customers ---------- */
     $r('/staff/customer/save', 'POST', function ($q) {
         $key = strtolower(sanitize_text_field((string) $q['key'])); $name = sanitize_text_field((string) $q['name']); $email = strtolower(sanitize_email((string) $q['email']));
@@ -302,3 +310,10 @@ add_action('rest_api_init', function () {
         return ['total' => count($c['to']), 'sent' => $c['sent'], 'failed' => $c['failed'], 'pos' => $c['pos'], 'done' => $c['status'] === 'done'];
     });
 });
+
+/* staff never land on the customer dashboard: send them to the staff portal */
+add_action('template_redirect', function () {
+    if (!is_user_logged_in() || !mcs_can() || !function_exists('is_account_page') || !is_account_page() || isset($_GET['customer'])) return;
+    if (is_wc_endpoint_url()) return;
+    wp_safe_redirect(mcs_url()); exit;
+}, 5);

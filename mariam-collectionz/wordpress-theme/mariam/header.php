@@ -17,7 +17,7 @@
     <?php echo mc_cur_switch('hd-cur'); ?>
     <button class="ic" id="sbtn" aria-label="Search"><?php echo mc_icon('search'); ?></button>
     <a class="ic" href="<?php echo esc_url(wc_get_account_endpoint_url('wishlist')); ?>" aria-label="Wishlist"><?php echo mc_icon('heart'); ?><b data-wn data-n="<?php echo count(mc_wishlist()); ?>"><?php echo count(mc_wishlist()); ?></b></a>
-    <a class="ic" href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>" aria-label="Account"><?php echo mc_icon('user'); ?></a>
+    <a class="ic" href="<?php echo esc_url(is_user_logged_in() && function_exists('mcs_can') && mcs_can() ? mcs_url() : wc_get_page_permalink('myaccount')); ?>" aria-label="Account"><?php echo mc_icon('user'); ?></a>
     <a class="ic" href="<?php echo esc_url(wc_get_cart_url()); ?>" aria-label="Bag"><?php echo mc_icon('bag'); ?><b class="mc-cart-n" data-n="<?php echo WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?>"><?php echo WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?></b></a>
   </div>
 </div></div>
