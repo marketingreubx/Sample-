@@ -384,8 +384,7 @@ body.mc .mft-copy{display:block!important;text-align:center!important}
 body.mc .mft-copy p{text-align:center!important}
 /* iOS overscroll = brand plum */
 html{background:#3f1c2e!important}
-body.mc{background:#3f1c2e!important}
-body.mc>main,body.mc>section:not(.pb2):not(.mc-tb2),body.mc>div.wrap,body.mc>article{background-color:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+body.mc{background:#fff!important}
 body.mc>section.prefoot{margin-top:0!important;padding-top:24px!important}
 @media(min-width:701px){body.mc>section.prefoot{padding-top:64px!important}}
 /* trust strip v3: icon left, text right, neat dividers */
@@ -424,3 +423,8 @@ body.mc .bs-h p{display:none}body.mc .bs-nav{margin:0 0 .35rem!important;flex:no
 body.mc .bs-h h2{font-size:1.6rem!important;line-height:1.15!important;margin:0!important}body.mc .bs-h{margin-bottom:2rem!important}}
 /* closed drawers/overlay hidden so iPhone Safari keeps plum status bar */
 .drawer:not(.on),.ov:not(.on){visibility:hidden}.drawer.on,.ov.on{visibility:visible}
+/* phone spacing: even breathing room between sections */
+@media(max-width:700px){body.mc section.prefoot{padding-top:2.6rem!important;background:#fff}
+body.mc .pb2+.wrap{padding-top:1.6rem!important}
+body.mc .woocommerce-pagination{margin:2.2rem 0 1rem!important}
+}
