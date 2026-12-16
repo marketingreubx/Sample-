@@ -87,3 +87,45 @@
 .mc-magic-alt{margin:.9rem 0 0;font-size:.92rem}.mc-magic-alt a{color:var(--plum);text-decoration:underline;text-underline-offset:3px}
 .mc-magic{margin:1.4rem 0 0;padding:1.6rem 1.4rem;border:1px solid var(--line);border-radius:18px;display:grid;gap:.8rem}.mc-magic h3{margin:0;font-size:1.3rem}.mc-magic p{margin:0;color:#5d4a54}.mc-magic input{width:100%}
 .mc-pw-note{margin:0 0 1.2rem;padding:1rem 1.2rem;border-radius:14px;background:#f7f0ea;border-left:3px solid var(--gold)}.mc-pw-note p{margin:.3rem 0 0;color:#5d4a54}
+/* ================= PREMIUM GLASS ACCOUNT ================= */
+body.woocommerce-account.logged-in main.wrap{position:relative;isolation:isolate;padding-top:2.2rem;padding-bottom:3rem}
+body.woocommerce-account.logged-in main.wrap::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:
+ radial-gradient(40% 30% at 8% 6%,rgba(201,162,50,.26),transparent 70%),
+ radial-gradient(45% 32% at 96% 22%,rgba(97,47,70,.24),transparent 72%),
+ radial-gradient(40% 30% at 20% 70%,rgba(150,80,110,.18),transparent 72%),
+ radial-gradient(45% 30% at 88% 92%,rgba(201,162,50,.22),transparent 70%),
+ linear-gradient(170deg,#f8f2ec,#f1e6e8 50%,#f6eee5)}
+.woocommerce-account.logged-in .mcc-card,.woocommerce-account.logged-in .mcc-quick a,.woocommerce-account.logged-in .mcc-meas span,.woocommerce-account.logged-in .mcc-last,.woocommerce-account.logged-in .woocommerce-MyAccount-navigation,.woocommerce-account.logged-in .mcc-help,.woocommerce-account.logged-in .mcc-code,.woocommerce-account.logged-in .woocommerce-MyAccount-content>form,.woocommerce-account.logged-in .mcc-thread,.woocommerce-account.logged-in .woocommerce-orders-table{
+ background:linear-gradient(140deg,rgba(255,255,255,.80),rgba(255,255,255,.48))!important;
+ -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 22px 46px -32px rgba(63,28,46,.5),0 2px 8px -4px rgba(63,28,46,.08)!important}
+.woocommerce-account.logged-in .mcc-card{border-radius:26px!important;padding:1.5rem!important}
+.woocommerce-account.logged-in .mcc-ch h3{font-family:var(--serif);font-weight:400;color:var(--plum-d);letter-spacing:.01em}
+.woocommerce-account.logged-in .mcc-link{color:var(--plum);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+/* hero */
+.woocommerce-account.logged-in .mcc-hero{position:relative;overflow:hidden;border-radius:30px!important;border:1px solid rgba(255,255,255,.16);
+ background:radial-gradient(70% 90% at 100% 0%,rgba(201,162,50,.38),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(150,80,110,.45),transparent 65%),linear-gradient(140deg,#6d3550,#3f1c2e 70%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(63,28,46,.85)!important}
+.woocommerce-account.logged-in .mcc-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(201,162,50,.35);pointer-events:none}
+.woocommerce-account.logged-in .mcc-hero h2{font-family:var(--serif);font-weight:400}
+.woocommerce-account.logged-in .mcc-stats>*{background:rgba(255,255,255,.10)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18)!important;border-radius:18px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.woocommerce-account.logged-in .mcc-stats b{font-family:var(--sans);font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.woocommerce-account.logged-in .mcc-stats small{letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;color:rgba(232,210,160,.9)}
+/* quick actions */
+.woocommerce-account.logged-in .mcc-quick a{border-radius:18px!important;color:var(--plum-d)!important;font-weight:600}
+.woocommerce-account.logged-in .mcc-quick a svg{color:var(--gold)}
+.woocommerce-account.logged-in .mcc-quick a:hover,.woocommerce-account.logged-in .mcc-card:hover{transform:translateY(-1px)}
+.woocommerce-account.logged-in .mcc-card,.woocommerce-account.logged-in .mcc-quick a{transition:transform .25s,box-shadow .25s}
+/* measurements, messages */
+.woocommerce-account.logged-in .mcc-meas span{border-radius:16px!important}
+.woocommerce-account.logged-in .mcc-meas small{letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;color:#8d7b84}
+.woocommerce-account.logged-in .mcc-last{border-radius:16px!important;padding:1rem 1.1rem!important}
+/* offers */
+.woocommerce-account.logged-in .mcc-code{border:1px dashed rgba(201,162,50,.9)!important;border-radius:18px!important}
+.woocommerce-account.logged-in .mcc-wishrow img{border-radius:18px;box-shadow:0 14px 26px -18px rgba(63,28,46,.6)}
+/* menu */
+.woocommerce-account.logged-in .woocommerce-MyAccount-navigation{border-radius:22px!important}
+.woocommerce-account.logged-in .woocommerce-MyAccount-navigation li.is-active a{background:linear-gradient(135deg,#7a3c59,#4a2134)!important;color:#fff!important;box-shadow:0 10px 22px -12px rgba(63,28,46,.8)}
+.woocommerce-account.logged-in .mcc-help{border-radius:20px!important;padding:1rem 1.2rem!important;text-align:center}
+.woocommerce-account.logged-in .tl div.done::before{background:var(--gold)!important}
