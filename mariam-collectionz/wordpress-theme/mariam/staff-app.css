@@ -467,3 +467,12 @@ input.mcs-in[placeholder^="Search"]::placeholder{color:#8c7a83}
 .pos-t .pos-im img{transition:transform .3s}.pos-t:hover .pos-im img{transform:scale(1.03)}
 @media(max-width:900px){.mcs-bar input.mcs-in[placeholder^="Search"]{max-width:none;flex-basis:100%}}
 .pos-top{position:static!important;background:none!important;padding:0 0 14px!important}
+/* ===== v66 inbox enquiry tiles ===== */
+.mcs-list>.mcs-enq{padding:16px 18px!important;margin-bottom:12px;border-radius:18px!important;border:1px solid rgba(255,255,255,.9)!important;background:rgba(255,255,255,.7)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:grid;gap:8px}
+.mcs-list>.mcs-enq:last-child{margin-bottom:0}
+.mcs-enq p{margin:0!important;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.mcs-enqh b{font-size:16px;min-width:0;overflow-wrap:anywhere}
+.mcs-enqh select.mcs-in{width:auto!important;min-width:128px;max-width:50%;height:40px;flex:none}
+.mcs-enq .mcs-contact{gap:8px;margin-top:2px}
+.mcs-enq .mcs-contact a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--plum);text-decoration:none;font-weight:600}
+.mcs-enq .mcs-contact a:hover{background:var(--plum);color:#fff}
