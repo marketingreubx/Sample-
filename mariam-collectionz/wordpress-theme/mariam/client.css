@@ -174,3 +174,13 @@ body.mc.mc-dash:has(.dsh-pay.on) #mcai .mcai-fab{bottom:calc(86px + env(safe-are
 .woocommerce-MyAccount-content input,.woocommerce-MyAccount-content textarea,.mcc-card *{min-width:0;max-width:100%}
 .mcc-card,.mcc-hero,.mcc-code,.mcc-last{overflow-wrap:anywhere}
 .dsh-pb>b,.dsh-sz{min-width:0;overflow-wrap:anywhere}
+
+/* ===== v63 customer dashboard: no sign-out in bar, account card at the bottom ===== */
+.dsh-out{display:none!important}
+.dsh-acct{margin:26px 0 10px;padding:18px;border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 36px -28px rgba(63,28,46,.5)}
+.dsh-ac-h{display:flex;align-items:center;gap:12px;min-width:0;margin-bottom:14px}.dsh-ac-h>div{min-width:0}
+.dsh-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 17px var(--sans);background:linear-gradient(135deg,#7a3c59,#3f1c2e);color:var(--gold)}
+.dsh-ac-h b{display:block;font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--plum-d);line-height:1.2}.dsh-ac-h small{display:block;color:#7b6b72;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsh-ac-l{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dsh-ac-l a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 6px;border-radius:16px;background:#fff;border:1px solid rgba(97,47,70,.1);color:var(--plum-d);text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.03em}
+.dsh-ac-l a:last-child{color:#8a5a68}

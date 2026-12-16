@@ -17,7 +17,7 @@ function mc_dash_bar() {
     echo '<header class="dsh-bar"><a class="dsh-logo" href="' . esc_url(wc_get_page_permalink('myaccount')) . '"><img src="' . esc_url(mc_img('logo.png')) . '" alt="Mariam Collectionzz"></a>'
         . '<nav><a class="dsh-shop" href="' . esc_url(wc_get_account_endpoint_url('store')) . '">Shop</a>'
         . '<a class="dsh-bag" href="' . esc_url(wc_get_checkout_url()) . '" aria-label="Bag and checkout">' . $bag . '<b class="mc-cart-n" data-n="' . (int) $n . '">' . (int) $n . '</b></a>'
-        . '<a class="dsh-out" href="' . esc_url(wc_logout_url()) . '">Sign out</a></nav></header>';
+        . '</nav></header>';
 }
 
 add_action('woocommerce_account_store_endpoint', function () {
@@ -49,3 +49,14 @@ g.addEventListener('click',function(e){var s=e.target.closest('.dsh-sz button'),
   document.getElementById('dshN').textContent=r.data.count;if(r.data.total)document.getElementById('dshT').textContent=r.data.total;document.getElementById('dshPay').classList.add('on')})
  .catch(function(){a.disabled=false;a.textContent='Add to bag'})});})();</script><?php
 });
+
+/* dashboard: one tidy account card at the bottom instead of sign-out links in the bar and menu */
+add_filter('woocommerce_account_menu_items', function ($i) { if (function_exists('mc_is_dash') && mc_is_dash()) unset($i['customer-logout']); return $i; }, 99);
+add_action('woocommerce_account_content', function () {
+    if (!mc_is_dash()) return; $u = wp_get_current_user(); $nm = trim($u->first_name) ?: $u->display_name;
+    $ic = fn($d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' . $d . '"/></svg>';
+    echo '<div class="dsh-acct"><div class="dsh-ac-h"><span class="dsh-av">' . esc_html(mb_strtoupper(mb_substr($nm, 0, 1))) . '</span><div><b>' . esc_html($nm) . '</b><small>' . esc_html($u->user_email) . '</small></div></div><div class="dsh-ac-l">'
+        . '<a href="' . esc_url(wc_get_account_endpoint_url('store')) . '">' . $ic('M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0') . '<span>Shop</span></a>'
+        . '<a href="' . esc_url('tel:+234' . ltrim(MC_PHONE, '0')) . '">' . $ic('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2') . '<span>Call us</span></a>'
+        . '<a href="' . esc_url(wc_logout_url()) . '">' . $ic('M15 4h4v16h-4M10 16l-4-4 4-4M6 12h10') . '<span>Sign out</span></a></div></div>';
+}, 99);
