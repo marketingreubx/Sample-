@@ -30,7 +30,7 @@ add_action('woocommerce_account_store_endpoint', function () {
     echo '</div></div><div class="dsh-grid">';
     foreach (wc_get_products($args) as $p) {
         $id = $p->get_id(); $sz = mc_sizes($id);
-        echo '<article class="dsh-p" data-id="' . $id . '"><a class="dsh-img" href="' . esc_url($p->get_permalink()) . '">' . $p->get_image('woocommerce_thumbnail') . '</a><div class="dsh-pb"><b>' . esc_html($p->get_name()) . '</b><span class="dsh-pr">' . wp_kses_post($p->get_price_html()) . '</span>'
+        echo '<article class="dsh-p" data-id="' . $id . '"><a class="dsh-img" href="' . esc_url($p->get_permalink()) . '">' . $p->get_image('medium_large', ['loading' => 'lazy', 'sizes' => '(max-width:700px) 50vw, 260px']) . '</a><div class="dsh-pb"><b>' . esc_html($p->get_name()) . '</b><span class="dsh-pr">' . wp_kses_post($p->get_price_html()) . '</span>'
             . '<div class="dsh-sz">' . implode('', array_map(fn($s) => '<button type="button" data-s="' . esc_attr($s) . '">' . esc_html($s) . '</button>', $sz)) . '</div>'
             . '<button type="button" class="dsh-add">Add to bag</button></div></article>';
     }

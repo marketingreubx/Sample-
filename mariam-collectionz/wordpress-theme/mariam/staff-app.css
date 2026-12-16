@@ -418,3 +418,6 @@ select.mcs-in.xs{background-position:right 9px center!important;background-size:
  .mcs-quick .mcs-btn:first-child{grid-column:1/-1;padding:14px}
  .mcs-quick .mcs-btn:last-child:nth-child(even){grid-column:1/-1}
 }
+
+.pos-im img,.pc-main img,.pc-g img{image-rendering:auto;transform:translateZ(0)}
+.pos-im img{backface-visibility:hidden}

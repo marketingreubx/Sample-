@@ -9,7 +9,7 @@ add_action('rest_api_init', function () {
         return ['id' => $p->get_id(), 'name' => $p->get_name(), 'price' => (float) $p->get_regular_price(), 'sale' => $p->get_sale_price() === '' ? '' : (float) $p->get_sale_price(),
             'stock' => $p->managing_stock() ? (int) $p->get_stock_quantity() : '', 'status' => $p->get_status(), 'featured' => $p->get_featured(), 'short' => wp_strip_all_tags($p->get_short_description()), 'desc' => trim(wp_strip_all_tags(str_replace(['</p>', '<br />', '<br>'], ["\n\n", "\n", "\n"], $p->get_description()))), 'img_id' => $p->get_image_id(), 'gallery' => array_map(fn($g) => ['id' => $g, 'url' => wp_get_attachment_image_url($g, 'thumbnail')], $p->get_gallery_image_ids()), 'price_raw' => $p->get_regular_price(),
             'cat' => (int) (wp_get_post_terms($p->get_id(), 'product_cat', ['fields' => 'ids'])[0] ?? 0), 'cats' => array_map(fn($t) => ['id' => $t->term_id, 'name' => $t->name], is_array($cats) ? array_values(array_filter($cats, fn($t) => $t->slug !== 'uncategorized')) : []),
-            'img' => get_the_post_thumbnail_url($p->get_id(), 'medium') ?: '', 'link' => get_permalink($p->get_id()), 'sold' => (int) $p->get_total_sales(),
+            'img' => get_the_post_thumbnail_url($p->get_id(), 'medium_large') ?: '', 'link' => get_permalink($p->get_id()), 'sold' => (int) $p->get_total_sales(),
             'sizes' => function_exists('mc_sizes') ? mc_sizes($p->get_id()) : [], 'edit' => current_user_can('edit_post', $p->get_id()) ? get_edit_post_link($p->get_id(), 'raw') : ''];
     };
     $r('/staff/piece/(?P<id>\d+)', 'GET', function ($q) use ($pdata) {
