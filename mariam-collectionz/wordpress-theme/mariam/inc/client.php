@@ -57,6 +57,7 @@ add_action('woocommerce_account_dashboard', function () {
         mc_tracker($o);
     } else echo '</div><p class="mcc-muted">When you place an order, you can follow it here from payment to your door.</p><a class="btn" href="' . esc_url(wc_get_page_permalink('shop')) . '">Start shopping</a>';
     echo '</section>';
+    if (function_exists('mcc_offers')) mcc_offers();
     echo '<section class="mcc-card"><div class="mcc-ch"><h3>My measurements</h3><a class="mcc-link" href="' . esc_url(wc_get_account_endpoint_url('measurements')) . '">' . ($m ? 'Update' : 'Add') . '</a></div>';
     if ($m) { echo '<div class="mcc-meas">'; foreach (['bust', 'waist', 'hips', 'length'] as $k) if (!empty($m[$k])) echo '<span><small>' . ucfirst($k) . '</small><b>' . esc_html($m[$k] . ' ' . ($m['unit'] ?? 'in')) . '</b></span>'; echo '</div><p class="mcc-muted">Saved ' . esc_html($m['updated'] ?? '') . '. Our tailors use these for made-to-measure pieces.</p>'; }
     else echo '<p class="mcc-muted">Save your bust, waist, hips and length once, and we use them for every made-to-measure order.</p>';

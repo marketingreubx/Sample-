@@ -231,3 +231,14 @@ button.mcs-row:hover b{color:var(--plum)}
 }
 /* phone: stop piece rows overflowing */
 .mcs-pi{min-width:0}
+/* everything clickable */
+.mcs-tap{cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s}
+.mcs-rk.mcs-tap:hover,.mcs-row.mcs-tap:hover,.mcs-feed .mcs-tap:hover{background:#faf5f7;border-radius:10px}
+.mcs-prodn.mcs-tap:hover b{color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+button.mcs-kpi{font:inherit;color:inherit;text-align:left;width:100%;border:1px solid var(--line);cursor:pointer}
+button.mcs-kpi:hover{box-shadow:0 8px 24px -14px rgba(63,28,46,.45);transform:translateY(-1px)}
+.mcs-kpi.hi.mcs-tap{border-color:transparent}
+.mcs-hid{font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#f1e4ea;color:var(--plum);padding:1px 6px;border-radius:6px}
+.mcs-ph{display:flex;gap:14px;align-items:center;margin:0 0 16px}.mcs-ph img{width:74px;height:94px;object-fit:cover;border-radius:10px;flex:none}.mcs-ph h2{margin:2px 0 6px}.mcs-ph small{color:var(--mute)}
+.mcs-form2 .full{grid-column:1/-1}.mcs-form2 textarea{resize:vertical}
+.mcs-actions{flex-wrap:wrap}

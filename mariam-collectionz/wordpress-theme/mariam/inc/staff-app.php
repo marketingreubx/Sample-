@@ -149,14 +149,14 @@ add_action('rest_api_init', function () {
     });
 
     $r('/staff/products', 'GET', function ($q) {
-        $args = ['limit' => 200, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC'];
+        $args = ['limit' => 200, 'status' => ['publish', 'draft'], 'orderby' => 'date', 'order' => 'DESC'];
         if ($s = sanitize_text_field((string) $q['q'])) $args['s'] = $s;
         $out = [];
         foreach (wc_get_products($args) as $p) {
             $out[] = ['id' => $p->get_id(), 'name' => $p->get_name(), 'price' => (float) $p->get_regular_price(), 'sale' => $p->get_sale_price() === '' ? null : (float) $p->get_sale_price(),
                 'stock' => $p->managing_stock() ? (int) $p->get_stock_quantity() : null, 'instock' => $p->is_in_stock(), 'img' => get_the_post_thumbnail_url($p->get_id(), 'thumbnail'),
                 'sizes' => function_exists('mc_sizes') ? mc_sizes($p->get_id()) : [], 'cat' => implode(', ', wp_list_pluck(get_the_terms($p->get_id(), 'product_cat') ?: [], 'name')),
-                'edit' => current_user_can('edit_post', $p->get_id()) ? get_edit_post_link($p->get_id(), 'raw') : ''];
+                'edit' => current_user_can('edit_post', $p->get_id()) ? get_edit_post_link($p->get_id(), 'raw') : '', 'live' => $p->get_status() === 'publish'];
         }
         return $out;
     });
