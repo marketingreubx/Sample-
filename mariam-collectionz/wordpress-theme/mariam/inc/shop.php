@@ -52,7 +52,7 @@ function mc_add() {
     if (!$p || !$p->is_purchasable() || !$p->is_in_stock()) wp_send_json_error('Sorry, this piece is sold out.');
     if (!in_array($_REQUEST['mc_size'], mc_sizes($id), true)) wp_send_json_error('Please choose a size.');
     if (!WC()->cart->add_to_cart($id, 1)) wp_send_json_error('Could not add to bag.');
-    wp_send_json_success(['count' => WC()->cart->get_cart_contents_count(), 'cart' => wc_get_cart_url(), 'checkout' => wc_get_checkout_url()]);
+    wp_send_json_success(['count' => WC()->cart->get_cart_contents_count(), 'total' => wp_strip_all_tags(WC()->cart->get_cart_total()), 'cart' => wc_get_cart_url(), 'checkout' => wc_get_checkout_url()]);
 }
 add_filter('woocommerce_add_to_cart_fragments', function ($f) { $n = WC()->cart->get_cart_contents_count(); $f['b.mc-cart-n'] = '<b class="mc-cart-n" data-n="' . $n . '">' . $n . '</b>'; return $f; });
 

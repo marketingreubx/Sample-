@@ -111,7 +111,7 @@ function mcc_offers() {
         $codes[] = ['code' => strtoupper($c->get_code()), 'off' => $c->get_discount_type() === 'percent' ? (float) $c->get_amount() . '% off' : '₦' . number_format((float) $c->get_amount()) . ' off', 'min' => (float) $c->get_minimum_amount(), 'exp' => $exp ? $exp->date_i18n('j M') : ''];
     }
     $sale = array_slice(wc_get_product_ids_on_sale(), 0, 4);
-    echo '<section class="mcc-card mcc-wide mcc-offers"><div class="mcc-ch"><h3>Offers for you</h3><a class="mcc-link" href="' . esc_url(wc_get_page_permalink('shop')) . '">Shop</a></div>';
+    echo '<section class="mcc-card mcc-wide mcc-offers"><div class="mcc-ch"><h3>Offers for you</h3><a class="mcc-link" href="' . esc_url(wc_get_account_endpoint_url('store')) . '">Shop</a></div>';
     if ($codes) { echo '<div class="mcc-codes">'; foreach (array_slice($codes, 0, 4) as $c) echo '<button type="button" class="mcc-code" data-code="' . esc_attr($c['code']) . '" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.code);this.querySelector(\'em\').textContent=\'Copied\'"><b>' . esc_html($c['code']) . '</b><span>' . esc_html($c['off'] . ($c['min'] ? ' orders over ₦' . number_format($c['min']) : '') . ($c['exp'] ? ' · ends ' . $c['exp'] : '')) . '</span><em>Tap to copy</em></button>'; echo '</div>'; }
     $free = (float) get_option('mc_free_ship', 300000);
     echo '<p class="mcc-muted">Free delivery on orders over ₦' . number_format($free ?: 300000) . '.' . ($codes ? ' Use a code at checkout.' : ' New codes and early access to drops appear here first.') . '</p>';

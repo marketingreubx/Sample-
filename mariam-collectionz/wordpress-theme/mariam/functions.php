@@ -11,6 +11,7 @@ require_once get_template_directory() . '/inc/staff-app.php';
 require_once get_template_directory() . '/inc/staff-more.php';
 require_once get_template_directory() . '/inc/client.php';
 require_once get_template_directory() . '/inc/autologin.php';
+require_once get_template_directory() . '/inc/dash.php';
 require_once get_template_directory() . '/inc/pixel.php';
 require_once get_template_directory() . '/inc/checkout.php';
 require_once get_template_directory() . '/inc/mobile.php';
@@ -80,7 +81,7 @@ function mc_banner($title, $eyebrow = '', $img = 'leaf-kaftan.jpg', $text = '', 
     echo '<section class="pb2" style="--bg:' . $m[1] . '"><div class="pb2-ghost">' . $m[2] . '</div><div class="pb2-floor"></div><div class="pb2-in"><nav class="pb2-cr"><a href="' . esc_url(home_url('/')) . '">Home</a><span>/</span>' . esc_html($title) . '</nav>' . ($eyebrow ? '<small>' . esc_html($eyebrow) . '</small>' : '') . '<h1>' . esc_html($title) . '</h1>' . ($text ? '<p>' . esc_html($text) . '</p>' : '') . '</div><div class="pb2-m pb2-run" data-i="' . $i . '"><div class="pb2-row">' . implode('', array_map(function ($x) { return '<figure><img src="' . esc_url(mc_img('hero-' . $x[0] . '.webp')) . '" alt="" draggable="false"></figure>'; }, $L)) . '</div></div></section>';
 }
 function mc_page_banner() {
-    if (is_front_page()) return;
+    if (is_front_page() || (function_exists('mc_is_dash') && mc_is_dash())) return;
     if (is_shop()) mc_banner('New In', 'The collection', 'striped-set.jpg', 'Hand-woven aso-oke, finished by hand in small batches. Every piece ships from Abuja.', 'center 30%');
     elseif (is_product_category()) { $t = get_queried_object(); $m = ['kaftans' => ['leaf-kaftan-2.jpg', 'Floor-length, generous and easy to wear. Hand-appliquéd, beaded or fringed.', 'center 40%'], 'sets' => ['blue-overall.jpg', 'Tailored two-piece sets in strip-woven cloth. Wear together or split.', 'center 35%'], 'occasion' => ['gown.jpg', 'Lace, pearl and pleated satin for weddings and big days. Made to measure on request.', 'center 30%']][$t->slug] ?? ['leaf-kaftan.jpg', '', 'center 30%']; mc_banner($t->name, 'Shop', $m[0], $m[1], $m[2]); }
     elseif (is_search()) mc_banner('Search', 'Results', 'gold-kaftan.jpg', get_search_query());

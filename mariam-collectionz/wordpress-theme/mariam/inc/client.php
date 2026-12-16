@@ -46,7 +46,7 @@ add_action('woocommerce_account_dashboard', function () {
     $unread = get_user_meta($id, 'mc_msgs_cust_unread', true) === '1';
     echo '<section class="mcc-hero"><div><img class="mcc-logo" src="' . esc_url(mc_img('logo-white.png')) . '" alt="Mariam Collectionzz"><p class="mcc-eye">Member since ' . esc_html(mcc_member_since($u)) . '</p><h2>Hello, ' . esc_html($name) . '</h2><p>Your orders, saved pieces and fit details, all in one place.</p></div>';
     echo '<div class="mcc-stats"><a href="' . esc_url(wc_get_account_endpoint_url('orders')) . '"><b>' . (int) $orders . '</b><small>Orders</small></a><a href="' . esc_url(wc_get_account_endpoint_url('orders')) . '"><b>' . count($open) . '</b><small>On the way</small></a><a href="' . esc_url(wc_get_account_endpoint_url('wishlist')) . '"><b>' . count($wish) . '</b><small>Saved</small></a><div><b>' . wp_strip_all_tags(wc_price($spent, ['decimals' => 0])) . '</b><small>Total spent</small></div></div></section>';
-    echo '<div class="mcc-quick"><a href="' . esc_url(wc_get_page_permalink('shop')) . '">' . mcc_icon('orders') . 'Shop new in</a><a href="' . esc_url(wc_get_account_endpoint_url('messages')) . '">' . mcc_icon('messages') . 'Message us</a><a href="' . esc_url(wc_get_account_endpoint_url('measurements')) . '">' . mcc_icon('measurements') . 'My measurements</a><a href="tel:+234' . esc_attr(ltrim(MC_PHONE, '0')) . '">' . mcc_icon('messages') . 'Call us</a></div>';
+    echo '<div class="mcc-quick"><a href="' . esc_url(wc_get_account_endpoint_url('store')) . '">' . mcc_icon('orders') . 'Shop new in</a><a href="' . esc_url(wc_get_account_endpoint_url('messages')) . '">' . mcc_icon('messages') . 'Message us</a><a href="' . esc_url(wc_get_account_endpoint_url('measurements')) . '">' . mcc_icon('measurements') . 'My measurements</a><a href="tel:+234' . esc_attr(ltrim(MC_PHONE, '0')) . '">' . mcc_icon('messages') . 'Call us</a></div>';
     echo '<div class="mcc-grid">';
     echo '<section class="mcc-card mcc-wide"><div class="mcc-ch"><h3>' . ($last ? 'Latest order #' . esc_html($last[0]->get_order_number()) : 'Your orders') . '</h3>';
     if ($last) {
@@ -55,7 +55,7 @@ add_action('woocommerce_account_dashboard', function () {
         foreach ($o->get_items() as $it) { if ($n++ > 2) break; $p = $it->get_product(); echo '<div class="mcc-oi">' . ($p ? get_the_post_thumbnail($p->get_id(), 'thumbnail') : '') . '<span><b>' . esc_html($it->get_name()) . '</b><small>Qty ' . (int) $it->get_quantity() . '</small></span></div>'; }
         echo '<div class="mcc-ot"><small>' . esc_html($o->get_date_created() ? $o->get_date_created()->date_i18n('j M Y') : '') . '</small><b>' . wp_kses_post($o->get_formatted_order_total()) . '</b></div></div>';
         mc_tracker($o);
-    } else echo '</div><p class="mcc-muted">When you place an order, you can follow it here from payment to your door.</p><a class="btn" href="' . esc_url(wc_get_page_permalink('shop')) . '">Start shopping</a>';
+    } else echo '</div><p class="mcc-muted">When you place an order, you can follow it here from payment to your door.</p><a class="btn" href="' . esc_url(wc_get_account_endpoint_url('store')) . '">Start shopping</a>';
     echo '</section>';
     if (function_exists('mcc_offers')) mcc_offers();
     echo '<section class="mcc-card"><div class="mcc-ch"><h3>My measurements</h3><a class="mcc-link" href="' . esc_url(wc_get_account_endpoint_url('measurements')) . '">' . ($m ? 'Update' : 'Add') . '</a></div>';
