@@ -17,7 +17,7 @@ fs.mkdirSync(DATA, { recursive: true }); fs.mkdirSync(UP, { recursive: true });
 const F = n => path.join(DATA, n + '.json');
 const read = (n, d) => { try { return JSON.parse(fs.readFileSync(F(n), 'utf8')); } catch { return d; } };
 const write = (n, v) => { const t = F(n) + '.tmp'; fs.writeFileSync(t, JSON.stringify(v, null, 1)); fs.renameSync(t, F(n)); };
-const cfg = () => ({ phone: E.STORE_PHONE || '09048312109', email: E.STORE_EMAIL || 'hello@mariamcollectionz.com', bank: E.BANK_DETAILS || '', paystackKey: PK, card: !!(PK && SK) });
+const cfg = () => ({ phone: E.STORE_PHONE || '09038232917', email: E.STORE_EMAIL || 'hello@mariamcollectionz.com', bank: E.BANK_DETAILS || '', paystackKey: PK, card: !!(PK && SK) });
 const clean = (s, n = 200) => String(s ?? '').replace(/[<>]/g, '').trim().slice(0, n);
 const uid = () => crypto.randomBytes(8).toString('hex');
 const shipping = (state, sub) => sub >= 300000 ? 0 : /lagos/i.test(state || '') ? 3500 : 6000;

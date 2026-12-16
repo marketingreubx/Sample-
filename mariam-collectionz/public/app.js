@@ -3,7 +3,7 @@ const NG=n=>'₦'+Number(n).toLocaleString('en-NG');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const api=async(u,o={})=>{const h={'Content-Type':'application/json'};const t=localStorage.mc_tok;if(t)h.Authorization='Bearer '+t;const r=await fetch(u,{...o,headers:h});let j={};try{j=await r.json()}catch{}if(!r.ok)throw Object.assign(new Error(j.error||'Something went wrong'),{status:r.status});return j};
 const IC={bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 016 0v2"/></svg>',user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',menu:'<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg>'};
-let products=[],cfg={phone:'09048312109'},me=null,cart=JSON.parse(localStorage.getItem('mc_cart')||'[]');
+let products=[],cfg={phone:'09038232917'},me=null,cart=JSON.parse(localStorage.getItem('mc_cart')||'[]');
 const prod=id=>products.find(p=>p.id===id);
 const SH=(st,sub)=>sub>=300000?0:/lagos/i.test(st||'')?3500:6000;
 const sub=()=>cart.reduce((s,i)=>s+(prod(i.id)?.price||0)*i.qty,0);
@@ -12,7 +12,7 @@ const stars=(a)=>{const f=Math.round(a);return `<span class="stars">${'★'.repe
 
 // ---- shell ----
 const PAGE=document.body.dataset.page||'';
-$('#hdr').innerHTML=`<div class="ann">Free delivery over ₦300,000 &nbsp;·&nbsp; Call or text 09048312109</div>
+$('#hdr').innerHTML=`<div class="ann">Free delivery over ₦300,000 &nbsp;·&nbsp; Call or text 09038232917</div>
 <header id="hd"><div class="wrap"><div class="nav1">
  <div class="l"><button class="ic" id="burger" aria-label="Menu">${IC.menu}</button><a class="txtlink" href="index.html#about" style="margin-left:.6rem">Our Story</a></div>
  <a class="brand" href="index.html" aria-label="Mariam Collectionz"><img src="img/logo.png" alt="Mariam Collectionz"></a>
@@ -26,10 +26,10 @@ $('#ftr').innerHTML=`<footer><div class="wrap"><div class="fg">
  <div><h4>Shop</h4><ul><li><a href="shop.html">New In</a></li><li><a href="shop.html?c=kaftans">Kaftans</a></li><li><a href="shop.html?c=sets">Sets</a></li><li><a href="shop.html?c=occasion">Occasion</a></li></ul></div>
  <div><h4>Account</h4><ul><li><a href="account.html">Sign in</a></li><li><a href="account.html#orders">My orders</a></li><li><a href="account.html#wishlist">Wishlist</a></li></ul></div>
  <div><h4>Help</h4><ul><li><a href="#" data-info="ship">Shipping &amp; returns</a></li><li><a href="index.html#about">Our story</a></li><li><a href="staff.html">Staff portal</a></li></ul></div>
- <div><h4>Contact</h4><ul><li><a href="tel:+2349048312109">09048312109</a></li><li><a href="mailto:hello@mariamcollectionz.com">hello@mariamcollectionz.com</a></li></ul></div>
+ <div><h4>Contact</h4><ul><li><a href="tel:+2349038232917">09038232917</a></li><li><a href="mailto:hello@mariamcollectionz.com">hello@mariamcollectionz.com</a></li></ul></div>
 </div><div class="copy"><span>© 2026 Mariam Collectionz</span><span>All rights reserved</span></div></div></footer>
 <div class="ov" id="ov"></div>
-<aside class="drawer left" id="mdrawer"><div class="dhead"><h3>Menu</h3><button class="x" data-close>&times;</button></div><div class="dbody mnav"><a href="shop.html">New In</a><a href="shop.html?c=kaftans">Kaftans</a><a href="shop.html?c=sets">Sets</a><a href="shop.html?c=occasion">Occasion</a><a href="index.html#looks">Shop the Looks</a><a href="index.html#about">Our Story</a><a href="account.html">My Account</a><a href="tel:+2349048312109">Call 09048312109</a></div></aside>
+<aside class="drawer left" id="mdrawer"><div class="dhead"><h3>Menu</h3><button class="x" data-close>&times;</button></div><div class="dbody mnav"><a href="shop.html">New In</a><a href="shop.html?c=kaftans">Kaftans</a><a href="shop.html?c=sets">Sets</a><a href="shop.html?c=occasion">Occasion</a><a href="index.html#looks">Shop the Looks</a><a href="index.html#about">Our Story</a><a href="account.html">My Account</a><a href="tel:+2349038232917">Call 09038232917</a></div></aside>
 <aside class="drawer" id="drawer"><div class="dhead"><h3>Your bag</h3><button class="x" data-close>&times;</button></div><div class="dbody" id="dbody"></div><div class="dfoot" id="dfoot"></div></aside>
 <div class="modal" id="modal"></div><div class="toast" id="toast"></div>`;
 if(PAGE==='shop'){const c=new URLSearchParams(location.search).get('c')||'all';$$('.pills [data-c]').forEach(a=>a.classList.toggle('on',a.dataset.c===c))}
@@ -40,7 +40,7 @@ document.addEventListener('keydown',e=>e.key==='Escape'&&closeAll());
 $('#burger').onclick=()=>{mdrawer.classList.add('on');ov.classList.add('on')};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 function openModal(html){modal.innerHTML='<button class="x" data-close>&times;</button>'+html;drawer.classList.remove('on');modal.classList.add('on');ov.classList.add('on')}
-document.addEventListener('click',e=>{if(e.target.closest('[data-info="ship"]')){e.preventDefault();openModal('<div class="done"><h2>Shipping &amp; returns</h2><p style="max-width:34rem;margin:1rem auto;color:#5a5055">Delivery within Lagos ₦3,500, other Nigerian states ₦6,000, free over ₦300,000. Orders ship within 5–10 working days as pieces are hand-finished. For international orders or fitting questions, call 09048312109. Unworn items may be exchanged within 7 days.</p></div>')}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-info="ship"]')){e.preventDefault();openModal('<div class="done"><h2>Shipping &amp; returns</h2><p style="max-width:34rem;margin:1rem auto;color:#5a5055">Delivery within Lagos ₦3,500, other Nigerian states ₦6,000, free over ₦300,000. Orders ship within 5–10 working days as pieces are hand-finished. For international orders or fitting questions, call 09038232917. Unworn items may be exchanged within 7 days.</p></div>')}});
 
 // ---- auth + wishlist ----
 function setMe(u){me=u;$$('[data-wn]').forEach(e=>{const n=u?u.wishlist.length:0;e.textContent=n;e.dataset.n=n});$$('.heart,.heartbtn').forEach(h=>h.classList.toggle('on',!!u&&u.wishlist.includes(h.dataset.heart)))}
@@ -125,7 +125,7 @@ function payCard(o,d){
 function finish(o,paid){
   cart=[];saveCart();loadProducts();
   openModal(`<div class="done"><span class="eyebrow">Thank you</span><h2>${paid?'Payment received':'Order placed'}</h2><div class="ref">${o.ref}</div>
-  ${paid?'<p style="color:#5a5055">Your payment was successful. We’ll be in touch about delivery.</p>':`<p style="color:#5a5055">To confirm your order, transfer <b>${NG(o.total)}</b> using reference <b>${o.ref}</b>:</p><div class="bankbox">${(o.bank||'Our bank details will be shared by phone shortly.').split('|').map(s=>esc(s.trim())).join('<br>')}</div><p style="font-size:.9rem;color:#5a5055">Then call or text <b>09048312109</b> with your reference so we can confirm and ship.</p>`}
+  ${paid?'<p style="color:#5a5055">Your payment was successful. We’ll be in touch about delivery.</p>':`<p style="color:#5a5055">To confirm your order, transfer <b>${NG(o.total)}</b> using reference <b>${o.ref}</b>:</p><div class="bankbox">${(o.bank||'Our bank details will be shared by phone shortly.').split('|').map(s=>esc(s.trim())).join('<br>')}</div><p style="font-size:.9rem;color:#5a5055">Then call or text <b>09038232917</b> with your reference so we can confirm and ship.</p>`}
   <div style="margin-top:1.4rem;display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap">${me?'<a class="btn" href="account.html#orders">Track my order</a>':'<a class="btn" href="account.html">Create account to track</a>'}<button class="btn ghost" data-close>Continue shopping</button></div></div>`);
 }
 

@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 define('MC_VER', '1.0.0');
-define('MC_PHONE', '09048312109');
+define('MC_PHONE', '09038232917');
 require_once get_template_directory() . '/inc/shop.php';
 require_once get_template_directory() . '/inc/account.php';
 require_once get_template_directory() . '/inc/staff.php';
