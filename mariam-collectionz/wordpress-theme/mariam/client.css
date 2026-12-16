@@ -168,3 +168,9 @@ body.mc-dash main.wrap{padding-top:1.6rem!important}
 @media(max-width:700px){.dsh-grid{grid-template-columns:1fr 1fr;gap:.7rem}.dsh-logo img{height:38px}.dsh-bar nav a{padding:.5rem .8rem}.dsh-out{display:none!important}
  .dsh-pb{padding:.7rem .7rem .8rem}.dsh-pb>b{font-size:.92rem}.dsh-add{height:36px;font-size:11px}}
 body.mc.mc-dash:has(.dsh-pay.on) #mcai .mcai-fab{bottom:calc(86px + env(safe-area-inset-bottom))!important;transition:bottom .4s}
+/* ===== v62 account form fit ===== */
+.woocommerce-MyAccount-content select,.mcc-card select,.mcc-meas select{-webkit-appearance:none;appearance:none;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding-right:2.6rem!important;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23612f46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center/13px}
+.woocommerce-MyAccount-content input,.woocommerce-MyAccount-content textarea,.mcc-card *{min-width:0;max-width:100%}
+.mcc-card,.mcc-hero,.mcc-code,.mcc-last{overflow-wrap:anywhere}
+.dsh-pb>b,.dsh-sz{min-width:0;overflow-wrap:anywhere}

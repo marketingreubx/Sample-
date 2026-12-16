@@ -377,3 +377,19 @@ body.mcs::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:
  .mcs-tr>span:last-child{grid-row:2;align-self:end}
  .mcs-prodn b{white-space:normal}
 }
+/* ===== v62 form fit: arrows, clipping, overflow ===== */
+select.mcs-in,.mcs-form select,.mcs-form2 select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:40px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23612f46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/14px}
+select.mcs-in.xs{padding-right:30px!important;background-position:right 9px center;background-size:12px}
+.mcs-in{min-width:0;max-width:100%;text-overflow:ellipsis}textarea.mcs-in{text-overflow:clip;resize:vertical}
+.mcs-form>label,.mcs-form2>label,.mcs-two>label,.mcs-form label,.st-zone>label,.pos-adj label{min-width:0}
+.mcs-form2,.mcs-two,.st-m,.pos-lr,.pos-ln{min-width:0}.mcs-form2>*,.mcs-two>*{min-width:0}
+.mcs-row b,.mcs-row small,.mcs-line b,.mcs-line small,.mcs-prodn b,.mcs-prodn small,.mcs-rank b,.mcs-feed p,.mcs-hb span,.mcs-box p,.mcs-n p,.mcs-oh h2,.pos-t b,.pos-ln b{overflow-wrap:anywhere;word-break:normal}
+.mcs-row>div:first-child,.mcs-line>div:first-child,.mcs-rank>*>span{min-width:0}
+.mcs-contact a,.mcs-contact button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcs-btn{max-width:100%}.mcs-chip{white-space:nowrap}
+.mcs-sheetin{overflow-x:hidden}.mcs-sheetin *{max-width:100%}.mcs-sheetin img{height:auto}
+.st-copy{overflow-wrap:anywhere}
+.mcs-note.bad{background:#fbeaea;border-color:#e8b9b9;color:var(--bad)}
+select.mcs-in,.mcs-form select,.mcs-form2 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23612f46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:14px!important}
+select.mcs-in.xs{background-position:right 9px center!important;background-size:12px!important}

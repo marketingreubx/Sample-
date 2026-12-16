@@ -132,7 +132,7 @@ add_action('rest_api_init', function () {
                 'ps_on' => ($ps['enabled'] ?? 'no') === 'yes', 'ps_test' => ($ps['testmode'] ?? 'yes') === 'yes', 'ps_test_pk' => $ps['test_public_key'] ?? '', 'ps_live_pk' => $ps['live_public_key'] ?? '',
                 'ps_test_sk' => mcs_mask($ps['test_secret_key'] ?? ''), 'ps_live_sk' => mcs_mask($ps['live_secret_key'] ?? ''), 'ps_ok' => class_exists('WC_Gateway_Paystack') || isset(WC()->payment_gateways()->payment_gateways()['paystack']),
                 'cod_on' => ($cod['enabled'] ?? 'no') === 'yes', 'webhook' => home_url('/wc-api/Tbz_WC_Paystack_Webhook/')],
-            'track' => ['pixel' => (string) get_option('mc_pixel_id', ''), 'ga' => (string) get_option('mc_ga', ''), 'tt' => (string) get_option('mc_ttpx', '')],
+            'track' => ['pixel' => (string) get_option('mc_pixel_id', ''), 'token' => mcs_mask(get_option('mc_pixel_token', '')), 'test' => (string) get_option('mc_pixel_test', ''), 'ga' => (string) get_option('mc_ga', ''), 'tt' => (string) get_option('mc_ttpx', '')],
         ];
     }, 'mcs_adm');
 
@@ -185,12 +185,22 @@ add_action('rest_api_init', function () {
             if (!$want && empty($q['bacs_on']) && empty($q['cod_on'])) return new WP_Error('bad', 'Keep at least one way to pay switched on.', ['status' => 400]);
         } elseif ($sec === 'track') {
             $px = preg_replace('/\D/', '', (string) $q['pixel']); if ($px !== '' && strlen($px) < 10) return new WP_Error('bad', 'That Meta pixel ID looks too short. It is the long number in Meta Events Manager.', ['status' => 400]); update_option('mc_pixel_id', $px);
+            $tk = trim((string) ($q['token'] ?? '')); if ($tk === '-') update_option('mc_pixel_token', '', false); elseif ($tk !== '' && strpos($tk, '••••') !== 0) { if (!preg_match('/^[A-Za-z0-9_-]{40,}$/', $tk)) return new WP_Error('bad', 'That access token looks wrong. It is the long code from Events Manager, Settings, Conversions API, Generate access token.', ['status' => 400]); update_option('mc_pixel_token', $tk, false); }
+            $tc = preg_replace('/[^A-Za-z0-9_]/', '', (string) ($q['testcode'] ?? '')); update_option('mc_pixel_test', $tc, false);
             $ga = strtoupper(trim((string) $q['ga'])); if ($ga !== '' && !preg_match('/^G-[A-Z0-9]{4,}$/', $ga)) return new WP_Error('bad', 'Google Analytics IDs look like G-XXXXXXX.', ['status' => 400]); update_option('mc_ga', $ga);
             $tt = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) $q['tt'])); if ($tt !== '' && strlen($tt) < 10) return new WP_Error('bad', 'That TikTok pixel ID looks too short.', ['status' => 400]); update_option('mc_ttpx', $tt);
         } else return new WP_Error('bad', 'Unknown section', ['status' => 400]);
         if (function_exists('mcs_log')) mcs_log('Shop settings updated (' . $sec . ')', 'settings');
         if (function_exists('litespeed_purge_all')) litespeed_purge_all(); do_action('litespeed_purge_all'); wp_cache_flush();
         return ['ok' => true];
+    }, 'mcs_adm');
+
+    $r('/staff/track/test', 'POST', function () {
+        if (!mcp_id()) return new WP_Error('bad', 'Save your pixel ID first.', ['status' => 400]);
+        if (!mcp_token()) return new WP_Error('bad', 'Save your access token first.', ['status' => 400]);
+        $res = mcp_capi([['PageView', ['test' => 'staff'], 'qa' . wp_generate_password(8, false)]], true);
+        if (empty($res['ok'])) return new WP_Error('fb', $res['msg'] ?? 'Facebook did not accept the test.', ['status' => 400]);
+        return $res;
     }, 'mcs_adm');
 
     /* ---------- products ---------- */
