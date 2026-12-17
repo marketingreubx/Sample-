@@ -64,7 +64,6 @@ final class AWC {
 		add_action( 'wp_footer', array( __CLASS__, 'footer_ui' ) );
 
 		// Loop: wishlist + quick view buttons.
-		add_action( 'woocommerce_before_shop_loop_item', array( __CLASS__, 'loop_buttons' ), 5 );
 		add_shortcode( 'awc_wishlist', function () { return '<div class="awc-wishlist" data-awc-wishlist><p class="awc-muted">Your wishlist is empty. Tap the heart on any abaya to save it here.</p></div>'; } );
 
 		// AJAX.
@@ -139,13 +138,14 @@ final class AWC {
 	public static function assets() {
 		$u = plugin_dir_url( __FILE__ ) . 'assets/';
 		wp_enqueue_style( 'awc', $u . 'awc.css', array(), self::VER );
-		wp_enqueue_script( 'awc', $u . 'awc.js', array( 'jquery' ), self::VER, true );
+		wp_enqueue_script( 'awc', $u . 'awc.js', array( 'jquery', 'wc-add-to-cart-variation' ), self::VER, true );
 		wp_enqueue_script( 'wc-cart-fragments' );
 		wp_localize_script( 'awc', 'AWC', array(
 			'ajax'     => WC_AJAX::get_endpoint( '%%endpoint%%' ),
 			'cartUrl'  => wc_get_cart_url(),
 			'checkout' => wc_get_checkout_url(),
 			'wa'       => self::opt( 'whatsapp' ),
+			'swatches' => self::swatches(),
 		) );
 	}
 
@@ -394,7 +394,7 @@ final class AWC {
 		ob_start();
 		$cart = WC()->cart;
 		if ( $cart->is_empty() ) {
-			echo '<div class="awc-empty"><p>Your bag is empty.</p><a class="awn-btn awn-btn--gold" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">Shop Abayas</a></div>';
+			echo '<div class="awc-empty"><p>Your bag is empty.</p><a class="awn-pill" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">Shop Abayas</a></div>';
 			return ob_get_clean();
 		}
 		self::tier_progress();
@@ -423,6 +423,9 @@ final class AWC {
 			$more = wc_get_products( array( 'limit' => 8, 'status' => 'publish', 'category' => $cats, 'exclude' => $in_cart, 'return' => 'ids', 'orderby' => 'rand' ) );
 			$ids  = array_unique( array_merge( $ids, $more ) );
 		}
+		if ( count( $ids ) < (int) self::opt( 'upsell_count' ) ) {
+			$ids = array_unique( array_merge( $ids, wc_get_products( array( 'limit' => 6, 'status' => 'publish', 'exclude' => $in_cart, 'return' => 'ids', 'featured' => true ) ), wc_get_products( array( 'limit' => 6, 'status' => 'publish', 'exclude' => $in_cart, 'return' => 'ids' ) ) ) );
+		}
 		$ids = array_slice( $ids, 0, (int) self::opt( 'upsell_count' ) );
 		if ( $ids ) {
 			echo '<div class="awc-upsell"><h4>Complete the look</h4><ul>';
@@ -440,7 +443,7 @@ final class AWC {
 		}
 		printf( '<p class="awc-row awc-row--total"><span>Total</span><span>%s</span></p>', wp_kses_post( wc_price( $cart->get_total( 'edit' ) ) ) );
 		echo '<p class="awc-muted">' . wp_kses_post( self::delivery_text() ) . '</p>';
-		printf( '<a class="awn-btn awn-btn--gold awc-block" href="%s">Checkout securely</a><a class="awc-viewcart" href="%s">View bag</a>', esc_url( wc_get_checkout_url() ), esc_url( wc_get_cart_url() ) );
+		printf( '<a class="awn-pill awc-block" href="%s">Checkout securely</a><a class="awc-viewcart" href="%s">View bag</a>', esc_url( wc_get_checkout_url() ), esc_url( wc_get_cart_url() ) );
 		echo '</footer>';
 		return ob_get_clean();
 	}
@@ -459,7 +462,7 @@ final class AWC {
 
 	/** Add simple or variable product to cart from the product form. */
 	public static function ajax_add() {
-		$pid = absint( $_POST['add-to-cart'] ?? $_POST['product_id'] ?? 0 );
+		$pid = absint( $_POST['awc_pid'] ?? $_POST['product_id'] ?? 0 );
 		$qty = max( 1, absint( $_POST['quantity'] ?? 1 ) );
 		$vid = absint( $_POST['variation_id'] ?? 0 );
 		$var = array();
@@ -481,21 +484,29 @@ final class AWC {
 	public static function ajax_drawer() { self::send_fragments(); }
 
 	public static function ajax_quickview() {
-		$p = wc_get_product( absint( $_GET['id'] ?? 0 ) );
-		if ( ! $p || 'publish' !== $p->get_status() ) { wp_die(); }
-		$sizes = $p->is_type( 'variable' ) ? implode( ' · ', (array) ( $p->get_variation_attributes()['pa_length'] ?? $p->get_variation_attributes()['Length'] ?? array() ) ) : '';
-		printf(
-			'<div class="awc-qv-grid"><div>%s</div><div><p class="awn-eyebrow">%s</p><h3>%s</h3><p class="awc-qv-price">%s</p><div class="awc-qv-desc">%s</div>%s<div class="awc-delivery"><p>%s</p></div><a class="awn-btn awn-btn--gold" href="%s">Choose length &amp; add to bag</a></div></div>',
-			$p->get_image( 'woocommerce_single' ),
-			esc_html( wp_strip_all_tags( wc_get_product_category_list( $p->get_id(), ', ' ) ) ),
-			esc_html( $p->get_name() ),
-			wp_kses_post( $p->get_price_html() ),
-			wp_kses_post( wpautop( $p->get_short_description() ) ),
-			$sizes ? '<p class="awc-muted">Lengths: ' . esc_html( $sizes ) . '</p>' : '',
-			wp_kses_post( self::delivery_text() ),
-			esc_url( $p->get_permalink() )
-		);
+		global $product, $post;
+		$product = wc_get_product( absint( $_GET['id'] ?? 0 ) );
+		if ( ! $product || 'publish' !== $product->get_status() ) { wp_die(); }
+		$post = get_post( $product->get_id() ); // phpcs:ignore
+		setup_postdata( $post );
+		echo '<div class="awc-qv-grid"><div class="awc-qv-img">' . $product->get_image( 'woocommerce_single' ) . '</div><div class="awc-qv-info product">'; // phpcs:ignore
+		printf( '<h3>%s</h3><p class="awc-qv-price">%s</p>', esc_html( $product->get_name() ), wp_kses_post( $product->get_price_html() ) );
+		woocommerce_template_single_add_to_cart();
+		echo '<div class="awc-delivery"><p>' . wp_kses_post( self::delivery_text() ) . '</p></div>';
+		printf( '<a class="awc-qv-more" href="%s">View full details →</a></div></div>', esc_url( $product->get_permalink() ) );
+		wp_reset_postdata();
 		wp_die();
+	}
+
+	/** Swatch colours for the Colour attribute (term name => hex). */
+	public static function swatches() {
+		return apply_filters( 'awc_swatches', array(
+			'black' => '#121212', 'white' => '#F3F2EE', 'navy' => '#1C2645', 'mocha' => '#7B6152', 'lilac' => '#B9A7DC',
+			'sage' => '#8FA394', 'dusty-rose' => '#B87B80', 'aqua' => '#7DB2B3', 'caramel' => '#B27A54', 'fuchsia' => '#C0196B',
+			'wine' => '#6C1B2B', 'olive' => '#55602F', 'black-sage' => 'linear-gradient(135deg,#121212 50%,#8FA394 50%)',
+			'black-fuchsia' => 'linear-gradient(135deg,#121212 50%,#C0196B 50%)', 'cocoa' => '#4A362F', 'slate' => '#4E535B',
+			'blush' => '#D7A898', 'plum' => '#5B2548', 'teal' => '#1F5E62', 'taupe' => '#A89A8D',
+		) );
 	}
 
 	public static function ajax_wishlist() {

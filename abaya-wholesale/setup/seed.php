@@ -130,7 +130,7 @@ foreach ( $cat_ids as $slug => $tid ) {
 // Cross-sells: other products in the same category.
 foreach ( wc_get_products( array( 'limit' => -1 ) ) as $p ) {
 	$same = wc_get_products( array( 'limit' => 3, 'category' => wp_get_post_terms( $p->get_id(), 'product_cat', array( 'fields' => 'slugs' ) ), 'exclude' => array( $p->get_id() ), 'return' => 'ids' ) );
-	$p->set_cross_sell_ids( $same ); $p->set_upsell_ids( $same ); $p->save();
+	$p->set_cross_sell_ids( $same ); $p->save();
 }
 
 // Pages.
@@ -155,7 +155,7 @@ if ( ! $menu ) {
 	$add = function ( $title, $url ) use ( $mid ) { return wp_update_nav_menu_item( $mid, 0, array( 'menu-item-title' => $title, 'menu-item-url' => $url, 'menu-item-status' => 'publish' ) ); };
 	$add( 'Shop', wc_get_page_permalink( 'shop' ) );
 	$add( 'New In', add_query_arg( 'orderby', 'date', wc_get_page_permalink( 'shop' ) ) );
-	foreach ( array( 'embellished-abayas' => 'Embellished', 'cape-butterfly' => 'Cape & Butterfly', 'belted-abayas' => 'Belted' ) as $s => $t ) { $add( $t, get_term_link( $s, 'product_cat' ) ); }
+	$add( 'Best Sellers', add_query_arg( 'orderby', 'popularity', wc_get_page_permalink( 'shop' ) ) );
 	$add( 'Wholesale', home_url( '/wholesale/' ) );
 }
 $loc = get_theme_mod( 'nav_menu_locations', array() );
