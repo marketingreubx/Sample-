@@ -42,7 +42,7 @@ function korvra_fields() {
 		'power_text' => ['Dark banner text', 'The Power Legging uses our firmest knit, so the only thing you think about is the bar.', 'textarea'],
 		'power_link' => ['Dark banner link', '/product/power-legging/', 'text'], 'power_img' => ['Dark banner image', '', 'image'],
 		'reviews' => ['Reviews from real customers, one per line: Name | Product | Stars 1 to 5 | What they said', '', 'textarea'],
-		'reviews_sample' => ['Sample reviews, one per line: Name | Text. Shown with a "sample" label until there are three real ones above', 'Amara O. | The leggings fit perfectly! They hug my body in all the right places without feeling too tight. Definitely ordering more colours.
+		'reviews_text' => ['Customer reviews without stars, one per line: Name | What they said', 'Amara O. | The leggings fit perfectly! They hug my body in all the right places without feeling too tight. Definitely ordering more colours.
 Deborah A. | I love how comfortable this set is. I wore it to the gym and didn\'t have to keep adjusting anything. 10/10!
 Chidinma E. | The quality is actually amazing. The fabric is soft, stretchy and not see-through. Worth every naira.
 Tolu M. | Finally found activewear that makes me feel confident at the gym. The fitting is everything!
@@ -107,13 +107,13 @@ function korvra_reviews() {
 	$c = [];
 	foreach (get_comments(['post_type' => 'product', 'type' => 'review', 'status' => 'approve', 'number' => 12, 'parent' => 0]) as $r) { $c[] = [$r->comment_author, get_the_title($r->comment_post_ID), (int) get_comment_meta($r->comment_ID, 'rating', true), $r->comment_content, get_permalink($r->comment_post_ID), get_post_thumbnail_id($r->comment_post_ID)]; }
 	foreach (array_filter(array_map('trim', explode("\n", kv('reviews')))) as $l) { $x = array_map('trim', explode('|', $l, 4)); if (4 === count($x) && $x[3]) { $c[] = [$x[0], $x[1], max(1, min(5, (int) $x[2])), $x[3], '', 0]; } }
-	$real = count($c) >= 3; $h = ''; $demo = [];
-	if (!$real) { foreach (array_filter(array_map('trim', explode("\n", get_theme_mod('korvra_reviews_sample', korvra_fields()['reviews_sample'][1])))) as $l) { $x = array_map('trim', explode('|', $l, 2)); if (2 === count($x) && $x[1]) { $demo[] = $x; } } }
-	if ($real) { foreach ($c as [$n, $p, $s, $t, $u, $m]) { $h .= '<li class="rvw"><div>' . ($s ? wc_get_rating_html($s) : '') . '<blockquote>' . esc_html(wp_trim_words($t, 36)) . '</blockquote><p><b>' . esc_html($n) . '</b>' . ($u ? '<a href="' . esc_url($u) . '">' . esc_html($p) . '</a>' : '<span>' . esc_html($p) . '</span>') . '</p></div></li>'; } }
-	elseif ($demo) { foreach ($demo as [$n, $t]) { $h .= '<li class="rvw"><div><blockquote>' . esc_html($t) . '</blockquote><p><b>' . esc_html($n) . '</b><span>Sample</span></p></div></li>'; } }
+	/* words customers sent us directly, with no star score */
+	foreach (array_filter(array_map('trim', explode("\n", kv('reviews_text')))) as $l) { $x = array_map('trim', explode('|', $l, 2)); if (2 === count($x) && $x[1]) { $c[] = [$x[0], '', 0, $x[1], '', 0]; } }
+	$h = '';
+	if ($c) { foreach ($c as [$n, $p, $s, $t, $u, $m]) { $h .= '<li class="rvw"><div>' . ($s ? wc_get_rating_html($s) : '') . '<blockquote>' . esc_html(wp_trim_words($t, 60)) . '</blockquote><p><b>' . esc_html($n) . '</b>' . ($u ? '<a href="' . esc_url($u) . '">' . esc_html($p) . '</a>' : ($p ? '<span>' . esc_html($p) . '</span>' : '')) . '</p></div></li>'; } }
 	else { foreach (array_filter(array_map('korvra_by_sku', ['KV-ROSEBRA', 'KV-GARNETLEG', 'KV-ANCHOR', 'KV-SAGELEG', 'KV-UNITARD', 'KV-JACKET', 'KV-LILACBRA', 'KV-TEALLEG'])) as $p) { $h .= '<li class="rvw rvw--ask"><a href="' . esc_url($p->get_permalink()) . '#reviews">' . $p->get_image('woocommerce_gallery_thumbnail', ['loading' => 'lazy', 'alt' => '']) . '<span><b>' . esc_html($p->get_name()) . '</b><span class="star-rating" aria-hidden="true"></span><u>Write a review</u></span></a></li>'; } }
 	if (!$h) { return; } $k = max(4, substr_count($h, '<li')); ?>
-<section class="revs" aria-labelledby="revs-h"><div class="wrap revs__h"><div><h2 class="h rv" id="revs-h"><?php echo $real ? 'What customers say' : ($demo ? 'Sample reviews' : 'Worn it? Tell us how it went'); ?></h2><?php if ($demo) { echo '<p>Example text while we set up the shop. Real customer reviews will replace it.</p>'; } ?></div><button type="button" class="link" data-hold aria-pressed="false">Pause</button></div>
+<section class="revs" aria-labelledby="revs-h"><div class="wrap revs__h"><div><h2 class="h rv" id="revs-h"><?php echo $c ? 'What customers say' : 'Worn it? Tell us how it went'; ?></h2></div><button type="button" class="link" data-hold aria-pressed="false">Pause</button></div>
 <div class="tick"><div class="tick__t" style="--n:<?php echo (int) $k * 1.6; ?>"><ul><?php echo $h; // phpcs:ignore ?></ul><ul aria-hidden="true" inert><?php echo $h; // phpcs:ignore ?></ul></div></div></section>
 <?php }
 
