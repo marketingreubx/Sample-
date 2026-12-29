@@ -118,6 +118,9 @@ remove_action('wp_head', 'print_emoji_detection_script', 7); remove_action('wp_p
 add_filter('wp_speculation_rules_configuration', fn($c) => is_array($c) ? ['mode' => 'prefetch', 'eagerness' => 'moderate'] : $c);
 /* forms with a one-time key must never come from the page cache */
 add_action('template_redirect', function () { if (is_page(['track-order', 'staff']) && !defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); } });
+/* The host's CDN ignores cookies, so it must not keep pages: a shopper would get another one's currency
+   or a signed-out page. LiteSpeed Cache on the server reads its own header and still keeps them. */
+add_action('send_headers', function () { if (!is_user_logged_in() && !headers_sent() && !preg_grep('/^cache-control:.*no-store/i', headers_list())) { header('Cache-Control: private, no-cache, max-age=0, must-revalidate'); } }, 99);
 /* each currency gets its own cached copy */
 add_filter('litespeed_vary_cookies', fn($l) => array_merge((array) $l, ['korvra_cur']));
 
