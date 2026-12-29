@@ -341,13 +341,15 @@ a,button,summary,label,select{touch-action:manipulation;-webkit-tap-highlight-co
 .cart_totals .woocommerce-shipping-totals td>*{grid-column:2;margin:0}
 .cart_totals .shipping-calculator-button{display:inline-block;padding-block:8px;text-decoration:underline;text-underline-offset:4px}}
 /* Phone banners keep the desktop picture: words on the left, subject on the right, no stacked block. */
-@media(max-width:760px){.hero{height:clamp(500px,calc(100svh - 108px),600px);min-height:0}
-.hero img{object-position:100% 50%}
-.hero::after{inset:0;background:linear-gradient(90deg,rgb(226 233 236/.6),transparent 66%)}
-.hero h1{font-size:clamp(27px,8.5vw,54px)}
-.hero p{font-size:15.5px;max-width:14.5em;margin:12px 0 18px}
-.hero .cta{display:grid;gap:8px;width:max-content}
-.hero__t{padding-bottom:22px}
+@media(max-width:760px){.hero{height:clamp(320px,98vw,600px);min-height:0;align-items:center}
+.hero img{object-position:100% 0}
+.hero::after{inset:0;background:linear-gradient(90deg,rgb(232 238 240/.45),transparent 60%)}
+.hero h1{font-size:7vw}
+.hero p{font-size:clamp(13.5px,3.7vw,21px);line-height:1.42;max-width:43vw;margin:10px 0 18px}
+.hero .cta{display:flex;flex-wrap:nowrap;gap:8px;width:max-content;max-width:none}
+.hero .cta .btn{flex:none;min-height:46px;padding:0 18px;font-size:14px}
+.hero .btn--line:not(:hover){background:rgb(240 244 245/.72)}
+.hero__t{padding-bottom:0}
 .ban{height:clamp(210px,58vw,330px)}
 .ban--s{height:140px}
 .ban img{object-position:var(--mp,30%) 35%!important}
@@ -374,18 +376,17 @@ a,button,summary,label,select{touch-action:manipulation;-webkit-tap-highlight-co
 .power--trio::after{inset:0;height:auto;background:linear-gradient(transparent 26%,rgb(12 14 15/.82) 62%,#0c0e0f 80%)}
 .power--trio .wrap{margin-top:0;padding-block:0 30px}
 .power--trio p{max-width:none}}
-@media(max-width:350px){.hero h1{font-size:25px}
-.hero p,.power p,.power--trio p{font-size:14px}
-.hero__t{padding-bottom:16px}
+@media(max-width:350px){.power p,.power--trio p{font-size:14px}
+.hero .cta .btn{padding-inline:14px}
+.hero h1{font-size:6.4vw}
 .power .cta{gap:8px}
-.power .cta .btn{padding-inline:15px}
-.hero .btn{min-height:44px}}
+.power .cta .btn{padding-inline:15px}}
 @media(max-height:480px) and (orientation:landscape) and (max-width:1080px){.head{position:static}
 .hero{min-height:300px;height:auto;align-items:center}
 .hero::after{display:none}
 .hero img{object-position:50% 30%}
 .hero h1{font-size:38px}
-.hero p{max-width:17em}
+.hero p{max-width:14em}
 .hero__t{padding-block:30px}
 .hero .cta{max-width:300px}
 .tiles{grid-template-columns:1.35fr 1fr 1fr}
