@@ -1,0 +1,3 @@
+<?php if (!defined('ABSPATH')) { exit; } get_header(); ?>
+<main id="main" class="wrap pg"><h1 class="page__t"><?php echo is_search() ? 'Results for "' . esc_html(get_search_query()) . '"' : (is_home() ? 'Journal' : wp_kses_post(get_the_archive_title())); ?></h1>
+<?php if (have_posts()) { echo '<div class="jr__g jr__g--all">'; while (have_posts()) { the_post(); echo '<a href="' . esc_url(get_permalink()) . '"><span>' . get_the_post_thumbnail(null, 'large') . '</span><b>' . esc_html(get_the_title()) . '</b><small>' . esc_html(get_the_excerpt()) . '</small></a>'; } echo '</div>'; the_posts_pagination(); } else { echo '<p>Nothing here yet.</p>'; } // phpcs:ignore ?></main><?php get_footer();

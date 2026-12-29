@@ -1,0 +1,3 @@
+<?php if (!defined('ABSPATH')) { exit; } get_header(); the_post(); ?>
+<main id="main" class="wrap pg art"><p class="art__d"><a href="<?php echo esc_url(home_url('/journal/')); ?>">Journal</a>, <?php echo esc_html(get_the_date()); ?></p><h1 class="page__t"><?php the_title(); ?></h1><?php if (has_post_thumbnail()) { the_post_thumbnail('full', ['class' => 'art__i']); } ?><div class="prose"><?php the_content(); ?></div>
+<section class="art__m"><h2 class="h">Shop the range</h2><?php korvra_loop(wc_get_products(['limit' => 4, 'status' => 'publish', 'orderby' => 'rand', 'category' => ['tops', 'bottoms']])); ?></section></main><?php get_footer();

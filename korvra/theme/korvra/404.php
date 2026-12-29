@@ -1,0 +1,2 @@
+<?php if (!defined('ABSPATH')) { exit; } get_header(); ?>
+<main id="main" class="wrap pg"><h1 class="page__t">We could not find that page</h1><p>It may have moved, or the product may have sold through. Try one of these.</p><p class="cta"><a class="btn" href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Shop everything</a><a class="btn btn--line" href="<?php echo esc_url(home_url('/contact/')); ?>">Contact us</a></p></main><?php get_footer();
