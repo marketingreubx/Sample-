@@ -9,6 +9,8 @@ add_action('after_setup_theme', function () {
 });
 
 add_filter('woocommerce_enqueue_styles', '__return_empty_array');
+/* a changed picture gets a new address, so the CDN cannot serve the old one */
+add_filter('theme_file_uri', fn($u, $f) => str_starts_with((string) $f, 'assets/img/') ? $u . '?v=' . @filemtime(get_theme_file_path($f)) : $u, 10, 2);
 add_action('wp_enqueue_scripts', function () {
 	$v = fn($f) => (string) @filemtime(get_theme_file_path($f));
 	wp_enqueue_style('korvra', get_theme_file_uri('assets/app.css'), [], $v('assets/app.css'));
