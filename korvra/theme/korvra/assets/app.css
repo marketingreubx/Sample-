@@ -369,7 +369,7 @@ a,button,summary,label,select{touch-action:manipulation;-webkit-tap-highlight-co
 .power--set .wrap{margin-top:0;padding-block:52vw 16px;grid-template-columns:minmax(0,1fr) clamp(146px,47vw,330px);grid-template-rows:none;gap:12px;align-items:end}
 .power--set h2{font-size:clamp(17px,5.65vw,44px);line-height:1;max-width:none}
 .power--set .power__t{align-self:end;padding-bottom:0}
-.power--set .power__t p{font-size:clamp(12.5px,3.5vw,19px);line-height:1.42;max-width:none;margin:9px 0 14px}
+.power--set .power__t p{font-size:clamp(12.5px,3.5vw,19px);text-wrap:balance;line-height:1.42;max-width:none;margin:9px 0 14px}
 .power--set .btn--white{min-height:44px;padding-inline:clamp(7px,3.4vw,28px);font-size:clamp(12px,3.4vw,16px);white-space:nowrap}
 .power--set .k-pair{padding:12px;border-radius:12px}
 .power--set .k-pair h3{font-size:15px;margin-bottom:6px}
