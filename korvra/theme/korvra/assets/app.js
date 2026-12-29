@@ -35,8 +35,9 @@ document.addEventListener('click', e => {
   if ((b = t.closest('[data-add]'))) return add([b.dataset.add], b);
   if ((b = t.closest('[data-remove],[data-q]'))) { const l = b.closest('.k-line'); const q = b.dataset.q ? +$('.k-qty span', l).textContent + +b.dataset.q : 0; bag.classList.add('wait'); return void post('qty', { key: l.dataset.key, qty: q }).then(paint).catch(fail); }
   if ((b = t.closest('[data-wish]'))) { if (!KV.nonce) return void (location.href = KV.account); return void fetch(KV.rest + 'korvra/v1/wishlist', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': KV.nonce }, body: JSON.stringify({ id: b.dataset.wish }) }).then(r => r.json()).then(r => { if (r.ok) $$(`[data-wish="${b.dataset.wish}"]`).forEach(x => x.setAttribute('aria-pressed', r.on)); }); }
+  if ((b = t.closest('[data-copy]'))) return void navigator.clipboard?.writeText(b.dataset.copy).then(() => { $('span', b).textContent = 'Copied'; }).catch(() => {});
+  if ((b = t.closest('[data-sl]'))) { const r = $('.card__t', b.parentElement); return r.scrollBy({ left: +b.dataset.sl * r.clientWidth, behavior: calm ? 'auto' : 'smooth' }); }
   if ((b = t.closest('[data-rail]'))) { const r = $('.rail', b.closest('section')); r.scrollBy({ left: +b.dataset.rail * r.clientWidth * .7, behavior: calm ? 'auto' : 'smooth' }); }
-  if ((b = t.closest('[data-dot]'))) { const s = b.closest('.look'); $$('[data-dot]', s).forEach(d => d.classList.toggle('on', d === b)); $$('[data-piece]', s).forEach(p => p.classList.toggle('on', p.dataset.piece === b.dataset.dot)); $(`[data-piece="${b.dataset.dot}"] select`, s)?.focus(); }
 });
 document.addEventListener('submit', e => {
   const f = e.target, btn = $('button[type=submit],button:not([type])', f), msg = $('.k-form__msg', f);
@@ -44,8 +45,11 @@ document.addEventListener('submit', e => {
   if (f.matches('[data-quick]')) { e.preventDefault(); bag.classList.add('wait'); post('add', { ids: [f.elements.id.value] }).then(paint).catch(fail); }
   else if (f.matches('[data-pair]')) { e.preventDefault(); const s = $$('[data-size]', f), miss = s.find(x => !x.value); if (miss) { say('Choose a size for both pieces.', true); return miss.focus(); } say(''); add(s.map(x => x.value), btn); }
   else if (f.matches('[data-buy]')) { e.preventDefault(); const id = f.elements.variation_id ? $('input[name=variation_id]:checked', f)?.value : f.elements['add-to-cart'].value; if (!id) return say('Choose a size first.', true); say(''); add([id], btn); }
-  else if (f.dataset.rest) { e.preventDefault(); btn.disabled = true; fetch(KV.rest + 'korvra/v1/' + f.dataset.rest, { method: 'POST', body: new FormData(f) }).then(r => r.json()).then(r => { say(r.message || 'Something went wrong. Please try again.', !r.ok); if (r.ok) { f.reset(); if (f.closest('#club')) keep(3650); } }).catch(() => say('We could not send that. Please try again.', true)).finally(() => btn.disabled = false); }
+  else if (f.dataset.rest) { e.preventDefault(); btn.disabled = true; fetch(KV.rest + 'korvra/v1/' + f.dataset.rest, { method: 'POST', body: new FormData(f) }).then(r => r.json()).then(r => { say(r.message || 'Something went wrong. Please try again.', !r.ok); if (r.ok) { f.reset(); if (f.closest('#club')) { keep(3650); $('.pop__a').hidden = true; $('.pop__d').hidden = false; $('.pop__c').focus(); } } }).catch(() => say('We could not send that. Please try again.', true)).finally(() => btn.disabled = false); }
 });
+
+/* card photos: arrows and dots follow the swipe */
+document.addEventListener('scroll', e => { const r = e.target; if (!r.matches?.('.card__t')) return; const n = Math.round(r.scrollLeft / r.clientWidth), w = r.parentElement; $$('.card__d i', w).forEach((d, i) => d.classList.toggle('on', i === n)); $$('[data-sl]', w).forEach(b => b.disabled = +b.dataset.sl < 0 ? n < 1 : n >= r.children.length - 1); }, { capture: true, passive: true });
 
 /* announcement bar */
 const bar = $('[data-bar]');

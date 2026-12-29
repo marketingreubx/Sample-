@@ -5,7 +5,7 @@ add_action('after_setup_theme', function () {
 	add_theme_support('title-tag'); add_theme_support('post-thumbnails'); add_theme_support('woocommerce');
 	add_theme_support('html5', ['search-form', 'gallery', 'caption', 'style', 'script']);
 	add_theme_support('align-wide'); add_theme_support('responsive-embeds');
-	register_nav_menus(['primary' => 'Header', 'footer-shop' => 'Footer: shop', 'footer-help' => 'Footer: help']);
+	register_nav_menus(['primary' => 'Header', 'footer-menu' => 'Footer: menu', 'footer-shop' => 'Footer: more', 'footer-help' => 'Footer: help']);
 });
 
 add_filter('woocommerce_enqueue_styles', '__return_empty_array');
@@ -35,8 +35,7 @@ function korvra_fields() {
 		'hero_img' => ['Hero image, wide', '', 'image'], 'hero_img_m' => ['Hero image, phone', '', 'image'],
 		'set_title' => ['Set banner heading', 'Better as a pair. Cheaper too.', 'text'],
 		'set_text' => ['Set banner text', 'Tops and bottoms are dyed to match. Take both and each one drops 15%.', 'textarea'],
-		'set_top' => ['Set banner: top SKU', 'KV-ROSEBRA', 'text'], 'set_bottom' => ['Set banner: bottom SKU', 'KV-ROSELEG', 'text'],
-		'set_img' => ['Set banner image', '', 'image'],
+		'set_link' => ['Set banner link', '/build-a-set/', 'text'], 'set_img' => ['Set banner image', '', 'image'],
 		'power_title' => ['Dark banner heading', 'Add ten pounds. Change nothing else.', 'text'],
 		'power_text' => ['Dark banner text', 'The Power Legging uses our firmest knit, so the only thing you think about is the bar.', 'textarea'],
 		'power_link' => ['Dark banner link', '/product/power-legging/', 'text'], 'power_img' => ['Dark banner image', '', 'image'],
@@ -84,6 +83,8 @@ add_action('init', function () { remove_action('woocommerce_before_checkout_form
 add_action('woocommerce_checkout_order_review', function () { if (wc_coupons_enabled()) { echo '<details class="k-code"><summary>Add a discount code</summary><div><label class="sr" for="k-code">Discount code</label><input id="k-code" type="text" autocomplete="off" placeholder="Discount code"><button type="button" class="btn btn--line" data-code="' . esc_attr(wp_create_nonce('apply-coupon')) . '">Apply</button></div><p role="status"></p></details>'; } }, 15);
 add_filter('gettext', fn($t, $s, $d) => 'woocommerce' === $d && isset(($m = ['Billing details' => 'Where should we send it?', 'Your order' => 'Your bag'])[$s]) && function_exists('is_checkout') && is_checkout() && !is_wc_endpoint_url() ? $m[$s] : $t, 10, 3);
 
+add_action('woocommerce_after_customer_login_form', function () { echo '<p class="staff-in">Work at Korvra? <a href="' . esc_url(home_url('/staff/')) . '">Staff sign in</a></p>'; });
+
 /* ---------- Small helpers ---------- */
 function korvra_logo() { return preg_replace('/<path fill="[^"]+"/', '<path fill="currentColor"', (string) file_get_contents(get_theme_file_path('assets/img/korvra-wordmark.svg'))); }
 function korvra_icon($n) {
@@ -105,7 +106,7 @@ function korvra_color($p) {
 function korvra_badges($p) {
 	$b = [];
 	if (!$p->is_in_stock()) { $b[] = ['Sold out', 'mute']; }
-	elseif ($p->is_on_sale()) { $r = (float) ($p->is_type('variable') ? $p->get_variation_regular_price('max') : $p->get_regular_price()); $b[] = ['Save ' . wp_strip_all_tags(wc_price($r - (float) $p->get_price(), ['decimals' => 0])), 'hot']; }
+	elseif ($p->is_on_sale()) { $r = (float) ($p->is_type('variable') ? $p->get_variation_regular_price('max') : $p->get_regular_price()); if ($r > 0) { $b[] = [round((1 - (float) $p->get_price() / $r) * 100) . '% off', 'hot']; } }
 	if ($p->get_total_sales() >= 25) { $b[] = ['Best seller', 'ink']; }
 	$h = ''; foreach ($b as [$t, $c]) { $h .= '<span class="badge badge--' . $c . '">' . esc_html($t) . '</span>'; }
 	return $h ? '<div class="badges">' . $h . '</div>' : '';
