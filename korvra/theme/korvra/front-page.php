@@ -22,5 +22,4 @@ $get = fn($a) => wc_get_products($a + ['status' => 'publish', 'visibility' => 'c
 <section class="sec wrap sup" data-sup><div class="sup__q"><h2 class="h rv">How much support do you need?</h2><p>Slide to match your session. We will show the bras built for it.</p><input type="range" min="1" max="3" value="2" step="1" aria-label="Support level" aria-valuetext="Medium"><div class="sup__m"><span>Light</span><span>Medium</span><span>High</span></div></div>
 <?php foreach ([1 => ['Light', 'Yoga, stretching, walking.'], 2 => ['Medium', 'Lifting, cycling, classes.'], 3 => ['High', 'Running, jumping, sprints.']] as $lv => [$l, $d]) { ?><div class="sup__r" data-lv="<?php echo (int) $lv; ?>" <?php echo 2 === $lv ? '' : 'hidden'; ?>><p><b><?php echo esc_html($l); ?> support</b> <?php echo esc_html($d); ?></p><?php korvra_loop(array_slice(array_values(array_filter($get(['category' => ['sports-bras', 'one-pieces'], 'limit' => 20, 'orderby' => 'menu_order', 'order' => 'ASC']), fn($p) => (int) $p->get_meta('_korvra_support') === $lv)), 0, 2)); ?></div><?php } ?></section>
 
-<?php korvra_faq(); korvra_reviews(); ?>
 </main><?php get_footer();
