@@ -439,3 +439,12 @@ a,button,summary,label,select{touch-action:manipulation;-webkit-tap-highlight-co
 .power--trio p{max-width:20em}
 .power h2,.power--trio h2{font-size:32px}
 .power--set h2{font-size:27px}}
+
+/* account: order page and notices */
+.woocommerce-MyAccount-content mark,.woocommerce-order mark{background:none;color:inherit;font-weight:700}
+@media(max-width:760px){.woocommerce-info:has(>.button),.woocommerce-message:has(>.button){display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.woocommerce-info>.button,.woocommerce-message>.button{order:1;float:none;margin:0}
+.woocommerce-orders-table__cell-order-total{gap:.3em}
+.woocommerce-orders-table__cell-order-total::before{margin-right:auto}
+.woocommerce-orders-table th[scope=row]{display:block;border:0;padding:4px 0}}
+input[type=search]::-webkit-search-cancel-button{display:none}
