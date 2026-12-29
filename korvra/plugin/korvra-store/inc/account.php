@@ -17,7 +17,7 @@ add_action('woocommerce_account_wishlist_endpoint', function () {
 add_action('woocommerce_account_rewards_endpoint', function () {
 	$u = get_current_user_id(); $n = korvra_points($u); $need = (int) korvra_opt('points_block'); ?>
 	<div class="k-points"><div><strong><?php echo esc_html(number_format_i18n($n)); ?></strong><span>points</span></div>
-	<div><p>You earn one point for every $1 spent, added when your order is completed. Every <?php echo (int) $need; ?> points is worth <?php echo wp_kses_post(wc_price(korvra_opt('points_value'))); ?>.</p>
+	<div><p>You earn one point for every US$1 spent, added when your order is completed. Every <?php echo (int) $need; ?> points is worth <?php echo wp_kses_post(wc_price(korvra_opt('points_value'))); ?>.</p>
 	<form method="post"><?php wp_nonce_field('korvra_redeem'); ?><input type="hidden" name="korvra_do" value="redeem"><button class="btn" <?php disabled($n < $need); ?>>Redeem <?php echo (int) $need; ?> points</button></form></div></div>
 	<?php
 	$codes = [];

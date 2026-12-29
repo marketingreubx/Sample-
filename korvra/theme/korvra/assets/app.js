@@ -1,7 +1,12 @@
 (() => {
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money = n => KV.cur + n.toFixed(2);
+const money = (n, d = 2) => { n *= KV.rate || 1; return KV.cur + (d ? n : Math.ceil(+n.toFixed(2))).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+/* a page kept by the browser from before the currency changed: load it fresh, once */
+const curNow = () => { const c = document.cookie.match(/korvra_cur=([A-Z]{3})/)?.[1]; if (c && c !== KV.code && sessionStorage.kvcur !== c + location.href) { sessionStorage.kvcur = c + location.href; location.reload(); } };
+curNow(); addEventListener('pageshow', e => e.persisted && curNow());
+document.addEventListener('click', e => document.querySelectorAll('.cur[open]').forEach(d => d.contains(e.target) || (d.open = false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.cur[open]').forEach(d => { d.open = false; d.firstElementChild.focus(); }); });
 const post = (e, d) => { const b = new FormData(); for (const [k, v] of Object.entries(d || {})) [].concat(v).forEach(x => b.append(Array.isArray(v) ? k + '[]' : k, x)); return fetch(KV.ajax.replace('%%e%%', 'korvra_' + e), { method: 'POST', body: b, credentials: 'same-origin' }).then(r => { if (!r.ok) throw Error(); return r.json(); }); };
 
 /* overlays */
@@ -80,7 +85,7 @@ $$('[data-build]').forEach(w => { const bar = $('.k-build__bar', w), btn = $('.b
 /* shop filters */
 const ff = $('[data-filter]'); if (ff) { let t; const go = () => { $$('[type=hidden][name^=filter_]', ff).forEach(h => h.value = $$(`[data-list=${h.name}]:checked`, ff).map(x => x.value).join(',')); const q = new URLSearchParams(new FormData(ff)); [...q].forEach(([k, v]) => { if (!v || v === 'menu_order') q.delete(k); }); if (!q.get('filter_size')) q.delete('query_type_size'); if (!q.get('filter_color')) q.delete('query_type_color'); const u = ff.action + (q.size ? '?' + q : ''); const res = $('[data-results]'); res.classList.add('wait');
     fetch(u).then(r => r.text()).then(h => { const d = new DOMParser().parseFromString(h, 'text/html'), n = $('[data-results]', d); if (!n) return void (location.href = u); res.innerHTML = n.innerHTML; $('.filters summary').innerHTML = $('.filters summary', d).innerHTML; $('.shop__h h1').textContent = $('.shop__h h1', d).textContent; const c = $('.filters .link', d), old = $('.link', ff); old?.remove(); if (c) ff.append(c); history.replaceState(null, '', u); }).catch(() => location.href = u).finally(() => res.classList.remove('wait')); };
-  ff.addEventListener('input', e => { if (e.target.matches('[data-price]')) { $('output', ff).textContent = e.target.value; $('[name=max_price]', ff).value = +e.target.value < 100 ? e.target.value : ''; } clearTimeout(t); t = setTimeout(go, e.target.type === 'range' ? 350 : 60); }); ff.onsubmit = e => { e.preventDefault(); go(); }; if (innerWidth < 1080) $('.filters').open = false; }
+  ff.addEventListener('input', e => { if (e.target.matches('[data-price]')) { $('output', ff).textContent = money(+e.target.value, 0); $('[name=max_price]', ff).value = +e.target.value < 100 ? e.target.value : ''; } clearTimeout(t); t = setTimeout(go, e.target.type === 'range' ? 350 : 60); }); ff.onsubmit = e => { e.preventDefault(); go(); }; if (innerWidth < 1080) $('.filters').open = false; }
 
 /* checkout add-on */
 document.addEventListener('change', e => { if (e.target.id === 'korvra-bump') { e.target.disabled = true; post('bump').then(() => window.jQuery?.(document.body).trigger('update_checkout')).then(() => { e.target.disabled = false; }).catch(() => { e.target.disabled = false; e.target.checked = !e.target.checked; }); } });

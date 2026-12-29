@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Korvra Store
  * Description: Set pricing, free gift, order add-on, rewards, wishlist, returns, contact inbox and the staff dashboard for the Korvra shop.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
  * Text Domain: korvra
  */
 if (!defined('ABSPATH')) { exit; }
 
-define('KORVRA_VER', '1.0.0');
+define('KORVRA_VER', '1.1.0');
 define('KORVRA_DIR', plugin_dir_path(__FILE__));
 
 add_action('before_woocommerce_init', function () {
@@ -54,5 +54,5 @@ add_action('init', 'korvra_register');
 
 add_action('plugins_loaded', function () {
 	if (!class_exists('WooCommerce')) { return; }
-	foreach (['cart', 'sets', 'rewards', 'forms', 'account', 'staff', 'settings'] as $f) { require KORVRA_DIR . "inc/$f.php"; }
+	foreach (['currency', 'cart', 'sets', 'rewards', 'forms', 'account', 'staff', 'settings'] as $f) { require KORVRA_DIR . "inc/$f.php"; }
 });

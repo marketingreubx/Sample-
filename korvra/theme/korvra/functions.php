@@ -17,7 +17,7 @@ add_action('wp_enqueue_scripts', function () {
 	wp_add_inline_script('korvra', 'window.KV=' . wp_json_encode([
 		'ajax' => class_exists('WC_AJAX') ? WC_AJAX::get_endpoint('%%e%%') : '', 'rest' => esc_url_raw(rest_url()), 'home' => home_url('/'),
 		'nonce' => is_user_logged_in() ? wp_create_nonce('wp_rest') : '', 'account' => class_exists('WooCommerce') ? wc_get_page_permalink('myaccount') : '',
-		'cur' => function_exists('get_woocommerce_currency_symbol') ? html_entity_decode(get_woocommerce_currency_symbol()) : '$',
+		'cur' => function_exists('korvra_cur') ? korvra_cur_symbol(korvra_cur()) : '$', 'code' => function_exists('korvra_cur') ? korvra_cur() : 'USD', 'rate' => function_exists('korvra_cur') ? korvra_cur_rates()[korvra_cur()] : 1,
 	]) . ';', 'before');
 });
 add_action('wp_head', function () {
@@ -61,7 +61,7 @@ function korvra_icon($n) {
 	$p = [
 		'search' => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>', 'user' => '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.6-4 3.6-6.5 7.500-6.500s6.900 2.500 7.500 6.500"/>',
 		'bag' => '<path d="M5 8h14l1 13H4L5 8Z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/>', 'heart' => '<path d="M12 20.500S3.500 15.600 3.500 9.400A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.500c0 6.200-8.500 11.100-8.500 11.100Z"/>',
-		'menu' => '<path d="M3 7h18M3 13h18M3 19h12"/>', 'x' => '<path d="m5 5 14 14M19 5 5 19"/>', 'left' => '<path d="m15 5-7 7 7 7"/>', 'right' => '<path d="m9 5 7 7-7 7"/>', 'sliders' => '<path d="M3 7h10M19 7h2M3 17h3M12 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/>',
+		'menu' => '<path d="M3 7h18M3 13h18M3 19h12"/>', 'x' => '<path d="m5 5 14 14M19 5 5 19"/>', 'down' => '<path d="m5 9 7 7 7-7"/>', 'left' => '<path d="m15 5-7 7 7 7"/>', 'right' => '<path d="m9 5 7 7-7 7"/>', 'sliders' => '<path d="M3 7h10M19 7h2M3 17h3M12 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/>',
 	];
 	return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' . ($p[$n] ?? '') . '</svg>';
 }

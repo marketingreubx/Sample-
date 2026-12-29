@@ -176,6 +176,7 @@ function korvra_drawer_html() {
 		<?php foreach ($cart->get_fees() as $f) { printf('<p class="k-row k-row--save"><span>%s</span><span>%s</span></p>', esc_html($f->name), wp_kses_post(wc_price($f->total))); } ?>
 		<?php if ($cart->get_discount_total() > 0) { printf('<p class="k-row k-row--save"><span>Code</span><span>-%s</span></p>', wp_kses_post(wc_price($cart->get_discount_total()))); } ?>
 		<p class="k-row k-row--t"><span>Subtotal</span><span><?php echo wp_kses_post(wc_price(max(0, $cart->get_displayed_subtotal() - $cart->get_discount_total() + $cart->get_fee_total()))); ?></span></p>
+		<?php echo korvra_cur_note(); // phpcs:ignore ?>
 		<a class="btn btn--full" href="<?php echo esc_url(wc_get_checkout_url()); ?>">Go to checkout</a>
 		<a class="link" href="<?php echo esc_url(wc_get_cart_url()); ?>">View bag</a>
 	</div>
