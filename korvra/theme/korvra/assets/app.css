@@ -363,13 +363,22 @@ a,button,summary,label,select{touch-action:manipulation;-webkit-tap-highlight-co
 .power h2,.power--trio h2,.power--set h2{font-size:clamp(28px,8.2vw,54px)}
 .power p,.power--trio p{font-size:15.5px;line-height:1.5;max-width:18em;margin:12px 0 18px}
 .power--set{min-height:0}
-.power--set>picture{height:clamp(410px,112vw,640px);max-height:none}
-.power--set>picture img{object-position:35% 50%}
-.power--set::after{height:clamp(411px,calc(112vw + 1px),641px);background:linear-gradient(transparent 76%,#0c0e0f),linear-gradient(90deg,rgb(12 14 15/.88),rgb(12 14 15/.1) 72%)}
-.power--set .wrap{margin-top:calc(clamp(410px,112vw,640px)*-1);padding-block:0 28px;grid-template-rows:clamp(410px,112vw,640px) auto;gap:0}
-.power--set h2{font-size:clamp(23px,7.3vw,50px);max-width:6.2em}
-.power--set .power__t{align-self:end;padding-bottom:26px}
-.power--set .power__t p{max-width:12.5em}
+.power--set>picture{position:absolute;inset:0 0 auto;height:118vw;max-height:none}
+.power--set>picture img{object-position:50% 0}
+.power--set::after{inset:0;height:auto;background:linear-gradient(90deg,rgb(12 14 15/.6),transparent 62%),linear-gradient(transparent 36vw,rgb(12 14 15/.34) 66vw,rgb(12 14 15/.6) 96vw,#0c0e0f 117vw)}
+.power--set .wrap{margin-top:0;padding-block:57vw 18px;grid-template-rows:none;gap:16px}
+.power--set h2{font-size:clamp(23px,7.5vw,54px);max-width:none}
+.power--set .power__t p{font-size:clamp(14px,3.75vw,20px);max-width:22em;margin:9px 0 14px}
+.power--set .btn--white{min-height:46px}
+.power--set .k-pair{padding:14px 16px 16px}
+.power--set .k-pair h3{font-size:16px;margin-bottom:4px}
+.power--set .k-pair__i{grid-template-columns:42px 1fr 88px;gap:12px;padding-block:5px}
+.power--set .k-pair__i img{width:42px;height:50px}
+.power--set .k-pair__i div{font-size:15px;line-height:1.3}
+.power--set .k-pair__t{margin-top:6px;padding-top:12px;flex-wrap:nowrap}
+.power--set .k-pair__t strong{font-size:20px}
+.power--set .k-pair__t .btn{min-height:46px;flex:none;padding-inline:clamp(16px,5.6vw,28px)}
+.power--set .k-pair__t small{white-space:nowrap}
 .power--trio{display:grid;align-items:end;min-height:clamp(440px,122vw,680px)}
 .power--trio>picture{position:absolute;inset:0;height:80%;max-height:none}
 .power--trio>picture img{object-position:50% 0}
@@ -398,8 +407,8 @@ a,button,summary,label,select{touch-action:manipulation;-webkit-tap-highlight-co
 .power--set{min-height:0}
 .power--set>picture{height:340px}
 .power--set>picture img{object-position:50% 14%}
-.power--set::after{height:341px}
-.power--set .wrap{margin-top:-340px;grid-template-rows:340px auto}
+.power--set::after{background:linear-gradient(90deg,rgb(12 14 15/.88),rgb(12 14 15/.1) 72%),linear-gradient(transparent 240px,#0c0e0f 339px)}
+.power--set .wrap{padding-block:70px 24px}
 .power--trio>picture{height:100%}
 .power--trio>picture img{object-position:50% 22%}
 .power--trio::after{background:linear-gradient(80deg,rgb(12 14 15/.92) 20%,rgb(12 14 15/.1) 80%)}
