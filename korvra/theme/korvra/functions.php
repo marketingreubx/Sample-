@@ -30,9 +30,10 @@ add_action('wp_head', function () {
 function korvra_fields() {
 	return [
 		'bar' => ['Announcements (one per line)', "Free delivery on orders of \$100 or more\nAny top and bottom together: 15% off both\nSpend \$160 and a steel bottle is on us", 'textarea'],
-		'hero_title' => ['Hero heading', "Held in.\nNot held\nback.", 'textarea'],
+		'hero_title' => ['Hero heading', "Held in.\nNot held back.", 'textarea'],
 		'hero_text' => ['Hero text', 'Gym wear for women, cut around the way you actually move.', 'textarea'],
-		'hero_img' => ['Hero image, wide', '', 'image'], 'hero_img_m' => ['Hero image, phone', '', 'image'],
+		'hero_vid' => ['Hero video, wide (MP4)', '', 'video'], 'hero_vid_m' => ['Hero video, phone (MP4)', '', 'video'],
+		'hero_img' => ['Hero still, wide (shown while the video loads)', '', 'image'], 'hero_img_m' => ['Hero still, phone', '', 'image'],
 		'set_title' => ['Set banner heading', 'Better as a pair. Cheaper too.', 'text'],
 		'set_text' => ['Set banner text', 'Tops and bottoms are dyed to match. Take both and each one drops 15%.', 'textarea'],
 		'set_top' => ['Set banner: top SKU', 'KV-ROSEBRA', 'text'], 'set_bottom' => ['Set banner: bottom SKU', 'KV-ROSELEG', 'text'],
@@ -40,20 +41,51 @@ function korvra_fields() {
 		'power_title' => ['Dark banner heading', 'Add ten pounds. Change nothing else.', 'text'],
 		'power_text' => ['Dark banner text', 'The Power Legging uses our firmest knit, so the only thing you think about is the bar.', 'textarea'],
 		'power_link' => ['Dark banner link', '/product/power-legging/', 'text'], 'power_img' => ['Dark banner image', '', 'image'],
-		'club_title' => ['Newsletter heading', '10% off your first order', 'text'],
-		'club_text' => ['Newsletter text', 'New drops, restocks and training notes. No daily emails.', 'textarea'],
+		'club_title' => ['Popup heading', '10% off your first order', 'text'],
+		'club_text' => ['Popup text', 'New drops, restocks and training notes. No daily emails.', 'textarea'],
 	];
 }
 function kv($k) { $f = korvra_fields()[$k]; $v = get_theme_mod("korvra_$k", $f[1]); return '' === $v ? $f[1] : $v; }
+function kv_vid($k, $file) { return get_theme_mod("korvra_$k") ?: get_theme_file_uri("assets/img/$file.mp4"); }
 function kv_img($k, $file) { return get_theme_mod("korvra_$k") ?: get_theme_file_uri("assets/img/$file.webp"); }
 add_action('customize_register', function ($c) {
 	$c->add_section('korvra', ['title' => 'Korvra home page', 'priority' => 20]);
 	foreach (korvra_fields() as $k => [$l, $d, $t]) {
-		$c->add_setting("korvra_$k", ['default' => $d, 'sanitize_callback' => 'image' === $t ? 'esc_url_raw' : ('textarea' === $t ? 'sanitize_textarea_field' : 'sanitize_text_field')]);
+		$c->add_setting("korvra_$k", ['default' => $d, 'sanitize_callback' => in_array($t, ['image', 'video'], true) ? 'esc_url_raw' : ('textarea' === $t ? 'sanitize_textarea_field' : 'sanitize_text_field')]);
 		if ('image' === $t) { $c->add_control(new WP_Customize_Image_Control($c, "korvra_$k", ['label' => $l, 'section' => 'korvra'])); }
+		elseif ('video' === $t) { $c->add_control(new WP_Customize_Upload_Control($c, "korvra_$k", ['label' => $l, 'section' => 'korvra', 'mime_type' => 'video'])); }
 		else { $c->add_control("korvra_$k", ['label' => $l, 'section' => 'korvra', 'type' => $t]); }
 	}
 });
+
+/* ---------- Page banners ----------
+   A page's featured image, when set, replaces the built-in picture. */
+function korvra_banner($title, $text = '', $pic = 'shop', $o = []) {
+	$src = $o['src'] ?? get_theme_file_uri("assets/img/b-$pic.webp"); $tag = $o['tag'] ?? 'h1'; ?>
+<div class="ban<?php echo empty($o['slim']) ? '' : ' ban--s'; ?>"><picture data-drift><img src="<?php echo esc_url($src); ?>" alt="" width="1920" height="800" fetchpriority="high"<?php echo isset($o['pos']) ? ' style="object-position:' . esc_attr($o['pos']) . '"' : ''; ?>></picture>
+<div class="wrap ban__t"><?php echo $o['over'] ?? ''; // phpcs:ignore ?><<?php echo $tag; // phpcs:ignore ?> class="ban__h"><?php echo esc_html($title); ?></<?php echo $tag; // phpcs:ignore ?>><?php if ($text) { echo '<p>' . esc_html($text) . '</p>'; } ?></div></div>
+<?php }
+function korvra_cats() {
+	return ['sports-bras' => ['Sports bras', 'bras', 'Light, medium and high support.'], 'leggings' => ['Leggings', 'leggings', 'High waists that stay where you put them.'], 'tanks' => ['Tanks', 'tanks', 'Room to move, nothing to tug at.'], 'shorts' => ['Shorts', 'shorts', 'For hot rooms and heavy days.'],
+		'one-pieces' => ['One-pieces', 'onepieces', 'One layer, start to finish.'], 'layers' => ['Layers', 'layers', 'For the walk there and the walk home.'], 'accessories' => ['Accessories', 'accessories', 'Bottles, mats, bands and bags.'], 'tops' => ['Tops', 'tops', 'Bras, tanks and layers.'], 'bottoms' => ['Bottoms', 'bottoms', 'Leggings and shorts.']];
+}
+function korvra_cat_img($slug, $file) { $t = get_term_by('slug', $slug, 'product_cat'); $m = $t ? (int) get_term_meta($t->term_id, 'thumbnail_id', true) : 0; return ($m ? wp_get_attachment_image_url($m, 'large') : '') ?: get_theme_file_uri("assets/img/c-$file.webp"); }
+
+/* ---------- Short checkout ---------- */
+add_filter('woocommerce_enable_order_notes_field', '__return_false');
+add_filter('woocommerce_checkout_fields', function ($f) {
+	foreach (['billing', 'shipping'] as $g) {
+		unset($f[$g]["{$g}_company"], $f[$g]["{$g}_address_2"]);
+		foreach (['city', 'state', 'postcode'] as $k) { if (isset($f[$g]["{$g}_$k"])) { $f[$g]["{$g}_$k"]['class'] = array_merge(array_diff((array) $f[$g]["{$g}_$k"]['class'], ['form-row-wide']), ['k-third']); } }
+	}
+	if (isset($f['billing']['billing_email'])) { $f['billing']['billing_email']['priority'] = 5; }
+	if (isset($f['billing']['billing_phone'])) { $f['billing']['billing_phone']['required'] = false; }
+	return $f;
+});
+add_filter('woocommerce_default_address_fields', function ($f) { $f['address_1']['placeholder'] = 'House number, street and apartment'; return $f; });
+add_action('init', function () { remove_action('woocommerce_before_checkout_form', 'woocommerce_checkout_coupon_form', 10); });
+add_action('woocommerce_checkout_order_review', function () { if (wc_coupons_enabled()) { echo '<details class="k-code"><summary>Add a discount code</summary><div><label class="sr" for="k-code">Discount code</label><input id="k-code" type="text" autocomplete="off" placeholder="Discount code"><button type="button" class="btn btn--line" data-code="' . esc_attr(wp_create_nonce('apply-coupon')) . '">Apply</button></div><p role="status"></p></details>'; } }, 15);
+add_filter('gettext', fn($t, $s, $d) => 'woocommerce' === $d && isset(($m = ['Billing details' => 'Where should we send it?', 'Your order' => 'Your bag'])[$s]) && function_exists('is_checkout') && is_checkout() && !is_wc_endpoint_url() ? $m[$s] : $t, 10, 3);
 
 /* ---------- Small helpers ---------- */
 function korvra_logo() { return preg_replace('/<path fill="[^"]+"/', '<path fill="currentColor"', (string) file_get_contents(get_theme_file_path('assets/img/korvra-wordmark.svg'))); }
@@ -94,7 +126,7 @@ function korvra_loop($products, $class = 'products') {
 add_filter('woocommerce_product_loop_start', fn() => '<ul class="products">');
 
 /* ---------- WooCommerce wiring ---------- */
-add_filter('loop_shop_per_page', fn() => 17);
+add_filter('loop_shop_per_page', fn() => 24);
 add_filter('woocommerce_show_page_title', '__return_false');
 remove_action('woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10);
 remove_action('woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10);
@@ -107,7 +139,7 @@ add_action('woocommerce_after_cart', function () {
 	$s = korvra_suggestions(4); if ($s) { echo '<section class="cart-more"><h2>Goes with your bag</h2>'; korvra_loop($s); echo '</section>'; }
 });
 add_filter('woocommerce_catalog_orderby', fn($o) => array_intersect_key(['menu_order' => 'Featured', 'date' => 'Newest', 'price' => 'Price, low to high', 'price-desc' => 'Price, high to low'], $o + ['menu_order' => 1]));
-add_filter('body_class', function ($c) { if (is_front_page()) { $c[] = 'is-home'; } if (function_exists('is_checkout') && is_checkout() && !is_wc_endpoint_url()) { $c[] = 'is-pay'; } return $c; });
+add_filter('body_class', function ($c) { $c = array_diff($c, ['search']); /* .search is the search panel */ if (is_front_page()) { $c[] = 'is-home'; } if (function_exists('is_checkout') && is_checkout() && !is_wc_endpoint_url()) { $c[] = 'is-pay'; } return $c; });
 add_filter('woocommerce_get_price_html', fn($h, $p) => $p->is_type('variable') && !$p->is_on_sale() && $p->get_variation_price('min') === $p->get_variation_price('max') ? wc_price(wc_get_price_to_display($p, ['price' => $p->get_variation_price('min')])) : ($p->is_type('variable') && $p->is_on_sale() ? wc_format_sale_price(wc_price($p->get_variation_regular_price('max')), wc_price($p->get_variation_price('min'))) : $h), 10, 2);
 add_filter('excerpt_length', fn() => 22);
 /** Shop filters offered beside the ones WooCommerce reads from the address itself. */

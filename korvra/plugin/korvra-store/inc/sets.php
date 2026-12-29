@@ -17,7 +17,7 @@ function korvra_pair_box($a, $b, $title = 'Complete the set') {
 			<div class="k-pair__i" data-piece="<?php echo (int) $n; ?>"><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo $p->get_image('woocommerce_gallery_thumbnail'); // phpcs:ignore ?></a>
 			<div><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a><span><?php echo wp_kses_post($p->get_price_html()); ?></span></div><?php echo korvra_size_select($p); // phpcs:ignore ?></div>
 		<?php } ?>
-		<div class="k-pair__t"><p><del><?php echo wp_kses_post(wc_price($pa + $pb)); ?></del> <strong><?php echo wp_kses_post(wc_price(($pa + $pb) * (1 - $pct / 100))); ?></strong><small>You keep <?php echo wp_kses_post(wc_price(($pa + $pb) * $pct / 100)); ?></small></p><button class="btn">Add the set</button></div>
+		<div class="k-pair__t"><p><del><?php echo wp_kses_post(wc_price($pa + $pb)); ?></del> <strong><?php echo wp_kses_post(wc_price(($pa + $pb) * (1 - $pct / 100))); ?></strong><small>You keep <?php echo wp_kses_post(wc_price(($pa + $pb) * $pct / 100)); ?></small></p><button class="btn">Shop the set</button></div>
 		<p class="k-form__msg" role="status"></p>
 	</form>
 <?php }
@@ -36,7 +36,7 @@ add_shortcode('korvra_set_builder', function () {
 		<?php } ?>
 		<form class="k-build__bar"><div class="k-build__pic" data-pic="top"></div><div class="k-build__pic" data-pic="bottom"></div>
 		<select data-for="top" aria-label="Top size" disabled><option value="">Top size</option></select><select data-for="bottom" aria-label="Bottom size" disabled><option value="">Bottom size</option></select>
-		<p class="k-build__sum" aria-live="polite">Choose a top and a bottom</p><button class="btn" disabled>Add the set</button></form>
+		<p class="k-build__sum" aria-live="polite">Choose a top and a bottom</p><button class="btn" disabled>Shop the set</button></form>
 	</div>
 	<?php return ob_get_clean();
 });

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Korvra Store
  * Description: Set pricing, free gift, order add-on, rewards, wishlist, returns, contact inbox and the staff dashboard for the Korvra shop.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
  * Text Domain: korvra

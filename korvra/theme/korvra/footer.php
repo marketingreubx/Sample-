@@ -2,16 +2,15 @@
 if (is_page('staff')) { wp_footer(); echo '</body></html>'; return; }
 $pay = is_checkout() && !is_wc_endpoint_url();
 if (!$pay) { ?>
-<section class="club"><div class="wrap"><div><h2><?php echo esc_html(kv('club_title')); ?></h2><p><?php echo esc_html(kv('club_text')); ?></p></div>
-<form class="club__f" data-rest="newsletter"><label class="sr" for="club-e">Email address</label><input id="club-e" name="email" type="email" required placeholder="Email address" autocomplete="email"><span class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></span><button class="btn btn--white">Get the code</button><p class="k-form__msg" role="status"></p></form></div></section>
+<footer class="foot"><div class="wrap"><div class="foot__t"><a class="foot__logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Korvra home"><?php echo korvra_logo(); // phpcs:ignore ?></a>
+<div class="foot__n"><nav aria-label="Footer"><ul class="foot__m"><?php foreach (['Home' => '/', 'Shop' => wc_get_page_permalink('shop'), 'Contact' => '/contact/', 'About' => '/about/'] as $l => $u) { echo '<li><a href="' . esc_url('/' === $u[0] ? home_url($u) : $u) . '">' . esc_html($l) . '</a></li>'; } ?></ul>
+<?php korvra_menu('footer-help', ['Delivery and returns' => '/shipping-returns/', 'Track an order' => '/track-order/', 'Fit guide' => '/fit-guide/', 'Questions' => '/faq/', 'Build a set' => '/build-a-set/', 'Journal' => '/journal/', 'Terms' => '/terms/', 'Privacy' => get_privacy_policy_url() ?: '/privacy-policy/', 'Staff sign in' => '/staff/']); ?></nav></div></div>
+<p class="foot__l">&copy; <?php echo esc_html(wp_date('Y')); ?> Korvra. All rights reserved.</p></div></footer>
+<?php } else { ?><footer class="foot foot--pay"><p class="foot__l">&copy; <?php echo esc_html(wp_date('Y')); ?> Korvra. All rights reserved.</p></footer><?php }
+if (!$pay) { if (!is_cart() && !is_checkout() && !is_account_page()) { ?>
+<div class="modal pop" id="club" role="dialog" aria-modal="true" aria-labelledby="club-h" data-auto inert><div><img src="<?php echo esc_url(get_theme_file_uri('assets/img/pop.webp')); ?>" alt="" loading="lazy" width="820" height="1002"><div class="pop__t"><button type="button" class="ib" data-close aria-label="Close"><?php echo korvra_icon('x'); // phpcs:ignore ?></button><h2 id="club-h"><?php echo esc_html(kv('club_title')); ?></h2><p><?php echo esc_html(kv('club_text')); ?></p>
+<form data-rest="newsletter"><label for="club-e">Email address</label><input id="club-e" name="email" type="email" required autocomplete="email"><span class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></span><button class="btn btn--full">Get my 10% off</button><p class="k-form__msg" role="status"></p></form><button type="button" class="link" data-close>No thanks</button></div></div></div>
 <?php } ?>
-<footer class="foot"><div class="wrap">
-<?php if (!$pay) { ?><div class="foot__c"><div><h4>Shop</h4><?php korvra_menu('footer-shop', ['Sports bras' => korvra_cat_url('sports-bras'), 'Leggings' => korvra_cat_url('leggings'), 'Layers' => korvra_cat_url('layers'), 'Accessories' => korvra_cat_url('accessories'), 'Build a set' => '/build-a-set/']); ?></div>
-<div><h4>Help</h4><?php korvra_menu('footer-help', ['Fit guide' => '/fit-guide/', 'Delivery and returns' => '/shipping-returns/', 'Track an order' => '/track-order/', 'Questions' => '/faq/', 'Contact' => '/contact/']); ?></div>
-<div><h4>Korvra</h4><?php korvra_menu('x', ['About' => '/about/', 'Journal' => '/journal/', 'Rewards' => wc_get_account_endpoint_url('rewards'), 'Staff sign in' => '/staff/']); ?></div></div>
-<a class="foot__logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Korvra home"><?php echo korvra_logo(); // phpcs:ignore ?></a><?php } ?>
-<p class="foot__l"><span>&copy; <?php echo esc_html(wp_date('Y')); ?> Korvra</span><a href="<?php echo esc_url(home_url('/terms/')); ?>">Terms</a><?php if (get_privacy_policy_url()) { echo '<a href="' . esc_url(get_privacy_policy_url()) . '">Privacy</a>'; } ?></p></div></footer>
-<?php if (!$pay) { ?>
 <div class="shade" data-close></div>
 <aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-label="Your bag" inert><header><h2>Your bag</h2><button type="button" class="ib" data-close aria-label="Close"><?php echo korvra_icon('x'); // phpcs:ignore ?></button></header><p class="drawer__err" role="alert" hidden></p><div class="drawer__b" data-bag><div class="skel"></div><div class="skel"></div></div></aside>
 <aside class="drawer drawer--l" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert><header><span class="logo"><?php echo korvra_logo(); // phpcs:ignore ?></span><button type="button" class="ib" data-close aria-label="Close"><?php echo korvra_icon('x'); // phpcs:ignore ?></button></header>
