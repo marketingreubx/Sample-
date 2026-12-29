@@ -89,7 +89,7 @@ add_action('template_redirect', function () {
 			$msg = 'Staff access given to ' . $email . '.';
 	}
 	set_transient('korvra_flash_' . get_current_user_id(), $msg, 60);
-	wp_safe_redirect(wp_get_referer() ?: korvra_staff_url()); exit;
+	wp_safe_redirect(wp_get_raw_referer() ?: korvra_staff_url()); exit;
 }, 5);
 
 /* ---------- Page ---------- */
