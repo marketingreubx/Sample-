@@ -88,8 +88,10 @@ add_action('customize_register', function ($c) {
 /* ---------- Page banners ----------
    A page's featured image, when set, replaces the built-in picture. */
 function korvra_banner($title, $text = '', $pic = 'shop', $o = []) {
-	$src = $o['src'] ?? get_theme_file_uri("assets/img/b-$pic.webp"); $tag = $o['tag'] ?? 'h1'; ?>
-<div class="ban<?php echo empty($o['slim']) ? '' : ' ban--s'; ?>"><picture data-drift><img src="<?php echo esc_url($src); ?>" alt="" width="1920" height="800" fetchpriority="high"<?php echo isset($o['pos']) ? ' style="object-position:' . esc_attr($o['pos']) . '"' : ''; ?>></picture>
+	$src = $o['src'] ?? get_theme_file_uri("assets/img/b-$pic.webp"); $tag = $o['tag'] ?? 'h1';
+	/* On phones the photo is cropped so its subject sits right of the text, as on desktop. */
+	$mp = isset($o['src']) ? 50 : (['about' => 26, 'accessories' => 40, 'account' => 80, 'bottoms' => 8, 'bras' => 6, 'contact' => 0, 'faq' => 60, 'fit' => 55, 'journal' => 40, 'layers' => 20, 'leggings' => 55, 'onepieces' => 4, 'pay' => 40, 'privacy' => 50, 'returns' => 10, 'sets' => 8, 'shop' => 48, 'shorts' => 0, 'tanks' => 0, 'terms' => 50, 'tops' => 0, 'track' => 60][$pic] ?? 30); ?>
+<div class="ban<?php echo empty($o['slim']) ? '' : ' ban--s'; ?>" style="--mp:<?php echo (int) $mp; ?>%"><picture data-drift><img src="<?php echo esc_url($src); ?>" alt="" width="1920" height="800" fetchpriority="high"<?php echo isset($o['pos']) ? ' style="object-position:' . esc_attr($o['pos']) . '"' : ''; ?>></picture>
 <div class="wrap ban__t"><?php echo $o['over'] ?? ''; // phpcs:ignore ?><<?php echo $tag; // phpcs:ignore ?> class="ban__h"><?php echo esc_html($title); ?></<?php echo $tag; // phpcs:ignore ?>><?php if ($text) { echo '<p>' . esc_html($text) . '</p>'; } ?></div></div>
 <?php }
 function korvra_cats() {

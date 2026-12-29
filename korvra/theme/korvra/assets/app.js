@@ -41,6 +41,7 @@ const add = (ids, btn) => { btn?.classList.add('busy'); if (btn) btn.disabled = 
 
 document.addEventListener('click', e => {
   const t = e.target; let b;
+  if ((b = t.closest('[data-fold]'))) { const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); $('#' + b.getAttribute('aria-controls')).hidden = !on; return; }
   if ((b = t.closest('[data-open]'))) { e.preventDefault(); return open(b.dataset.open); }
   if (t.closest('[data-close]') || t.matches('.modal')) return close();
   if ((b = t.closest('[data-add]'))) return add([b.dataset.add], b);
