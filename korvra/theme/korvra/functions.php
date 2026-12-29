@@ -23,9 +23,9 @@ add_action('wp_enqueue_scripts', function () {
 	]) . ';', 'before');
 });
 add_action('wp_head', function () {
-	echo '<link rel="preload" href="' . esc_url(get_theme_file_uri('assets/fonts/archivo.woff2')) . '" as="font" type="font/woff2" crossorigin>';
+	echo '<link rel="preload" href="' . esc_url(get_theme_file_uri('assets/fonts/korvra-archivo.woff2')) . '" as="font" type="font/woff2" crossorigin>';
 	if (!has_site_icon()) { echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(get_theme_file_uri('assets/img/korvra-icon.svg')) . '">'; }
-	echo '<script>document.documentElement.classList.add("js")</script>';
+	echo '<script>document.documentElement.classList.add("js");setTimeout(function(){window.KVOK||document.documentElement.classList.remove("js")},4000)</script>';
 }, 1);
 
 /* ---------- Editable home page content: Appearance > Customize > Korvra ---------- */
@@ -41,6 +41,15 @@ function korvra_fields() {
 		'power_title' => ['Dark banner heading', 'Add ten pounds. Change nothing else.', 'text'],
 		'power_text' => ['Dark banner text', 'The Power Legging uses our firmest knit, so the only thing you think about is the bar.', 'textarea'],
 		'power_link' => ['Dark banner link', '/product/power-legging/', 'text'], 'power_img' => ['Dark banner image', '', 'image'],
+		'reviews' => ['Reviews from real customers, one per line: Name | Product | Stars 1 to 5 | What they said', '', 'textarea'],
+		'foot_text' => ['Footer text about the brand', 'Korvra makes gym wear for women who train on purpose. Bras that hold and still let you breathe, leggings that stay up, and sets dyed to match.', 'textarea'],
+		'about_line' => ['About: opening line', 'It started with a bra that holds and still lets you breathe.', 'textarea'],
+		'about_fit_title' => ['About: fit heading', 'Cut for the bottom of the squat', 'text'],
+		'about_fit_text' => ['About: fit text', 'Every piece starts with a body in motion. We look at what happens at the bottom of a squat, ten minutes into a run and halfway through a stretch, then cut for that moment and not for the mirror.', 'textarea'],
+		'about_set_title' => ['About: set heading', 'Made to be worn together', 'text'],
+		'about_set_text' => ['About: set text', 'Tops and bottoms are dyed to match, so a set looks like a set. We price them that way too: put a top and a bottom in the same bag and both cost 15% less.', 'textarea'],
+		'about_end_title' => ['About: closing heading', 'Fewer things, kept longer', 'text'],
+		'about_end_text' => ['About: closing text', 'We keep the range small and bring back what works. If a piece fails you, tell us. We would rather fix it than sell you another one.', 'textarea'],
 		'club_title' => ['Popup heading', '10% off your first order', 'text'],
 		'club_text' => ['Popup text', 'New drops, restocks and training notes. No daily emails.', 'textarea'],
 	];
@@ -48,7 +57,7 @@ function korvra_fields() {
 function kv($k) { $f = korvra_fields()[$k]; $v = get_theme_mod("korvra_$k", $f[1]); return '' === $v ? $f[1] : $v; }
 function kv_img($k, $file) { return get_theme_mod("korvra_$k") ?: get_theme_file_uri("assets/img/$file.webp"); }
 add_action('customize_register', function ($c) {
-	$c->add_section('korvra', ['title' => 'Korvra home page', 'priority' => 20]);
+	$c->add_section('korvra', ['title' => 'Korvra texts and pictures', 'priority' => 20]);
 	foreach (korvra_fields() as $k => [$l, $d, $t]) {
 		$c->add_setting("korvra_$k", ['default' => $d, 'sanitize_callback' => 'image' === $t ? 'esc_url_raw' : ('textarea' === $t ? 'sanitize_textarea_field' : 'sanitize_text_field')]);
 		if ('image' === $t) { $c->add_control(new WP_Customize_Image_Control($c, "korvra_$k", ['label' => $l, 'section' => 'korvra'])); }
@@ -68,6 +77,49 @@ function korvra_cats() {
 		'one-pieces' => ['One-pieces', 'onepieces', 'One layer, start to finish.'], 'layers' => ['Layers', 'layers', 'For the walk there and the walk home.'], 'accessories' => ['Accessories', 'accessories', 'Bottles, mats, bands and bags.'], 'tops' => ['Tops', 'tops', 'Bras, tanks and layers.'], 'bottoms' => ['Bottoms', 'bottoms', 'Leggings and shorts.']];
 }
 function korvra_cat_img($slug, $file) { $t = get_term_by('slug', $slug, 'product_cat'); $m = $t ? (int) get_term_meta($t->term_id, 'thumbnail_id', true) : 0; return ($m ? wp_get_attachment_image_url($m, 'large') : '') ?: get_theme_file_uri("assets/img/c-$file.webp"); }
+
+/* ---------- Moving reviews ----------
+   Only real words: approved product reviews, plus the ones typed under Appearance > Customize.
+   With fewer than three, the strip invites reviews instead. */
+function korvra_reviews() {
+	$c = [];
+	foreach (get_comments(['post_type' => 'product', 'type' => 'review', 'status' => 'approve', 'number' => 12, 'parent' => 0]) as $r) { $c[] = [$r->comment_author, get_the_title($r->comment_post_ID), (int) get_comment_meta($r->comment_ID, 'rating', true), $r->comment_content, get_permalink($r->comment_post_ID), get_post_thumbnail_id($r->comment_post_ID)]; }
+	foreach (array_filter(array_map('trim', explode("\n", kv('reviews')))) as $l) { $x = array_map('trim', explode('|', $l, 4)); if (4 === count($x) && $x[3]) { $c[] = [$x[0], $x[1], max(1, min(5, (int) $x[2])), $x[3], '', 0]; } }
+	$real = count($c) >= 3; $h = '';
+	if ($real) { foreach ($c as [$n, $p, $s, $t, $u, $m]) { $h .= '<li class="rvw"><div>' . ($s ? wc_get_rating_html($s) : '') . '<blockquote>' . esc_html(wp_trim_words($t, 36)) . '</blockquote><p><b>' . esc_html($n) . '</b>' . ($u ? '<a href="' . esc_url($u) . '">' . esc_html($p) . '</a>' : '<span>' . esc_html($p) . '</span>') . '</p></div></li>'; } }
+	else { foreach (array_filter(array_map('korvra_by_sku', ['KV-ROSEBRA', 'KV-GARNETLEG', 'KV-ANCHOR', 'KV-SAGELEG', 'KV-UNITARD', 'KV-JACKET', 'KV-LILACBRA', 'KV-TEALLEG'])) as $p) { $h .= '<li class="rvw rvw--ask"><a href="' . esc_url($p->get_permalink()) . '#reviews">' . $p->get_image('woocommerce_gallery_thumbnail', ['loading' => 'lazy', 'alt' => '']) . '<span><b>' . esc_html($p->get_name()) . '</b><span class="star-rating" aria-hidden="true"></span><u>Write a review</u></span></a></li>'; } }
+	if (!$h) { return; } $k = max(4, substr_count($h, '<li')); ?>
+<section class="revs" aria-labelledby="revs-h"><div class="wrap revs__h"><h2 class="h rv" id="revs-h"><?php echo $real ? 'What customers say' : 'Worn it? Tell us how it went'; ?></h2><button type="button" class="link" data-hold aria-pressed="false">Pause</button></div>
+<div class="tick"><div class="tick__t" style="--n:<?php echo (int) $k * 1.6; ?>"><ul><?php echo $h; // phpcs:ignore ?></ul><ul aria-hidden="true" inert><?php echo $h; // phpcs:ignore ?></ul></div></div></section>
+<?php }
+
+/* ---------- Questions ----------
+   Taken from the Questions page, so an answer is only ever written in one place. */
+function korvra_faq($max = 6) {
+	$pg = get_page_by_path('faq'); if (!$pg || 'publish' !== $pg->post_status) { return; }
+	$d = array_slice(array_values(array_filter(parse_blocks($pg->post_content), fn($b) => 'core/details' === $b['blockName'])), 0, 40); if (!$d) { return; }
+	/* what a new shopper asks first: delivery cost, arrival, sets, returns */
+	$first = ['How much is delivery', 'When will my order', 'What if it does not fit', 'How does the set price', 'Can I return a set', 'How do I get the free']; $rank = function ($b) use ($first) { foreach ($first as $i => $f) { if (str_contains(render_block($b), $f)) { return $i; } } return 99; };
+	usort($d, fn($a, $b) => $rank($a) <=> $rank($b)); ?>
+<section class="faq wrap" aria-labelledby="faq-h"><div class="faq__h"><h2 class="rv" id="faq-h">Good to know before you buy</h2><p>Something else? A person reads every message.</p><a class="btn btn--line" href="<?php echo esc_url(home_url('/contact/')); ?>">Ask us</a></div>
+<div class="faq__l"><?php foreach (array_slice($d, 0, $max) as $b) { $h = render_block($b); echo function_exists('korvra_cur_in_text') ? korvra_cur_in_text($h) : $h; } // phpcs:ignore ?><a class="link" href="<?php echo esc_url(get_permalink($pg)); ?>">See all questions</a></div></section>
+<?php }
+
+/* ---------- Speed ---------- */
+/* our own script runs the shop: jQuery is only needed where WooCommerce forms are */
+add_action('wp_enqueue_scripts', function () {
+	if (is_cart() || is_checkout() || is_account_page() || is_product() || is_page(['track-order', 'staff'])) { return; }
+	foreach (['wc-add-to-cart', 'woocommerce', 'wc-cart-fragments', 'wc-jquery-blockui', 'jquery-blockui', 'wc-js-cookie', 'js-cookie', 'jquery'] as $h) { wp_dequeue_script($h); }
+	if (is_front_page() || is_shop() || is_product_taxonomy() || is_page('about')) { foreach (['wp-block-library', 'global-styles', 'classic-theme-styles', 'wc-blocks-style'] as $h) { wp_dequeue_style($h); } }
+}, 99);
+add_action('wp_enqueue_scripts', function () { foreach (['sourcebuster-js', 'wc-order-attribution'] as $h) { wp_script_add_data($h, 'strategy', 'defer'); } }, 100);
+remove_action('wp_head', 'print_emoji_detection_script', 7); remove_action('wp_print_styles', 'print_emoji_styles');
+/* fetch the next page while the pointer rests on its link */
+add_filter('wp_speculation_rules_configuration', fn($c) => is_array($c) ? ['mode' => 'prefetch', 'eagerness' => 'moderate'] : $c);
+/* forms with a one-time key must never come from the page cache */
+add_action('template_redirect', function () { if (is_page(['track-order', 'staff']) && !defined('DONOTCACHEPAGE')) { define('DONOTCACHEPAGE', true); } });
+/* each currency gets its own cached copy */
+add_filter('litespeed_vary_cookies', fn($l) => array_merge((array) $l, ['korvra_cur']));
 
 /* ---------- Short checkout ---------- */
 add_filter('woocommerce_enable_order_notes_field', '__return_false');

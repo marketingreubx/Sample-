@@ -1,4 +1,5 @@
 (() => {
+window.KVOK = 1;
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money = (n, d = 2) => { n *= KV.rate || 1; return KV.cur + (d ? n : Math.ceil(+n.toFixed(2))).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
@@ -20,12 +21,22 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close();
 /* popup memory, in days */
 const keep = d => { try { localStorage.kvclub = Date.now() + d * 864e5; } catch {} };
 
+/* pictures nobody can see yet wait until the page is done */
+const wake = i => { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); i.removeAttribute('data-srcset'); };
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); $$('img[data-src]', e.target).forEach(wake); } }), { rootMargin: '120px' });
+const late = (c = document) => $$('.card__t', c).forEach(t => seen.observe(t));
+const idle = () => setTimeout(late, 400); document.readyState === 'complete' ? idle() : addEventListener('load', idle);
+['pointerenter', 'focusin'].forEach(n => $('.has')?.addEventListener(n, () => $$('.mega img[data-src]').forEach(wake), { once: true }));
+document.addEventListener('click', e => { const b = e.target.closest('[data-hold]'); if (!b) return; const on = b.closest('section').classList.toggle('held'); b.textContent = on ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', on); });
+
 /* bag */
 const bag = $('[data-bag]'), err = $('.drawer__err');
 let loaded = false;
 const paint = r => { if (!bag) return; loaded = true; bag.innerHTML = r.html; bag.classList.remove('wait'); err.hidden = !r.error; err.textContent = r.error || ''; $$('[data-count]').forEach(c => { c.textContent = r.count; c.hidden = !r.count; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }); return r; };
 const fail = () => { bag?.classList.remove('wait'); if (err) { err.hidden = false; err.textContent = 'We could not reach the shop. Check your connection and try again.'; } };
 const loadBag = () => { if (!loaded) post('bag').then(paint).catch(fail); };
+/* pages are shared from a cache, so the bag count is always asked for */
+if (/woocommerce_items_in_cart=[1-9]/.test(document.cookie) && $('[data-count]')) loadBag();
 const add = (ids, btn) => { btn?.classList.add('busy'); if (btn) btn.disabled = true; return post('add', { ids }).then(r => { paint(r); open('bag'); err.hidden = !r.error; }).catch(() => { open('bag'); fail(); }).finally(() => { if (btn) { btn.classList.remove('busy'); btn.disabled = false; } }); };
 
 document.addEventListener('click', e => {
@@ -51,9 +62,6 @@ document.addEventListener('submit', e => {
 /* card photos: arrows and dots follow the swipe */
 document.addEventListener('scroll', e => { const r = e.target; if (!r.matches?.('.card__t')) return; const n = Math.round(r.scrollLeft / r.clientWidth), w = r.parentElement; $$('.card__d i', w).forEach((d, i) => d.classList.toggle('on', i === n)); $$('[data-sl]', w).forEach(b => b.disabled = +b.dataset.sl < 0 ? n < 1 : n >= r.children.length - 1); }, { capture: true, passive: true });
 
-/* announcement bar */
-const bar = $('[data-bar]');
-if (bar) { const m = $$('p', bar); let i = 0, tm; const go = d => { m[i].classList.remove('on'); i = (i + d + m.length) % m.length; m[i].classList.add('on'); }; const run = () => { if (!calm && m.length > 1) tm = setInterval(() => go(1), 5000); }; $$('button', bar).forEach(b => b.onclick = () => { clearInterval(tm); go(+b.dataset.d); }); bar.onmouseenter = () => clearInterval(tm); bar.onmouseleave = run; run(); }
 
 /* header, reveals, drift */
 const head = $('[data-head]'), drift = calm ? [] : $$('[data-drift]'); let y0 = scrollY, tick = false;
@@ -91,13 +99,13 @@ $$('[data-build]').forEach(w => { const bar = $('.k-build__bar', w), btn = $('.b
 
 /* shop filters */
 const ff = $('[data-filter]'); if (ff) { let t; const go = () => { $$('[type=hidden][name^=filter_]', ff).forEach(h => h.value = $$(`[data-list=${h.name}]:checked`, ff).map(x => x.value).join(',')); const q = new URLSearchParams(new FormData(ff)); [...q].forEach(([k, v]) => { if (!v || v === 'menu_order') q.delete(k); }); if (!q.get('filter_size')) q.delete('query_type_size'); if (!q.get('filter_color')) q.delete('query_type_color'); const u = ff.action + (q.size ? '?' + q : ''); const res = $('[data-results]'); res.classList.add('wait');
-    fetch(u).then(r => r.text()).then(h => { const d = new DOMParser().parseFromString(h, 'text/html'), n = $('[data-results]', d); if (!n) return void (location.href = u); res.innerHTML = n.innerHTML; $('.filters summary').innerHTML = $('.filters summary', d).innerHTML; $('.ban__h').textContent = $('.ban__h', d).textContent; $('[data-n]').textContent = $('[data-n]', d).textContent; const c = $('.filters .link', d), old = $('.link', ff); old?.remove(); if (c) ff.append(c); history.replaceState(null, '', u); }).catch(() => location.href = u).finally(() => res.classList.remove('wait')); };
+    fetch(u).then(r => r.text()).then(h => { const d = new DOMParser().parseFromString(h, 'text/html'), n = $('[data-results]', d); if (!n) return void (location.href = u); res.innerHTML = n.innerHTML; late(res); $('.filters summary').innerHTML = $('.filters summary', d).innerHTML; $('.ban__h').textContent = $('.ban__h', d).textContent; $('[data-n]').textContent = $('[data-n]', d).textContent; const c = $('.filters .link', d), old = $('.link', ff); old?.remove(); if (c) ff.append(c); history.replaceState(null, '', u); }).catch(() => location.href = u).finally(() => res.classList.remove('wait')); };
   ff.addEventListener('input', e => { if (e.target.matches('[data-price]')) { $('output', ff).textContent = money(+e.target.value, 0); $('[name=max_price]', ff).value = +e.target.value < 100 ? e.target.value : ''; } clearTimeout(t); t = setTimeout(go, e.target.type === 'range' ? 350 : 60); }); ff.onsubmit = e => { e.preventDefault(); go(); }; $('.shop__s select').onchange = go; }
 
 /* 10% popup: once, after some interest, never over another panel */
 const pop = $('#club'); if (pop) { let due = false, quiet = false; try { quiet = +localStorage.kvclub > Date.now(); } catch {}
-  const show = () => { if (due || quiet) return; if ($('.drawer.on,.search.on,.modal.on') || document.activeElement?.matches('input,select,textarea')) return void setTimeout(show, 6000); due = true; open('club'); keep(30); };
-  if (!quiet) { setTimeout(show, 9000); document.addEventListener('mouseleave', e => { if (e.clientY <= 0) show(); }); } }
+  const show = () => { if (due || quiet) return; if ($('.drawer.on,.search.on,.modal.on') || document.activeElement?.matches('input,select,textarea')) return void setTimeout(show, 6000); due = true; $$('img[data-src]', pop).forEach(wake); open('club'); keep(30); };
+  if (!quiet) { setTimeout(() => $$('img[data-src]', pop).forEach(wake), 5000); setTimeout(show, 9000); document.addEventListener('mouseleave', e => { if (e.clientY <= 0) show(); }); } }
 
 /* checkout discount code */
 $('[data-code]')?.addEventListener('click', e => { const b = e.currentTarget, w = b.closest('.k-code'), i = $('input', w), m = $('p', w); if (!i.value.trim()) return i.focus(); b.disabled = true; const d = new FormData(); d.append('security', b.dataset.code); d.append('coupon_code', i.value.trim()); d.append('billing_email', $('#billing_email')?.value || '');
