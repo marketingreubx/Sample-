@@ -13,7 +13,7 @@ const post = (e, d) => { const b = new FormData(); for (const [k, v] of Object.e
 /* overlays */
 let last;
 const shade = $('.shade');
-const open = id => { const el = $('#' + id); if (!el) return; close(true); last = document.activeElement; el.inert = false; el.classList.add('on'); if (!el.matches('.modal')) shade?.classList.add('on'); document.body.classList.add('lock'); setTimeout(() => $(el.dataset.auto !== undefined ? '[data-close]' : 'input:not([type=hidden],[type=radio]),[data-close]', el)?.focus(), 60); if (id === 'bag') loadBag(); };
+const open = id => { const el = $('#' + id); if (!el) return; close(true); last = document.activeElement; el.inert = false; el.classList.add('on'); if (!el.matches('.modal')) shade?.classList.add('on'); document.body.classList.add('lock'); setTimeout(() => $(el.dataset.auto !== undefined ? '[data-close]' : 'input:not([type=hidden],[type=radio]),[data-close]', el)?.focus(), 60); if (id === 'bag') loadBag(); $$('img[data-src]', el).forEach(wake); };
 const close = keep => { const on = $$('.drawer.on,.search.on,.modal.on'); on.forEach(e => { e.classList.remove('on'); e.inert = true; }); shade?.classList.remove('on'); document.body.classList.remove('lock'); if (on.length && !keep) last?.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close();
   if (e.key === 'Tab') { const el = $('.drawer.on,.search.on,.modal.on'); if (!el) return; const f = $$('a[href],button:not(:disabled),input:not([type=hidden]),select', el).filter(x => x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } } });
@@ -81,7 +81,7 @@ const sb = $('#search'); if (sb) { const inp = $('[type=search]', sb), out = $('
 
 /* product page */
 const buy = $('[data-buy]'); if (buy) { const note = $('.buy__n', buy), upd = () => { const c = $('input[name=variation_id]:checked', buy); if (note) { const q = +c?.dataset.qty; note.textContent = c && c.dataset.qty && q <= 5 ? `Only ${q} left in this size` : ''; } }; buy.addEventListener('change', () => { upd(); $('.k-form__msg', buy).textContent = ''; }); upd();
-  const st = $('[data-stick]'); new IntersectionObserver(([e]) => st.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.buy__b', buy)); $('button', st).onclick = () => { const v = buy.elements.variation_id; if (v && !$('input[name=variation_id]:checked', buy)) { buy.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); $('.k-form__msg', buy).textContent = 'Choose a size first.'; } else buy.requestSubmit(); }; }
+  const st = $('[data-stick]'); const bb = $('.buy__b', buy); addEventListener('scroll', () => st.classList.toggle('on', bb.getBoundingClientRect().bottom < 0), { passive: true }); $('button', st).onclick = () => { const v = buy.elements.variation_id; if (v && !$('input[name=variation_id]:checked', buy)) { buy.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); $('.k-form__msg', buy).textContent = 'Choose a size first.'; } else buy.requestSubmit(); }; }
 
 /* size finder */
 $$('.k-finder').forEach(f => { const T = JSON.parse(f.dataset.table), form = $('form', f), out = $('.k-finder__r', f); let unit = 'in';

@@ -42,6 +42,26 @@ function korvra_fields() {
 		'power_text' => ['Dark banner text', 'The Power Legging uses our firmest knit, so the only thing you think about is the bar.', 'textarea'],
 		'power_link' => ['Dark banner link', '/product/power-legging/', 'text'], 'power_img' => ['Dark banner image', '', 'image'],
 		'reviews' => ['Reviews from real customers, one per line: Name | Product | Stars 1 to 5 | What they said', '', 'textarea'],
+		'reviews_sample' => ['Sample reviews, one per line: Name | Text. Shown with a "sample" label until there are three real ones above', 'Amara O. | The leggings fit perfectly! They hug my body in all the right places without feeling too tight. Definitely ordering more colours.
+Deborah A. | I love how comfortable this set is. I wore it to the gym and didn\'t have to keep adjusting anything. 10/10!
+Chidinma E. | The quality is actually amazing. The fabric is soft, stretchy and not see-through. Worth every naira.
+Tolu M. | Finally found activewear that makes me feel confident at the gym. The fitting is everything!
+Favour O. | I was a little sceptical when ordering online, but I\'m so impressed. It looks exactly like the pictures.
+Mariam B. | The material is so soft against the skin. I could literally wear this all day. Love it!
+Esther N. | The waist support on these leggings is incredible. No rolling down, no discomfort. Just perfect.
+Sandra I. | Received my package today and I\'m obsessed! The colour, the fitting and the quality are all beautiful.
+Precious C. | I\'ve washed mine several times and the quality is still intact. No fading or loose threads.
+Adaeze K. | This is your sign to invest in good gym wear. The set is beautiful and makes working out even more enjoyable.
+Blessing T. | I love that the fabric stretches without losing its shape. Very comfortable for squats and workouts.
+Nneka U. | The attention to detail is impressive. From the stitching to the packaging, everything feels premium.
+Victoria A. | My new favourite gym outfit! I love how flattering it looks. Already planning my next order.
+Zainab S. | Good quality activewear is hard to find, but this brand delivered. Comfortable, stylish and practical.
+Kemi D. | I wore this for my morning workout and ended up running errands in it. That\'s how comfortable it is!
+Ruth O. | The support is amazing, especially around the waist. It stays in place throughout my workout.
+Ifeoma P. | Everything about this purchase was worth it. The fit is lovely and the material feels really good.
+Glory E. | I got so many compliments at the gym! Please bring out more colours because I need another set.
+Halima Y. | Beautiful activewear that combines comfort and style. I honestly love my purchase.
+Damilola F. | From ordering to delivery, everything was smooth. And the outfit? Even better in person!', 'textarea'],
 		'foot_text' => ['Footer text about the brand', 'Korvra makes gym wear for women who train on purpose. Bras that hold and still let you breathe, leggings that stay up, and sets dyed to match.', 'textarea'],
 		'about_line' => ['About: opening line', 'It started with a bra that holds and still lets you breathe.', 'textarea'],
 		'about_fit_title' => ['About: fit heading', 'Cut for the bottom of the squat', 'text'],
@@ -85,11 +105,13 @@ function korvra_reviews() {
 	$c = [];
 	foreach (get_comments(['post_type' => 'product', 'type' => 'review', 'status' => 'approve', 'number' => 12, 'parent' => 0]) as $r) { $c[] = [$r->comment_author, get_the_title($r->comment_post_ID), (int) get_comment_meta($r->comment_ID, 'rating', true), $r->comment_content, get_permalink($r->comment_post_ID), get_post_thumbnail_id($r->comment_post_ID)]; }
 	foreach (array_filter(array_map('trim', explode("\n", kv('reviews')))) as $l) { $x = array_map('trim', explode('|', $l, 4)); if (4 === count($x) && $x[3]) { $c[] = [$x[0], $x[1], max(1, min(5, (int) $x[2])), $x[3], '', 0]; } }
-	$real = count($c) >= 3; $h = '';
+	$real = count($c) >= 3; $h = ''; $demo = [];
+	if (!$real) { foreach (array_filter(array_map('trim', explode("\n", get_theme_mod('korvra_reviews_sample', korvra_fields()['reviews_sample'][1])))) as $l) { $x = array_map('trim', explode('|', $l, 2)); if (2 === count($x) && $x[1]) { $demo[] = $x; } } }
 	if ($real) { foreach ($c as [$n, $p, $s, $t, $u, $m]) { $h .= '<li class="rvw"><div>' . ($s ? wc_get_rating_html($s) : '') . '<blockquote>' . esc_html(wp_trim_words($t, 36)) . '</blockquote><p><b>' . esc_html($n) . '</b>' . ($u ? '<a href="' . esc_url($u) . '">' . esc_html($p) . '</a>' : '<span>' . esc_html($p) . '</span>') . '</p></div></li>'; } }
+	elseif ($demo) { foreach ($demo as [$n, $t]) { $h .= '<li class="rvw"><div><blockquote>' . esc_html($t) . '</blockquote><p><b>' . esc_html($n) . '</b><span>Sample</span></p></div></li>'; } }
 	else { foreach (array_filter(array_map('korvra_by_sku', ['KV-ROSEBRA', 'KV-GARNETLEG', 'KV-ANCHOR', 'KV-SAGELEG', 'KV-UNITARD', 'KV-JACKET', 'KV-LILACBRA', 'KV-TEALLEG'])) as $p) { $h .= '<li class="rvw rvw--ask"><a href="' . esc_url($p->get_permalink()) . '#reviews">' . $p->get_image('woocommerce_gallery_thumbnail', ['loading' => 'lazy', 'alt' => '']) . '<span><b>' . esc_html($p->get_name()) . '</b><span class="star-rating" aria-hidden="true"></span><u>Write a review</u></span></a></li>'; } }
 	if (!$h) { return; } $k = max(4, substr_count($h, '<li')); ?>
-<section class="revs" aria-labelledby="revs-h"><div class="wrap revs__h"><h2 class="h rv" id="revs-h"><?php echo $real ? 'What customers say' : 'Worn it? Tell us how it went'; ?></h2><button type="button" class="link" data-hold aria-pressed="false">Pause</button></div>
+<section class="revs" aria-labelledby="revs-h"><div class="wrap revs__h"><div><h2 class="h rv" id="revs-h"><?php echo $real ? 'What customers say' : ($demo ? 'Sample reviews' : 'Worn it? Tell us how it went'); ?></h2><?php if ($demo) { echo '<p>Example text while we set up the shop. Real customer reviews will replace it.</p>'; } ?></div><button type="button" class="link" data-hold aria-pressed="false">Pause</button></div>
 <div class="tick"><div class="tick__t" style="--n:<?php echo (int) $k * 1.6; ?>"><ul><?php echo $h; // phpcs:ignore ?></ul><ul aria-hidden="true" inert><?php echo $h; // phpcs:ignore ?></ul></div></div></section>
 <?php }
 
@@ -210,6 +232,11 @@ add_action('woocommerce_product_query', function ($q) {
 	if (!empty($_GET['sale'])) { $only = null === $only ? wc_get_product_ids_on_sale() : array_intersect($only, wc_get_product_ids_on_sale()); } // phpcs:ignore
 	if (null !== $only) { $q->set('post__in', array_merge([0], $only)); }
 });
+function korvra_shop_groups() {
+	$c = 'korvra_cat_url'; $s = wc_get_page_permalink('shop'); $t = []; foreach (korvra_activities() as $k => $l) { $t[$l] = add_query_arg('for', $k, $s); }
+	return ['Tops' => ['Sports bras' => $c('sports-bras'), 'Tanks' => $c('tanks'), 'Layers' => $c('layers')], 'Bottoms' => ['Leggings' => $c('leggings'), 'Shorts' => $c('shorts'), 'One-pieces' => $c('one-pieces')],
+		'Train for' => $t, 'More' => ['Accessories' => $c('accessories'), 'On sale' => add_query_arg('sale', 1, $s), 'Everything' => $s]];
+}
 function korvra_activities() { return ['lift' => 'Lifting', 'run' => 'Running', 'class' => 'Classes', 'stretch' => 'Yoga and stretch']; }
 function korvra_menu($loc, $items) {
 	if (has_nav_menu($loc)) { wp_nav_menu(['theme_location' => $loc, 'container' => false, 'depth' => 1, 'items_wrap' => '<ul>%3$s</ul>']); return; }

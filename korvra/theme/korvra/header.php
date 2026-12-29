@@ -14,10 +14,7 @@ $bar = array_values(array_filter(array_map('trim', explode("\n", function_exists
 		<li><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
 		<li class="has"><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Shop</a>
 			<div class="mega"><div class="mega__in">
-				<div><h4>Tops</h4><?php korvra_menu('x', ['Sports bras' => korvra_cat_url('sports-bras'), 'Tanks' => korvra_cat_url('tanks'), 'Layers' => korvra_cat_url('layers')]); ?></div>
-				<div><h4>Bottoms</h4><?php korvra_menu('x', ['Leggings' => korvra_cat_url('leggings'), 'Shorts' => korvra_cat_url('shorts'), 'One-pieces' => korvra_cat_url('one-pieces')]); ?></div>
-				<div><h4>Train for</h4><ul><?php foreach (korvra_activities() as $k => $l) { echo '<li><a href="' . esc_url(add_query_arg('for', $k, wc_get_page_permalink('shop'))) . '">' . esc_html($l) . '</a></li>'; } ?></ul></div>
-				<div><h4>More</h4><?php korvra_menu('x', ['Accessories' => korvra_cat_url('accessories'), 'On sale' => add_query_arg('sale', 1, wc_get_page_permalink('shop')), 'Everything' => wc_get_page_permalink('shop')]); ?></div>
+				<?php foreach (korvra_shop_groups() as $h => $g) { echo '<div><h4>' . esc_html($h) . '</h4>'; korvra_menu('x', $g); echo '</div>'; } ?>
 				<a class="mega__pic" href="<?php echo esc_url(home_url('/build-a-set/')); ?>"><img data-src="<?php echo esc_url(get_theme_file_uri('assets/img/about.webp')); ?>" alt=""><b>Build a set, keep 15%</b></a>
 			</div></div></li>
 		<li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></li><li><a href="<?php echo esc_url(home_url('/about/')); ?>">About</a></li>
