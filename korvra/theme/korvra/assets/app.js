@@ -70,6 +70,35 @@ const frame = () => { tick = false; const y = scrollY; head?.classList.toggle('s
   drift.forEach(d => { const r = d.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) d.style.transform = `translate3d(0,${((r.top + r.height / 2 - innerHeight / 2) / innerHeight * -5).toFixed(2)}%,0)`; }); };
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true }); if (scrollY) frame();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.rv').forEach(e => io.observe(e));
+/* motion: only things still below the screen are prepared, so nothing already visible blinks */
+if (!calm) {
+  const split = (n, c) => [...n.childNodes].forEach(k => {
+    if (k.nodeType === 1) return split(k, c);
+    if (k.nodeType !== 3 || !k.data.trim()) return;
+    const f = document.createDocumentFragment();
+    k.data.split(/(\s+)/).forEach(t => {
+      if (!t.trim()) return f.append(t);
+      const o = document.createElement('i'), q = document.createElement('i');
+      o.className = 'w'; o.style.setProperty('--w', c.n++); q.textContent = t; o.append(q); f.append(o);
+    });
+    k.replaceWith(f);
+  });
+  $$('h2.rv').forEach(h => { if (!h.classList.contains('in')) { split(h, { n: 0 }); h.classList.add('sp'); } });
+  const show = (e, i) => { e.style.setProperty('--d', Math.min(i, 6) * 80 + 'ms'); e.classList.add('in'); };
+  const mo = new IntersectionObserver(es => {
+    let i = 0;
+    es.forEach(({ isIntersecting: on, target: t }) => {
+      if (!on) return;
+      mo.unobserve(t);
+      if (t.matches('.rail')) $$('.up', t).forEach(show); else show(t, t.matches('.power') ? 0 : i++);
+    });
+  }, { rootMargin: '0px 0px -7% 0px' });
+  const low = e => e.getBoundingClientRect().top > innerHeight;
+  $$('.rail').filter(low).forEach(r => { [...r.children].forEach(e => e.classList.add('up')); mo.observe(r); });
+  $$('.tile,.cats__g a,.train__b li,.ab-lv li,.power .k-pair,.products .card').filter(e => !e.closest('.rail,[hidden],.sup__r') && low(e)).forEach(e => { e.classList.add('up'); mo.observe(e); });
+  $$('.power').filter(low).forEach(e => { e.classList.add('mo'); mo.observe(e); });
+}
+
 
 /* training tabs */
 $$('[data-tabs]').forEach(s => { const t = $$('[role=tab]', s); const pick = b => { t.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; }); }; t.forEach((b, i) => { b.onclick = () => pick(b); b.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = t[(i + d + t.length) % t.length]; n.focus(); pick(n); } }; }); });
