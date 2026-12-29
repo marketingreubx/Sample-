@@ -90,12 +90,6 @@ const ff = $('[data-filter]'); if (ff) { let t; const go = () => { $$('[type=hid
     fetch(u).then(r => r.text()).then(h => { const d = new DOMParser().parseFromString(h, 'text/html'), n = $('[data-results]', d); if (!n) return void (location.href = u); res.innerHTML = n.innerHTML; $('.filters summary').innerHTML = $('.filters summary', d).innerHTML; $('.ban__h').textContent = $('.ban__h', d).textContent; $('[data-n]').textContent = $('[data-n]', d).textContent; const c = $('.filters .link', d), old = $('.link', ff); old?.remove(); if (c) ff.append(c); history.replaceState(null, '', u); }).catch(() => location.href = u).finally(() => res.classList.remove('wait')); };
   ff.addEventListener('input', e => { if (e.target.matches('[data-price]')) { $('output', ff).textContent = money(+e.target.value, 0); $('[name=max_price]', ff).value = +e.target.value < 100 ? e.target.value : ''; } clearTimeout(t); t = setTimeout(go, e.target.type === 'range' ? 350 : 60); }); ff.onsubmit = e => { e.preventDefault(); go(); }; $('.shop__s select').onchange = go; }
 
-/* home film: the still stays when the visitor prefers less motion or saves data */
-const film = $('[data-film]'); if (film && !calm && !navigator.connection?.saveData) { const b = $('[data-play]'); film.src = innerWidth <= 760 ? film.dataset.filmM : film.dataset.film; film.muted = true; let off = false;
-  film.addEventListener('playing', () => { film.classList.add('on'); b.hidden = false; }); film.play().catch(() => {});
-  b.onclick = () => { off = !film.paused; off ? film.pause() : film.play(); b.classList.toggle('off', off); b.setAttribute('aria-label', off ? 'Play the video' : 'Pause the video'); };
-  new IntersectionObserver(([e]) => { if (off) return; e.isIntersecting ? film.play().catch(() => {}) : film.pause(); }).observe(film); }
-
 /* 10% popup: once, after some interest, never over another panel */
 const pop = $('#club'); if (pop) { let due = false, quiet = false; try { quiet = +localStorage.kvclub > Date.now(); } catch {}
   const show = () => { if (due || quiet) return; if ($('.drawer.on,.search.on,.modal.on') || document.activeElement?.matches('input,select,textarea')) return void setTimeout(show, 6000); due = true; open('club'); keep(30); };

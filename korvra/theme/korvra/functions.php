@@ -30,10 +30,9 @@ add_action('wp_head', function () {
 function korvra_fields() {
 	return [
 		'bar' => ['Announcements (one per line)', "Free delivery on orders of \$100 or more\nAny top and bottom together: 15% off both\nSpend \$160 and a steel bottle is on us", 'textarea'],
-		'hero_title' => ['Hero heading', "Held in.\nNot held back.", 'textarea'],
+		'hero_title' => ['Hero heading', "Held in.\nNot held\nback.", 'textarea'],
 		'hero_text' => ['Hero text', 'Gym wear for women, cut around the way you actually move.', 'textarea'],
-		'hero_vid' => ['Hero video, wide (MP4)', '', 'video'], 'hero_vid_m' => ['Hero video, phone (MP4)', '', 'video'],
-		'hero_img' => ['Hero still, wide (shown while the video loads)', '', 'image'], 'hero_img_m' => ['Hero still, phone', '', 'image'],
+		'hero_img' => ['Hero image, wide', '', 'image'], 'hero_img_m' => ['Hero image, phone', '', 'image'],
 		'set_title' => ['Set banner heading', 'Better as a pair. Cheaper too.', 'text'],
 		'set_text' => ['Set banner text', 'Tops and bottoms are dyed to match. Take both and each one drops 15%.', 'textarea'],
 		'set_top' => ['Set banner: top SKU', 'KV-ROSEBRA', 'text'], 'set_bottom' => ['Set banner: bottom SKU', 'KV-ROSELEG', 'text'],
@@ -46,14 +45,12 @@ function korvra_fields() {
 	];
 }
 function kv($k) { $f = korvra_fields()[$k]; $v = get_theme_mod("korvra_$k", $f[1]); return '' === $v ? $f[1] : $v; }
-function kv_vid($k, $file) { return get_theme_mod("korvra_$k") ?: get_theme_file_uri("assets/img/$file.mp4"); }
 function kv_img($k, $file) { return get_theme_mod("korvra_$k") ?: get_theme_file_uri("assets/img/$file.webp"); }
 add_action('customize_register', function ($c) {
 	$c->add_section('korvra', ['title' => 'Korvra home page', 'priority' => 20]);
 	foreach (korvra_fields() as $k => [$l, $d, $t]) {
-		$c->add_setting("korvra_$k", ['default' => $d, 'sanitize_callback' => in_array($t, ['image', 'video'], true) ? 'esc_url_raw' : ('textarea' === $t ? 'sanitize_textarea_field' : 'sanitize_text_field')]);
+		$c->add_setting("korvra_$k", ['default' => $d, 'sanitize_callback' => 'image' === $t ? 'esc_url_raw' : ('textarea' === $t ? 'sanitize_textarea_field' : 'sanitize_text_field')]);
 		if ('image' === $t) { $c->add_control(new WP_Customize_Image_Control($c, "korvra_$k", ['label' => $l, 'section' => 'korvra'])); }
-		elseif ('video' === $t) { $c->add_control(new WP_Customize_Upload_Control($c, "korvra_$k", ['label' => $l, 'section' => 'korvra', 'mime_type' => 'video'])); }
 		else { $c->add_control("korvra_$k", ['label' => $l, 'section' => 'korvra', 'type' => $t]); }
 	}
 });
