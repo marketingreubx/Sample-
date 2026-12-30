@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const[n,w,h]of require('./b.json')){const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1.25});await p.goto('file://'+__dirname+'/'+n+'.html');await p.screenshot({path:n+'.png'})}await b.close()})()
